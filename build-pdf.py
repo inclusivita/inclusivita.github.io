@@ -1962,7 +1962,14 @@ def _inject_dict_entries(dict_body: bytes, extra_lines: bytes) -> bytes:
     return prefix + b"\n" + extra_lines + suffix
 
 
-def _build_xmp_metadata(title: str, author: str, description: str, producer: str, xmp_date: str) -> bytes:
+def _strip_md_inline(text: str) -> str:
+    s = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    s = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    return s
+
+
+def _build_xmp_metadata(title: str, author: str, description: str, xmp_date: str) -> bytes:
     rights = "Creative Commons Attribuzione, Non opere derivate 4.0 Internazionale (CC BY-ND 4.0)"
     date_tags = ""
     if xmp_date:
@@ -1976,7 +1983,6 @@ def _build_xmp_metadata(title: str, author: str, description: str, producer: str
         '  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
         '    <rdf:Description rdf:about=""\n'
         '        xmlns:dc="http://purl.org/dc/elements/1.1/"\n'
-        '        xmlns:pdf="http://ns.adobe.com/pdf/1.3/"\n'
         '        xmlns:xmp="http://ns.adobe.com/xap/1.0/">\n'
         '      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">'
         f'{html.escape(title)}</rdf:li></rdf:Alt></dc:title>\n'
@@ -1987,7 +1993,6 @@ def _build_xmp_metadata(title: str, author: str, description: str, producer: str
         '      <dc:language><rdf:Bag><rdf:li>it</rdf:li></rdf:Bag></dc:language>\n'
         '      <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">'
         f'{html.escape(rights)}</rdf:li></rdf:Alt></dc:rights>\n'
-        f'      <pdf:Producer>{html.escape(producer)}</pdf:Producer>\n'
         f'{date_tags}'
         '    </rdf:Description>\n'
         '  </rdf:RDF>\n'
@@ -1998,6 +2003,7 @@ def _build_xmp_metadata(title: str, author: str, description: str, producer: str
     # Validate XML well-formedness before embedding
     ET.fromstring(xml_body.split("?>", 1)[1].rsplit("<?xpacket", 1)[0].strip())
     assert "pdfuaid" not in xml_body, "Must not declare pdfuaid without formal veraPDF certification"
+    assert "Producer" not in xml_body and "CreatorTool" not in xml_body and "HeadlessChrome" not in xml_body
     return raw
 
 
@@ -2058,27 +2064,22 @@ def enhance_pdf_accessibility(
         mapped = _CUSTOM_ROLE_MAP.get(tag, "Span")
         role_map_pairs.append(f"/{tag} /{mapped}".encode("ascii"))
 
-    # Preserve original /Creator, /Producer, /CreationDate, /ModDate
-    orig_creator = _extract_pdf_str_entry(info_body, b"Creator")
-    orig_producer = _extract_pdf_str_entry(info_body, b"Producer")
+    # Keep only editorial /Info fields and omit /Creator and /Producer
     orig_cdate = _extract_pdf_str_entry(info_body, b"CreationDate")
     orig_mdate = _extract_pdf_str_entry(info_body, b"ModDate")
-    producer_str = (orig_producer.decode("latin1") if orig_producer else "Skia/PDF").replace("\\(", "(").replace("\\)", ")")
     xmp_date = _pdf_date_to_xmp(orig_cdate.decode("latin1")) if orig_cdate else ""
 
+    clean_subtitle = _strip_md_inline(subtitle)
+    assert "*" not in clean_subtitle, f"{pdf_path.name}: leftover * in metadata subtitle: {clean_subtitle!r}"
     author = "Luca Triferò"
     keywords = f"Collana Inclusività, guida divulgativa, versione {version}, CC BY-ND 4.0"
 
     info_lines = [
         b"/Title " + _pdf_utf16be_hex(title),
         b"/Author " + _pdf_utf16be_hex(author),
-        b"/Subject " + _pdf_utf16be_hex(subtitle),
+        b"/Subject " + _pdf_utf16be_hex(clean_subtitle),
         b"/Keywords " + _pdf_utf16be_hex(keywords),
     ]
-    if orig_creator is not None:
-        info_lines.append(b"/Creator (" + orig_creator + b")")
-    if orig_producer is not None:
-        info_lines.append(b"/Producer (" + orig_producer + b")")
     if orig_cdate is not None:
         info_lines.append(b"/CreationDate (" + orig_cdate + b")")
     if orig_mdate is not None:
@@ -2095,7 +2096,7 @@ def enhance_pdf_accessibility(
     item_nums = [outlines_num + 1 + k for k in range(len(outline_entries))]
     new_size = outlines_num + 1 + len(outline_entries)
 
-    xmp_raw = _build_xmp_metadata(title, author, subtitle, producer_str, xmp_date)
+    xmp_raw = _build_xmp_metadata(title, author, clean_subtitle, xmp_date)
     xmp_obj_body = (
         f"<<\n/Type /Metadata\n/Subtype /XML\n/Length {len(xmp_raw)}\n>>\nstream\n".encode("ascii")
         + xmp_raw
@@ -2171,6 +2172,14 @@ def enhance_pdf_accessibility(
         )
     chk_objs = _parse_pdf_objects(final_bytes)
     chk_cat = chk_objs[root_num]
+    chk_info = chk_objs[info_num]
+    assert b"/Creator" not in chk_info and b"/Producer" not in chk_info, (
+        f"{pdf_path.name}: /Info still contains /Creator or /Producer"
+    )
+    chk_xmp_raw = chk_objs[xmp_num].decode("utf-8", errors="replace")
+    assert all(k not in chk_xmp_raw for k in ("Producer", "CreatorTool", "HeadlessChrome")), (
+        f"{pdf_path.name}: XMP still exposes generator metadata"
+    )
     assert b"/Marked true" in chk_cat, f"{pdf_path.name}: missing /Marked true"
     assert b"/Lang (it)" in chk_cat, f"{pdf_path.name}: missing /Lang (it)"
     assert b"/DisplayDocTitle true" in chk_cat, f"{pdf_path.name}: missing /DisplayDocTitle true"
@@ -2258,11 +2267,12 @@ def build_guide(slug: str, *, variant: str = "color"):
 
     def make_html(toc_pages: dict[int, int] | None) -> tuple[str, str, str, list[tuple[int, str]]]:
         body, subtitle, toc_items = converter(md, cfg, cover_path, version, toc_pages)
+        clean_subtitle = _strip_md_inline(subtitle)
         bw_script = _BW_COVER_SCRIPT if variant in ("bw", "easy-print") else ""
         full = (
             '<!doctype html><html lang="it"><head><meta charset="utf-8">'
             '<meta name="author" content="Luca Triferò">'
-            f'<meta name="description" content="{html.escape(subtitle)}">'
+            f'<meta name="description" content="{html.escape(clean_subtitle)}">'
             f'<title>{html.escape(cfg["title"])}</title>'
             f'<style>{css}</style></head><body>{body}{bw_script}</body></html>'
         )
