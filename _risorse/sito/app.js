@@ -235,8 +235,8 @@
     return 'auto';
   }
 
-  function defaultReaderFromTheme() {
-    const t = readSavedTheme();
+  function defaultReaderFromTheme(themeOverride) {
+    const t = themeOverride || readSavedTheme();
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (t === 'easy') return { size: 19, font: 'sans', surface: 'cream', wide: true };
     if (t === 'dark' || (t === 'auto' && prefersDark)) return { size: READER_DEFAULT, font: 'sans', surface: 'dark', wide: false };
@@ -287,6 +287,10 @@
       const chk = btn.querySelector('.theme-check');
       if (chk) chk.innerHTML = active ? '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>' : '';
     });
+    const themeIcons = { auto: '#icon-system', light: '#icon-sun', dark: '#icon-moon', easy: '#icon-glasses' };
+    const trigUse = themeTrigger ? themeTrigger.querySelector('use') : null;
+    if (trigUse) trigUse.setAttribute('href', themeIcons[theme] || '#icon-sun');
+    if (typeof updateDockNav === 'function') requestAnimationFrame(updateDockNav);
   }
 
   function applyTheme(theme, persist) {
@@ -563,6 +567,8 @@
     document.getElementById('dlg-tab-toc').setAttribute('aria-pressed', state.dlgTab === 'toc' ? 'true' : 'false');
     document.getElementById('dlg-tab-read').setAttribute('aria-pressed', state.dlgTab === 'read' ? 'true' : 'false');
     dialog.classList.toggle('is-reading', state.dlgTab === 'read');
+    if (state.dlgTab === 'read') dialog.setAttribute('data-reader-surface', state.reader.surface);
+    else dialog.removeAttribute('data-reader-surface');
     if (dlgProgress) dlgProgress.classList.toggle('is-active', state.dlgTab === 'read');
     if (dlgProgressBar && state.dlgTab !== 'read') dlgProgressBar.style.width = '0%';
   }
@@ -612,6 +618,7 @@
   function applyReaderVisuals(appEl, paneEl) {
     if (!appEl) return;
     appEl.setAttribute('data-surface', state.reader.surface);
+    if (dialog && state.dlgTab === 'read') dialog.setAttribute('data-reader-surface', state.reader.surface);
     appEl.setAttribute('data-font', state.reader.font);
     appEl.setAttribute('data-wide', state.reader.wide ? 'true' : 'false');
     appEl.style.setProperty('--rd-size', state.reader.size + 'px');
@@ -718,7 +725,10 @@
   }
 
   function renderDialogRead(v) {
-    if (!hasSavedReaderPrefs()) state.reader = defaultReaderFromTheme();
+    if (!hasSavedReaderPrefs()) {
+      state.reader = defaultReaderFromTheme(state.theme);
+      if (dialog) dialog.setAttribute('data-reader-surface', state.reader.surface);
+    }
     if (mdCache.has(v.id)) { renderParsedReader(v, mdCache.get(v.id)); return; }
 
     dlgContent.innerHTML =

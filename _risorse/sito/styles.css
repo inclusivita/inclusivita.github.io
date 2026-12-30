@@ -118,6 +118,7 @@
   --hero-accent: #f7f3eb;
   --hero-accent-ink: #17151a;
   --dock-bg: rgba(0, 0, 0, 0.22);
+  --dock-edge: #100f13;
   --dock-active: rgba(255, 255, 255, 0.065);
 
   /* Sezioni chiare carta d'arte */
@@ -186,10 +187,14 @@
   --ws: normal;
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
+    color-scheme: dark;
     --hero-bg: #0d0c10;
     --header-bg: rgba(13, 12, 16, 0.88);
+    --dock-edge: #0a090d;
     --bg: #111014;
     --soft: #151419;
     --surface: #1b1a21;
@@ -220,8 +225,10 @@
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]),
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --hero-bg: #0d0c10;
   --header-bg: rgba(13, 12, 16, 0.88);
+  --dock-edge: #0a090d;
   --bg: #111014;
   --soft: #151419;
   --surface: #1b1a21;
@@ -251,6 +258,7 @@
 
 :root[data-theme="easy"] {
   color-scheme: light;
+  --font-editorial: var(--font-sans);
   --hero-bg: #f1ebde;
   --header-bg: rgba(250, 247, 240, 0.96);
   --hero-ink: #1a1a1a;
@@ -262,6 +270,7 @@
   --hero-accent: #1a1a1a;
   --hero-accent-ink: #faf7f0;
   --dock-bg: #eae2d2;
+  --dock-edge: #eae2d2;
   --dock-active: #fffdf8;
 
   --bg: #faf7f0;
@@ -317,6 +326,31 @@
   --lh: 1.78;
   --ls: 0.04em;
   --ws: 0.14em;
+}
+
+:root[data-theme="easy"] em { font-style: normal; font-weight: 600; }
+:root[data-theme="easy"] .hero-title,
+:root[data-theme="easy"] .section-title,
+:root[data-theme="easy"] .band-title,
+:root[data-theme="easy"] .card-title,
+:root[data-theme="easy"] .project-title,
+:root[data-theme="easy"] .dlg-title,
+:root[data-theme="easy"] .reader-content h2 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+:root[data-theme="easy"] .b3d-front {
+  box-shadow:
+    inset 4px 0 12px -5px rgba(26, 26, 26, 0.14),
+    0 20px 34px -20px rgba(26, 26, 26, 0.28);
+}
+:root[data-theme="easy"] .c-slot[data-pos="-1"] .b3d > div,
+:root[data-theme="easy"] .c-slot[data-pos="1"] .b3d > div {
+  opacity: 0.72;
+}
+:root[data-theme="easy"] .section-band {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 [data-vol="fasi"] { --vol-accent: var(--vol-fasi-accent); --vol-ind: var(--vol-fasi-ind); --vol-glow: var(--vol-fasi-glow); --vol-tint: var(--vol-fasi-tint); --vol-spine: #35508c; }
@@ -582,7 +616,7 @@ button, input, select { font: inherit; }
 }
 
 :root[data-theme="easy"] .hero-title-box {
-  min-height: 280px;
+  min-height: 236px;
 }
 
 @keyframes hero-copy-in {
@@ -1074,18 +1108,18 @@ button, input, select { font: inherit; }
 }
 .dock-nav--prev {
   left: 0;
-  background: linear-gradient(90deg, var(--hero-bg) 52%, transparent);
+  background: linear-gradient(90deg, var(--dock-edge) 52%, transparent);
 }
 .dock-nav--next {
   right: 0;
-  background: linear-gradient(270deg, var(--hero-bg) 52%, transparent);
+  background: linear-gradient(270deg, var(--dock-edge) 52%, transparent);
 }
 .dock-nav-pill {
   width: 32px;
   height: 32px;
   border-radius: 9999px;
   border: 1px solid var(--hero-rule);
-  background: var(--hero-bg);
+  background: var(--dock-edge);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1093,9 +1127,16 @@ button, input, select { font: inherit; }
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
+:root[data-theme="easy"] .dock-nav-pill {
+  box-shadow: 0 2px 8px rgba(26, 26, 26, 0.14);
+}
 .dock-nav:hover .dock-nav-pill {
-  background: color-mix(in srgb, var(--hero-bg) 84%, var(--hero-ink));
+  background: color-mix(in srgb, var(--dock-edge) 84%, var(--hero-ink));
   border-color: var(--hero-ink-2);
+}
+.dock-btn.ui-focus:focus-visible,
+.dock-nav.ui-focus:focus-visible {
+  outline-offset: -2px;
 }
 @media (hover: none) and (pointer: coarse) {
   .dock-nav { display: none; }
@@ -1105,7 +1146,7 @@ button, input, select { font: inherit; }
 @media (max-width: 680px) {
   .hero-c2-grid { padding-block: 22px 26px; gap: 22px; }
   .hero-title-box { min-height: 176px; gap: 10px; }
-  :root[data-theme="easy"] .hero-title-box { min-height: 220px; }
+  :root[data-theme="easy"] .hero-title-box { min-height: 196px; }
   .hero-title { font-size: 1.78rem; line-height: 1.1; }
   .hero-desc { font-size: 0.94rem; line-height: 1.5; }
   .btn-primary, .btn-secondary { min-height: 44px; padding: 10px 18px; font-size: 0.88rem; }
@@ -1438,6 +1479,21 @@ dialog::backdrop {
   height: min(92vh, 880px);
   max-height: min(92vh, 880px);
 }
+#book-dialog.is-reading[data-reader-surface="white"] {
+  color-scheme: light;
+  --bg: #ffffff; --soft: #f7f8fa; --ink: #16191f; --ink-2: #2f3642;
+  --muted: #5c6573; --rule: #e5e8ee; --accent: #1e2433; --accent-ink: #ffffff;
+}
+#book-dialog.is-reading[data-reader-surface="cream"] {
+  color-scheme: light;
+  --bg: #faf7f0; --soft: #f2ece0; --ink: #1a1917; --ink-2: #2c2a26;
+  --muted: #524d44; --rule: #dcd4c4; --accent: #1a1917; --accent-ink: #faf7f0;
+}
+#book-dialog.is-reading[data-reader-surface="dark"] {
+  color-scheme: dark;
+  --bg: #141318; --soft: #0e0d12; --ink: #f3f0ea; --ink-2: #d4cfc6;
+  --muted: #a39d94; --rule: #292731; --accent: #f3f0ea; --accent-ink: #141318;
+}
 #book-dialog[open] { display: flex; flex-direction: column; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1505,6 +1561,7 @@ dialog::backdrop {
 
 /* Lettore web unico */
 .reader-app {
+  color-scheme: light;
   --rd-bg: #ffffff; --rd-side: #f7f8fa; --rd-ink: #16191f; --rd-ink-2: #2f3642;
   --rd-muted: #5c6573; --rd-rule: #e5e8ee; --rd-soft: #f2f4f7;
   --rd-accent: #1e2433; --rd-accent-ink: #ffffff;
@@ -1512,7 +1569,6 @@ dialog::backdrop {
   --rd-ls: normal; --rd-ws: normal; --rd-para: 0.95em;
   flex: 1; min-height: 0; display: flex; flex-direction: column;
   background: var(--rd-bg); color: var(--rd-ink);
-  transition: background-color 200ms ease, color 200ms ease;
 }
 .reader-app[data-surface="cream"] {
   --rd-bg: #faf7f0; --rd-side: #f2ece0; --rd-ink: #1a1917; --rd-ink-2: #2c2a26;
@@ -1520,6 +1576,7 @@ dialog::backdrop {
   --rd-accent: #1a1917; --rd-accent-ink: #faf7f0;
 }
 .reader-app[data-surface="dark"] {
+  color-scheme: dark;
   --rd-bg: #141318; --rd-side: #0e0d12; --rd-ink: #f3f0ea; --rd-ink-2: #d4cfc6;
   --rd-muted: #a39d94; --rd-rule: #292731; --rd-soft: #1d1c24;
   --rd-accent: #f3f0ea; --rd-accent-ink: #141318;
