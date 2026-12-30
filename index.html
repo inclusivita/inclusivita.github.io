@@ -24,8 +24,8 @@
   </script>
   <title>Progetto Inclusività</title>
   <meta name="description" content="Guide gratuite per orientarsi con chiarezza su lavoro, salute, neurodivergenze, rispetto, culture e relazioni. Scaricabili a colori, in bianco e nero, ad alta leggibilità o in solo testo.">
-  <link rel="stylesheet" href="_risorse/sito/styles.css">
-  <script src="_risorse/sito/app.js" defer></script>
+  <link rel="stylesheet" href="_risorse/sito/styles.css?v=202701c">
+  <script src="_risorse/sito/app.js?v=202701c" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -268,30 +268,38 @@
 
       <div class="hero-dock">
         <div class="container hero-dock-wrap">
-          <div id="hero-dock-grid" class="dock-grid" role="group" aria-label="Seleziona rapidamente una guida">
-            <button type="button" class="dock-btn ui-focus" data-vol="fasi" data-pick="0" aria-pressed="true">
-              <span class="dock-k">Lavoro e ciclo di vita</span>
-              <span class="dock-t">Fasi della vita</span>
+          <div class="dock-shell">
+            <button type="button" id="dock-prev" class="dock-nav dock-nav--prev ui-focus" aria-label="Scorri le schede a sinistra" hidden>
+              <span class="dock-nav-pill" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-left"></use></svg></span>
             </button>
-            <button type="button" class="dock-btn ui-focus" data-vol="neuro" data-pick="1" aria-pressed="false">
-              <span class="dock-k">Mente e attenzione</span>
-              <span class="dock-t">Neurodivergenze</span>
-            </button>
-            <button type="button" class="dock-btn ui-focus" data-vol="disabilita" data-pick="2" aria-pressed="false">
-              <span class="dock-k">Salute e accessibilità</span>
-              <span class="dock-t">Disabilità</span>
-            </button>
-            <button type="button" class="dock-btn ui-focus" data-vol="genere" data-pick="3" aria-pressed="false">
-              <span class="dock-k">Identità e relazioni</span>
-              <span class="dock-t">Genere</span>
-            </button>
-            <button type="button" class="dock-btn ui-focus" data-vol="confini" data-pick="4" aria-pressed="false">
-              <span class="dock-k">Rispetto e tutela</span>
-              <span class="dock-t">Confini e rispetto</span>
-            </button>
-            <button type="button" class="dock-btn ui-focus" data-vol="culture" data-pick="5" aria-pressed="false">
-              <span class="dock-k">Convivenza e culture</span>
-              <span class="dock-t">Culture e lingue</span>
+            <div id="hero-dock-grid" class="dock-grid" role="group" aria-label="Seleziona rapidamente una guida">
+              <button type="button" class="dock-btn ui-focus" data-vol="fasi" data-pick="0" aria-pressed="true">
+                <span class="dock-k">Lavoro e ciclo di vita</span>
+                <span class="dock-t">Fasi della vita</span>
+              </button>
+              <button type="button" class="dock-btn ui-focus" data-vol="neuro" data-pick="1" aria-pressed="false">
+                <span class="dock-k">Mente e attenzione</span>
+                <span class="dock-t">Neurodivergenze</span>
+              </button>
+              <button type="button" class="dock-btn ui-focus" data-vol="disabilita" data-pick="2" aria-pressed="false">
+                <span class="dock-k">Salute e accessibilità</span>
+                <span class="dock-t">Disabilità</span>
+              </button>
+              <button type="button" class="dock-btn ui-focus" data-vol="genere" data-pick="3" aria-pressed="false">
+                <span class="dock-k">Identità e relazioni</span>
+                <span class="dock-t">Genere</span>
+              </button>
+              <button type="button" class="dock-btn ui-focus" data-vol="confini" data-pick="4" aria-pressed="false">
+                <span class="dock-k">Rispetto e tutela</span>
+                <span class="dock-t">Confini e rispetto</span>
+              </button>
+              <button type="button" class="dock-btn ui-focus" data-vol="culture" data-pick="5" aria-pressed="false">
+                <span class="dock-k">Convivenza e culture</span>
+                <span class="dock-t">Culture e lingue</span>
+              </button>
+            </div>
+            <button type="button" id="dock-next" class="dock-nav dock-nav--next ui-focus" aria-label="Scorri le schede a destra" hidden>
+              <span class="dock-nav-pill" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
             </button>
           </div>
         </div>

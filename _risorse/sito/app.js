@@ -217,6 +217,9 @@
   const formatiSection = document.getElementById('formati');
   const heroCarousel = document.getElementById('hero-carousel');
   const heroRing = document.getElementById('hero-ring');
+  const dockGrid = document.getElementById('hero-dock-grid');
+  const dockPrev = document.getElementById('dock-prev');
+  const dockNext = document.getElementById('dock-next');
   const dialog = document.getElementById('book-dialog');
   const dlgContent = document.getElementById('dlg-content');
   const dlgProgress = document.getElementById('dlg-progress');
@@ -520,6 +523,7 @@
     state.idx = target;
     if (heroRing) heroRing.style.setProperty('--ring-dur', (420 + delta * 95) + 'ms');
     renderHero();
+    scrollActiveDockIntoView();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.querySelector('.hero-title-box');
     if (box && !reduce) {
@@ -527,6 +531,22 @@
       void box.offsetWidth;
       box.classList.add('is-switching');
     }
+  }
+
+  function updateDockNav() {
+    if (!dockGrid || !dockPrev || !dockNext) return;
+    const maxScroll = dockGrid.scrollWidth - dockGrid.clientWidth;
+    dockPrev.hidden = maxScroll <= 2 || dockGrid.scrollLeft <= 2;
+    dockNext.hidden = maxScroll <= 2 || dockGrid.scrollLeft >= maxScroll - 2;
+  }
+
+  function scrollActiveDockIntoView() {
+    if (!dockGrid || dockGrid.scrollWidth <= dockGrid.clientWidth + 2) return;
+    const activeBtn = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
+    if (!activeBtn) return;
+    const targetLeft = activeBtn.offsetLeft - (dockGrid.clientWidth - activeBtn.offsetWidth) / 2;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    dockGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function updateReadingProgress(scroller) {
@@ -767,7 +787,6 @@
     });
   }
 
-  const dockGrid = document.getElementById('hero-dock-grid');
   if (dockGrid) {
     dockGrid.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
@@ -780,6 +799,15 @@
         if (pb) pb.focus();
       }
     });
+    dockGrid.addEventListener('scroll', updateDockNav, { passive: true });
+    window.addEventListener('resize', updateDockNav, { passive: true });
+    const scrollDockBy = (dir) => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const step = Math.max(220, Math.round(dockGrid.clientWidth * 0.65));
+      dockGrid.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    if (dockPrev) dockPrev.addEventListener('click', () => scrollDockBy(-1));
+    if (dockNext) dockNext.addEventListener('click', () => scrollDockBy(1));
   }
 
   document.querySelectorAll('[data-fmt]').forEach((btn) => {
@@ -853,6 +881,9 @@
 
   applyTheme(state.theme, false);
   renderHero();
+  updateDockNav();
+  requestAnimationFrame(updateDockNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateDockNav);
 
   const leggiParam = params.get('leggi');
   if (leggiParam) {
