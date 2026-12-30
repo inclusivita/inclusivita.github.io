@@ -4,6 +4,7 @@
   'use strict';
 
   const STORAGE_KEY = 'inclusivita-theme';
+  const READER_KEY = 'inclusivita-reader';
   const READER_DEFAULT = 17;
 
   const VOLUMES = [
@@ -149,11 +150,12 @@
     dlgIdx: 0,
     dlgTab: 'toc',
     dlgScrollHeading: null,
-    readerSize: READER_DEFAULT
+    reader: readReaderPrefs()
   };
 
   const mdCache = new Map();
   let switchTimer = null;
+  let tocObserver = null;
 
   const root = document.documentElement;
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
@@ -174,6 +176,44 @@
       }
     } catch (e) {}
     return 'auto';
+  }
+
+  function defaultReaderFromTheme() {
+    const t = readSavedTheme();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (t === 'easy') return { size: 19, font: 'sans', surface: 'cream', wide: true };
+    if (t === 'dark' || (t === 'auto' && prefersDark)) return { size: READER_DEFAULT, font: 'sans', surface: 'dark', wide: false };
+    return { size: READER_DEFAULT, font: 'sans', surface: 'white', wide: false };
+  }
+
+  function readReaderPrefs() {
+    try {
+      const raw = localStorage.getItem(READER_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        return {
+          size: Math.min(24, Math.max(15, Number(p.size) || READER_DEFAULT)),
+          font: p.font === 'serif' ? 'serif' : 'sans',
+          surface: (p.surface === 'cream' || p.surface === 'dark') ? p.surface : 'white',
+          wide: Boolean(p.wide)
+        };
+      }
+    } catch (e) {}
+    return defaultReaderFromTheme();
+  }
+
+  function saveReaderPrefs() {
+    try {
+      localStorage.setItem(READER_KEY, JSON.stringify(state.reader));
+    } catch (e) {}
+  }
+
+  function hasSavedReaderPrefs() {
+    try {
+      return Boolean(localStorage.getItem(READER_KEY));
+    } catch (e) {
+      return false;
+    }
   }
 
   function applyTheme(theme, persist) {
@@ -270,7 +310,7 @@
     if (i < lines.length && lines[i].startsWith('# ')) i++;
     while (i < lines.length) {
       const t = lines[i].trim();
-      if (t === '' || t.startsWith('>') || t === '---' || /^\*[^*].*[^*]\*$/.test(t)) {
+      if (t === '' || t.startsWith('>') || t.startsWith('### ') || t === '---' || /^\*[^*].*[^*]\*$/.test(t)) {
         i++;
       } else {
         break;
@@ -497,10 +537,12 @@
     renderPreview();
   }
 
-  function updateReadingProgress() {
+  function updateReadingProgress(scroller) {
     if (!dlgProgress || !dlgProgressBar || state.dlgTab !== 'read') return;
-    const max = dlgContent.scrollHeight - dlgContent.clientHeight;
-    const pct = max > 0 ? Math.min(100, Math.max(0, (dlgContent.scrollTop / max) * 100)) : 0;
+    const el = scroller || document.getElementById('rd-pane');
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (el.scrollTop / max) * 100)) : 0;
     dlgProgressBar.style.width = pct.toFixed(1) + '%';
   }
 
@@ -508,6 +550,7 @@
     document.getElementById('dlg-title').textContent = v.title;
     document.getElementById('dlg-tab-toc').setAttribute('aria-pressed', state.dlgTab === 'toc' ? 'true' : 'false');
     document.getElementById('dlg-tab-read').setAttribute('aria-pressed', state.dlgTab === 'read' ? 'true' : 'false');
+    dialog.classList.toggle('is-reading', state.dlgTab === 'read');
     if (dlgProgress) {
       dlgProgress.classList.toggle('is-active', state.dlgTab === 'read');
     }
@@ -558,68 +601,175 @@
     });
   }
 
+  function applyReaderVisuals(appEl, bodyEl, paneEl) {
+    if (!appEl) return;
+    appEl.setAttribute('data-surface', state.reader.surface);
+    appEl.setAttribute('data-font', state.reader.font);
+    appEl.setAttribute('data-wide', state.reader.wide ? 'true' : 'false');
+    appEl.style.setProperty('--rd-size', state.reader.size + 'px');
+
+    const sizeVal = document.getElementById('rd-size-val');
+    if (sizeVal) sizeVal.textContent = state.reader.size + 'px';
+
+    appEl.querySelectorAll('[data-set-font]').forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.setFont === state.reader.font ? 'true' : 'false');
+    });
+    appEl.querySelectorAll('[data-set-surface]').forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.setSurface === state.reader.surface ? 'true' : 'false');
+    });
+    const wideBtn = document.getElementById('rd-wide');
+    if (wideBtn) wideBtn.setAttribute('aria-pressed', state.reader.wide ? 'true' : 'false');
+
+    if (bodyEl && paneEl) updateReadingProgress(paneEl);
+  }
+
+  function setActiveTocHeading(appEl, jumpEl, hid) {
+    if (!appEl) return;
+    appEl.querySelectorAll('.reader-toc-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.tocId === hid);
+    });
+    if (jumpEl && jumpEl.value !== hid) jumpEl.value = hid;
+  }
+
   function renderParsedReader(v, parsed) {
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+
     const opts = parsed.headings.map((h) =>
       '<option value="' + h.id + '">' + escapeHtml(h.title) + '</option>'
     ).join('');
 
+    const sideItems = parsed.headings.map((h, i) =>
+      '<li><button type="button" class="reader-toc-btn ui-focus' + (i === 0 ? ' is-active' : '') + '" data-toc-id="' + h.id + '">' +
+        escapeHtml(h.title) +
+      '</button></li>'
+    ).join('');
+
     dlgContent.innerHTML =
-      '<div class="reader-shell">' +
+      '<div id="rd-app" class="reader-app" data-surface="' + state.reader.surface + '" data-font="' + state.reader.font + '" data-wide="' + (state.reader.wide ? 'true' : 'false') + '" style="--rd-size:' + state.reader.size + 'px;">' +
         '<div class="reader-toolbar">' +
           '<select id="rd-jump" class="reader-select ui-focus" aria-label="Vai a un capitolo">' +
             opts +
           '</select>' +
-          '<div class="reader-size-group">' +
-            '<button type="button" id="rd-dec" class="reader-size-btn ui-focus" aria-label="Testo più piccolo">A−</button>' +
-            '<button type="button" id="rd-inc" class="reader-size-btn ui-focus" aria-label="Testo più grande">A+</button>' +
+          '<div class="reader-controls">' +
+            '<div class="reader-ctrl-seg" role="group" aria-label="Dimensione del testo">' +
+              '<button type="button" id="rd-dec" class="reader-size-btn ui-focus" aria-label="Riduci dimensione testo">A−</button>' +
+              '<span id="rd-size-val" class="reader-size-val" aria-live="polite">' + state.reader.size + 'px</span>' +
+              '<button type="button" id="rd-inc" class="reader-size-btn ui-focus" aria-label="Aumenta dimensione testo">A+</button>' +
+            '</div>' +
+            '<div class="reader-ctrl-seg" role="group" aria-label="Carattere di lettura">' +
+              '<button type="button" class="reader-seg-btn ui-focus" data-set-font="sans" aria-pressed="' + (state.reader.font === 'sans') + '">Lineare</button>' +
+              '<button type="button" class="reader-seg-btn ui-focus" data-set-font="serif" aria-pressed="' + (state.reader.font === 'serif') + '">Libro</button>' +
+            '</div>' +
+            '<div class="reader-swatches" role="group" aria-label="Sfondo di lettura">' +
+              '<button type="button" class="reader-swatch ui-focus" data-set-surface="white" aria-pressed="' + (state.reader.surface === 'white') + '">Bianco</button>' +
+              '<button type="button" class="reader-swatch ui-focus" data-set-surface="cream" aria-pressed="' + (state.reader.surface === 'cream') + '">Crema</button>' +
+              '<button type="button" class="reader-swatch ui-focus" data-set-surface="dark" aria-pressed="' + (state.reader.surface === 'dark') + '">Scuro</button>' +
+            '</div>' +
+            '<button type="button" id="rd-wide" class="reader-toggle-btn ui-focus" aria-pressed="' + (state.reader.wide ? 'true' : 'false') + '">Spaziatura ampia</button>' +
           '</div>' +
         '</div>' +
-        '<div id="rd-body" class="reader-content" style="font-size:' + state.readerSize + 'px;">' +
-          parsed.html +
+        '<div class="reader-layout">' +
+          '<aside class="reader-toc" aria-label="Capitoli della guida">' +
+            '<p class="reader-toc-label">In questa guida</p>' +
+            '<ul class="reader-toc-list">' + sideItems + '</ul>' +
+          '</aside>' +
+          '<div id="rd-pane" class="reader-pane">' +
+            '<article id="rd-body" class="reader-content">' +
+              parsed.html +
+            '</article>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
+    const appEl = document.getElementById('rd-app');
+    const paneEl = document.getElementById('rd-pane');
     const bodyEl = document.getElementById('rd-body');
     const jumpEl = document.getElementById('rd-jump');
 
     document.getElementById('rd-dec').addEventListener('click', () => {
-      state.readerSize = Math.max(14, state.readerSize - 1);
-      bodyEl.style.fontSize = state.readerSize + 'px';
-      updateReadingProgress();
+      state.reader.size = Math.max(15, state.reader.size - 1);
+      saveReaderPrefs();
+      applyReaderVisuals(appEl, bodyEl, paneEl);
     });
     document.getElementById('rd-inc').addEventListener('click', () => {
-      state.readerSize = Math.min(24, state.readerSize + 1);
-      bodyEl.style.fontSize = state.readerSize + 'px';
-      updateReadingProgress();
+      state.reader.size = Math.min(24, state.reader.size + 1);
+      saveReaderPrefs();
+      applyReaderVisuals(appEl, bodyEl, paneEl);
     });
 
-    jumpEl.addEventListener('change', () => {
-      const target = dlgContent.querySelector('#' + jumpEl.value);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    appEl.querySelectorAll('[data-set-font]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reader.font = btn.dataset.setFont;
+        saveReaderPrefs();
+        applyReaderVisuals(appEl, bodyEl, paneEl);
+      });
     });
+
+    appEl.querySelectorAll('[data-set-surface]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reader.surface = btn.dataset.setSurface;
+        saveReaderPrefs();
+        applyReaderVisuals(appEl, bodyEl, paneEl);
+      });
+    });
+
+    document.getElementById('rd-wide').addEventListener('click', () => {
+      state.reader.wide = !state.reader.wide;
+      saveReaderPrefs();
+      applyReaderVisuals(appEl, bodyEl, paneEl);
+    });
+
+    const scrollToHeading = (hid, smooth) => {
+      const target = bodyEl.querySelector('#' + hid);
+      if (target) {
+        target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        setActiveTocHeading(appEl, jumpEl, hid);
+      }
+    };
+
+    jumpEl.addEventListener('change', () => scrollToHeading(jumpEl.value, true));
+    appEl.querySelectorAll('.reader-toc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => scrollToHeading(btn.dataset.tocId, true));
+    });
+
+    paneEl.addEventListener('scroll', () => updateReadingProgress(paneEl), { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      tocObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) {
+          setActiveTocHeading(appEl, jumpEl, visible[0].target.id);
+        }
+      }, { root: paneEl, rootMargin: '0px 0px -75% 0px', threshold: 0 });
+
+      bodyEl.querySelectorAll('h2[id]').forEach((h) => tocObserver.observe(h));
+    }
 
     if (state.dlgScrollHeading !== null) {
       const idx = state.dlgScrollHeading;
       state.dlgScrollHeading = null;
       const h = parsed.headings[idx];
-      if (h) {
-        jumpEl.value = h.id;
-        const target = dlgContent.querySelector('#' + h.id);
-        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
+      if (h) scrollToHeading(h.id, false);
     }
 
-    updateReadingProgress();
+    updateReadingProgress(paneEl);
   }
 
   function renderDialogRead(v) {
+    if (!hasSavedReaderPrefs()) {
+      state.reader = defaultReaderFromTheme();
+    }
+
     if (mdCache.has(v.id)) {
       renderParsedReader(v, mdCache.get(v.id));
       return;
     }
 
     dlgContent.innerHTML =
-      '<div class="reader-shell">' +
+      '<div class="reader-app" data-surface="' + state.reader.surface + '">' +
         '<div class="reader-status"><p style="margin:0;">Caricamento del testo integrale…</p></div>' +
       '</div>';
 
@@ -638,7 +788,7 @@
       .catch(() => {
         if (!dialog.open || state.dlgTab !== 'read' || VOLUMES[state.dlgIdx].id !== v.id) return;
         dlgContent.innerHTML =
-          '<div class="reader-shell">' +
+          '<div class="reader-app" data-surface="' + state.reader.surface + '">' +
             '<div class="reader-status">' +
               '<p style="margin:0;">Non è stato possibile caricare la lettura integrale in questa finestra. Puoi aprire direttamente il file di testo o scaricare la versione PDF.</p>' +
               '<div class="hero-actions">' +
@@ -815,4 +965,15 @@
 
   applyTheme(state.theme, false);
   renderHero(false);
+
+  // Link diretto alla lettura online (?leggi=fasi|neuro|disabilita|genere)
+  const leggiParam = new URLSearchParams(window.location.search).get('leggi');
+  if (leggiParam) {
+    const foundIdx = VOLUMES.findIndex((v) => v.id === leggiParam);
+    if (foundIdx >= 0) {
+      state.idx = foundIdx;
+      renderHero(false);
+      openDialog(foundIdx, 'read');
+    }
+  }
 })();
