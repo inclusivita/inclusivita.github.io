@@ -314,6 +314,29 @@
   const themePop = document.getElementById('theme-popover');
   const themeTrigger = document.getElementById('theme-trigger');
 
+  const dockOriginals = dockGrid ? Array.from(dockGrid.querySelectorAll('.dock-btn')) : [];
+  const dockLoop = { setWidth: 0, timer: null, firstMid: dockOriginals[0] || null, firstNext: null };
+  if (dockGrid && dockOriginals.length > 1) {
+    const prevFrag = document.createDocumentFragment();
+    const nextFrag = document.createDocumentFragment();
+    dockOriginals.forEach((orig, idx) => {
+      const cPrev = orig.cloneNode(true);
+      cPrev.dataset.dockClone = 'prev';
+      cPrev.setAttribute('aria-hidden', 'true');
+      cPrev.setAttribute('tabindex', '-1');
+      prevFrag.appendChild(cPrev);
+
+      const cNext = orig.cloneNode(true);
+      cNext.dataset.dockClone = 'next';
+      cNext.setAttribute('aria-hidden', 'true');
+      cNext.setAttribute('tabindex', '-1');
+      if (idx === 0) dockLoop.firstNext = cNext;
+      nextFrag.appendChild(cNext);
+    });
+    dockGrid.insertBefore(prevFrag, dockOriginals[0]);
+    dockGrid.appendChild(nextFrag);
+  }
+
   function readSavedTheme() {
     try {
       const val = localStorage.getItem(STORAGE_KEY);
@@ -377,7 +400,7 @@
     const themeIcons = { auto: '#icon-system', light: '#icon-sun', dark: '#icon-moon', easy: '#icon-glasses' };
     const trigUse = themeTrigger ? themeTrigger.querySelector('use') : null;
     if (trigUse) trigUse.setAttribute('href', themeIcons[theme] || '#icon-sun');
-    if (typeof updateDockNav === 'function') requestAnimationFrame(updateDockNav);
+    if (typeof refreshDockLoop === 'function') requestAnimationFrame(refreshDockLoop);
   }
 
   function applyTheme(theme, persist) {
@@ -606,7 +629,7 @@
     renderPreview();
   }
 
-  function selectVolume(newIdx) {
+  function selectVolume(newIdx, preferredBtn) {
     const n = VOLUMES.length;
     const target = ((newIdx % n) + n) % n;
     const delta = (target - state.idx + n) % n;
@@ -615,7 +638,7 @@
     state.idx = target;
     if (heroRing) heroRing.style.setProperty('--ring-dur', Math.min(920, 420 + delta * 80) + 'ms');
     renderHero();
-    scrollActiveDockIntoView();
+    scrollActiveDockIntoView(preferredBtn);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.querySelector('.hero-title-box');
     if (box && !reduce) {
@@ -625,16 +648,69 @@
     }
   }
 
-  function updateDockNav() {
-    if (!dockGrid || !dockPrev || !dockNext) return;
-    const maxScroll = dockGrid.scrollWidth - dockGrid.clientWidth;
-    dockPrev.hidden = maxScroll <= 2 || dockGrid.scrollLeft <= 2;
-    dockNext.hidden = maxScroll <= 2 || dockGrid.scrollLeft >= maxScroll - 2;
+  function measureDockLoop() {
+    if (!dockGrid || !dockLoop.firstMid || !dockLoop.firstNext) return 0;
+    dockLoop.setWidth = dockLoop.firstNext.offsetLeft - dockLoop.firstMid.offsetLeft;
+    return dockLoop.setWidth;
   }
 
-  function scrollActiveDockIntoView() {
-    if (!dockGrid || dockGrid.scrollWidth <= dockGrid.clientWidth + 2) return;
-    const activeBtn = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
+  function setDockScrollInstant(left) {
+    if (!dockGrid) return;
+    const prevBehavior = dockGrid.style.scrollBehavior;
+    const prevSnap = dockGrid.style.scrollSnapType;
+    dockGrid.style.scrollBehavior = 'auto';
+    dockGrid.style.scrollSnapType = 'none';
+    dockGrid.scrollLeft = left;
+    void dockGrid.offsetLeft;
+    dockGrid.style.scrollBehavior = prevBehavior;
+    dockGrid.style.scrollSnapType = prevSnap;
+  }
+
+  function recenterDockSilently() {
+    if (!dockGrid || dockLoop.setWidth <= dockGrid.clientWidth + 2) return;
+    const sw = dockLoop.setWidth;
+    if (dockGrid.scrollLeft < sw * 0.5) setDockScrollInstant(dockGrid.scrollLeft + sw);
+    else if (dockGrid.scrollLeft >= sw * 1.5) setDockScrollInstant(dockGrid.scrollLeft - sw);
+  }
+
+  function updateDockNav() {
+    if (!dockGrid || !dockPrev || !dockNext) return;
+    const canLoop = dockLoop.setWidth > dockGrid.clientWidth + 2;
+    dockPrev.hidden = !canLoop;
+    dockNext.hidden = !canLoop;
+  }
+
+  function refreshDockLoop(initial) {
+    if (!dockGrid) return;
+    const oldSw = dockLoop.setWidth;
+    const sw = measureDockLoop();
+    if (sw > dockGrid.clientWidth + 2) {
+      if (initial || oldSw === 0) setDockScrollInstant(sw);
+      else if (Math.abs(sw - oldSw) > 1) {
+        const rel = ((dockGrid.scrollLeft % oldSw) + oldSw) % oldSw;
+        setDockScrollInstant(sw + (rel / oldSw) * sw);
+      } else {
+        recenterDockSilently();
+      }
+    }
+    updateDockNav();
+  }
+
+  function scrollActiveDockIntoView(preferredBtn) {
+    if (!dockGrid) return;
+    const sw = dockLoop.setWidth || measureDockLoop();
+    if (sw <= dockGrid.clientWidth + 2) return;
+    let activeBtn = preferredBtn || null;
+    if (!activeBtn || !dockGrid.contains(activeBtn)) {
+      const viewCenter = dockGrid.scrollLeft + dockGrid.clientWidth / 2;
+      const candidates = dockGrid.querySelectorAll('[data-pick="' + state.idx + '"]');
+      let bestDist = Infinity;
+      candidates.forEach((btn) => {
+        const center = btn.offsetLeft + btn.offsetWidth / 2;
+        const dist = Math.abs(center - viewCenter);
+        if (dist < bestDist) { bestDist = dist; activeBtn = btn; }
+      });
+    }
     if (!activeBtn) return;
     const targetLeft = activeBtn.offsetLeft - (dockGrid.clientWidth - activeBtn.offsetWidth) / 2;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -866,11 +942,25 @@
   document.getElementById('prev-vol').addEventListener('click', () => selectVolume(state.idx - 1));
   document.getElementById('next-vol').addEventListener('click', () => selectVolume(state.idx + 1));
 
+  if (heroRing) {
+    heroRing.addEventListener('transitionend', (e) => {
+      if (e.target !== heroRing || e.propertyName !== 'transform') return;
+      if (state.ringStep >= VOLUMES.length) {
+        state.ringStep = state.ringStep % VOLUMES.length;
+        const stepDeg = 360 / VOLUMES.length;
+        heroRing.style.transition = 'none';
+        heroRing.style.setProperty('--ring-angle', (-state.ringStep * stepDeg) + 'deg');
+        void heroRing.offsetWidth;
+        heroRing.style.transition = '';
+      }
+    });
+  }
+
   document.querySelectorAll('[data-pick]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.dataset.pick);
       if (target === state.idx && btn.classList.contains('c-slot')) openDialog(state.idx, 'toc');
-      else selectVolume(target);
+      else selectVolume(target, btn.classList.contains('dock-btn') ? btn : undefined);
     });
   });
 
@@ -889,17 +979,34 @@
     dockGrid.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault(); selectVolume(state.idx + 1);
-        const nb = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
-        if (nb) nb.focus();
+        const nb = dockOriginals[state.idx];
+        if (nb) nb.focus({ preventScroll: true });
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault(); selectVolume(state.idx - 1);
-        const pb = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
-        if (pb) pb.focus();
+        const pb = dockOriginals[state.idx];
+        if (pb) pb.focus({ preventScroll: true });
       }
     });
-    dockGrid.addEventListener('scroll', updateDockNav, { passive: true });
-    window.addEventListener('resize', updateDockNav, { passive: true });
+    dockGrid.addEventListener('scroll', () => {
+      const sw = dockLoop.setWidth;
+      if (sw > dockGrid.clientWidth + 2) {
+        if (dockGrid.scrollLeft < 24 || dockGrid.scrollLeft > sw * 2 - dockGrid.clientWidth - 24) {
+          recenterDockSilently();
+        }
+        clearTimeout(dockLoop.timer);
+        dockLoop.timer = setTimeout(recenterDockSilently, 140);
+      }
+      updateDockNav();
+    }, { passive: true });
+    if ('onscrollend' in window) {
+      dockGrid.addEventListener('scrollend', () => {
+        clearTimeout(dockLoop.timer);
+        recenterDockSilently();
+      }, { passive: true });
+    }
+    window.addEventListener('resize', () => refreshDockLoop(false), { passive: true });
     const scrollDockBy = (dir) => {
+      recenterDockSilently();
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const step = Math.max(220, Math.round(dockGrid.clientWidth * 0.65));
       dockGrid.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
@@ -979,9 +1086,9 @@
 
   applyTheme(state.theme, false);
   renderHero();
-  updateDockNav();
-  requestAnimationFrame(updateDockNav);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateDockNav);
+  refreshDockLoop(true);
+  requestAnimationFrame(() => refreshDockLoop(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refreshDockLoop(false));
 
   const leggiParam = params.get('leggi');
   if (leggiParam) {
