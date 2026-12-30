@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
@@ -317,10 +318,6 @@ def build_bw_overrides_css() -> str:
   background: #ffffff;
 }
 
-.cover-art {
-  filter: grayscale(100%) contrast(1.16) brightness(1.04);
-}
-
 .guide-tip,
 .needs-card,
 .takeaway-box {
@@ -546,7 +543,7 @@ def build_css(font_css: str, header_title: str, header_version: str, *, variant:
     bw = variant == "bw"
     easy = variant == "easy"
     easy_print = variant == "easy-print"
-    top_color = "#444444" if (bw or easy_print) else ("#4f5668" if easy else "#7c8498")
+    top_color = "#444444" if (bw or easy_print) else ("#4f5668" if easy else "#656d82")
     bot_left_color = "#333333" if (bw or easy_print) else ("#4b5263" if easy else "#656d82")
     bot_right_color = "#111111" if (bw or easy_print) else ("#1d2129" if easy else "#363d4f")
     extra_css = (
@@ -1435,7 +1432,7 @@ def render_toc_page(
         '<div class="chapter-accent" aria-hidden="true"></div>'
         '</header>'
         '<div class="cover-toc-card">'
-        f'<div class="toc-list">{toc_links}</div>'
+        f'<nav class="toc-list" aria-label="Indice">{toc_links}</nav>'
         '</div>'
         '<div class="toc-colophon">'
         f'<p><strong>Collana Inclusività</strong> · A cura di Luca Triferò · Versione {html.escape(version)}</p>'
@@ -1478,7 +1475,7 @@ def render_chapter_heading(
             else:
                 display_html = f'<b>{inline_fmt(rest)}</b>'
         else:
-            pill_html = f'<div class="chapter-kicker">Dimensione / Sezione {num:02d}</div>'
+            pill_html = f'<div class="chapter-kicker">Sezione {num:02d}</div>'
             display_html = f'<b>{inline_fmt(rest)}</b>'
     else:
         pill_html = f'<div class="chapter-kicker">{html.escape(pill)}</div>' if pill else ""
@@ -1502,7 +1499,7 @@ def render_chapter_heading(
 
 # ---------- GUIDE CONVERTERS ----------
 
-def chapters_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_pages: dict[int, int] | None) -> str:
+def chapters_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_pages: dict[int, int] | None) -> tuple[str, str, list[tuple[int, str]]]:
     lines = md.splitlines()
     n = len(lines)
     i = 0
@@ -1533,6 +1530,7 @@ def chapters_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
     out = [
         render_cover_page(cfg, cover_path, subtitle, version),
         render_toc_page(version, toc_items, toc_pages),
+        '<main>',
     ]
 
     first_chapter = True
@@ -1599,7 +1597,7 @@ def chapters_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
             out.append('<div class="table-card"><table><thead><tr>')
-            out.extend(f"<th>{fmt(hc)}</th>" for hc in header_cells)
+            out.extend(f'<th scope="col">{fmt(hc)}</th>' for hc in header_cells)
             out.append("</tr></thead><tbody>")
             for r in rows:
                 out.append("<tr>" + "".join(f"<td>{fmt(c)}</td>" for c in r) + "</tr>")
@@ -1726,10 +1724,11 @@ def chapters_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
 
         out.append(f"<p>{fmt(joined)}</p>")
 
-    return "\n".join(out)
+    out.append("</main>")
+    return "\n".join(out), subtitle, toc_items
 
 
-def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_pages: dict[int, int] | None) -> str:
+def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_pages: dict[int, int] | None) -> tuple[str, str, list[tuple[int, str]]]:
     lines = md.splitlines()
     n = len(lines)
     i = 0
@@ -1756,6 +1755,7 @@ def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
     out = [
         render_cover_page(cfg, cover_path, subtitle, version),
         render_toc_page(version, cfg["toc_items"], toc_pages),
+        '<main>',
     ]
 
     def fmt(s: str) -> str:
@@ -1885,7 +1885,304 @@ def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
 
         out.append(f"<p>{fmt(joined)}</p>")
 
-    return "\n".join(out)
+    out.append("</main>")
+    return "\n".join(out), subtitle, cfg["toc_items"]
+
+
+# ---------- PDF ACCESSIBILITY POST-PROCESSING (ISO 32000-1 §7.5.6) ----------
+
+_PDF_17_STD_TAGS = {
+    "Document", "Part", "Art", "Sect", "Div", "BlockQuote", "Caption", "TOC", "TOCI",
+    "Index", "NonStruct", "Private", "H", "H1", "H2", "H3", "H4", "H5", "H6", "P",
+    "L", "LI", "Lbl", "LBody", "Table", "TR", "TH", "TD", "THead", "TBody", "TFoot",
+    "Span", "Quote", "Note", "Reference", "BibEntry", "Code", "Link", "Annot",
+    "Ruby", "RB", "RT", "RP", "Warichu", "WT", "WP", "Figure", "Formula", "Form",
+}
+
+_CUSTOM_ROLE_MAP = {
+    "Strong": "Span",
+    "Em": "Span",
+    "Nav": "Part",
+    "Main": "Part",
+    "Header": "Div",
+    "Footer": "Div",
+    "Section": "Sect",
+    "Article": "Art",
+    "Aside": "Sect",
+    "Sub": "Span",
+    "Sup": "Span",
+    "URI": "Link",
+}
+
+_BW_COVER_SCRIPT = (
+    "<script>(function(){"
+    "function conv(img){"
+    "if(!img||img.dataset.bwDone)return;"
+    "try{"
+    "var w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;"
+    "var c=document.createElement('canvas');c.width=w;c.height=h;"
+    "var ctx=c.getContext('2d');"
+    "ctx.filter='grayscale(100%) contrast(1.16) brightness(1.04)';"
+    "ctx.drawImage(img,0,0,w,h);"
+    "img.dataset.bwDone='1';"
+    "img.src=c.toDataURL('image/jpeg',0.92);"
+    "}catch(e){}"
+    "}"
+    "var img=document.querySelector('.cover-art');"
+    "if(img){if(img.complete)conv(img);else img.addEventListener('load',function(){conv(img);},{once:true});}"
+    "})();</script>"
+)
+
+
+def _pdf_utf16be_hex(text: str) -> bytes:
+    return b"<" + (b"\xfe\xff" + text.encode("utf-16-be")).hex().upper().encode("ascii") + b">"
+
+
+def _pdf_date_to_xmp(pdf_date: str) -> str:
+    m = re.match(r"D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})([+-Z])(\d{2})?'?(\d{2})?'?", pdf_date)
+    if not m:
+        return ""
+    y, mo, d, hh, mm, ss, sign, tzh, tzm = m.groups()
+    if sign == "Z":
+        return f"{y}-{mo}-{d}T{hh}:{mm}:{ss}Z"
+    return f"{y}-{mo}-{d}T{hh}:{mm}:{ss}{sign}{tzh or '00'}:{tzm or '00'}"
+
+
+def _extract_pdf_str_entry(info_body: bytes, key: bytes) -> bytes | None:
+    m = re.search(rb"/" + key + rb"\s*\(((?:\\.|[^\\)])*)\)", info_body)
+    return m.group(1) if m else None
+
+
+def _inject_dict_entries(dict_body: bytes, extra_lines: bytes) -> bytes:
+    idx = dict_body.rfind(b">>")
+    if idx < 0:
+        raise RuntimeError("Malformed PDF dictionary object")
+    prefix = dict_body[:idx].rstrip()
+    suffix = dict_body[idx:]
+    return prefix + b"\n" + extra_lines + suffix
+
+
+def _build_xmp_metadata(title: str, author: str, description: str, producer: str, xmp_date: str) -> bytes:
+    rights = "Creative Commons Attribuzione, Non opere derivate 4.0 Internazionale (CC BY-ND 4.0)"
+    date_tags = ""
+    if xmp_date:
+        date_tags = (
+            f"      <xmp:CreateDate>{html.escape(xmp_date)}</xmp:CreateDate>\n"
+            f"      <xmp:ModifyDate>{html.escape(xmp_date)}</xmp:ModifyDate>\n"
+        )
+    xml_body = (
+        '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>\n'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/">\n'
+        '  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
+        '    <rdf:Description rdf:about=""\n'
+        '        xmlns:dc="http://purl.org/dc/elements/1.1/"\n'
+        '        xmlns:pdf="http://ns.adobe.com/pdf/1.3/"\n'
+        '        xmlns:xmp="http://ns.adobe.com/xap/1.0/">\n'
+        '      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">'
+        f'{html.escape(title)}</rdf:li></rdf:Alt></dc:title>\n'
+        '      <dc:creator><rdf:Seq><rdf:li>'
+        f'{html.escape(author)}</rdf:li></rdf:Seq></dc:creator>\n'
+        '      <dc:description><rdf:Alt><rdf:li xml:lang="x-default">'
+        f'{html.escape(description)}</rdf:li></rdf:Alt></dc:description>\n'
+        '      <dc:language><rdf:Bag><rdf:li>it</rdf:li></rdf:Bag></dc:language>\n'
+        '      <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">'
+        f'{html.escape(rights)}</rdf:li></rdf:Alt></dc:rights>\n'
+        f'      <pdf:Producer>{html.escape(producer)}</pdf:Producer>\n'
+        f'{date_tags}'
+        '    </rdf:Description>\n'
+        '  </rdf:RDF>\n'
+        '</x:xmpmeta>\n'
+        '<?xpacket end="w"?>'
+    )
+    raw = xml_body.encode("utf-8")
+    # Validate XML well-formedness before embedding
+    ET.fromstring(xml_body.split("?>", 1)[1].rsplit("<?xpacket", 1)[0].strip())
+    assert "pdfuaid" not in xml_body, "Must not declare pdfuaid without formal veraPDF certification"
+    return raw
+
+
+def enhance_pdf_accessibility(
+    pdf_path: Path,
+    *,
+    title: str,
+    subtitle: str,
+    version: str,
+    toc_items: list[tuple[int, str]],
+    dests: list[int],
+) -> None:
+    pdf_bytes = pdf_path.read_bytes()
+    if not pdf_bytes.endswith(b"\n"):
+        pdf_bytes += b"\n"
+
+    sx_matches = list(re.finditer(rb"startxref\r?\n(\d+)\r?\n%%EOF", pdf_bytes))
+    if not sx_matches:
+        raise RuntimeError(f"{pdf_path.name}: missing startxref/EOF")
+    prev_xref = int(sx_matches[-1].group(1))
+
+    tr_matches = list(re.finditer(rb"trailer\r?\n<<(.*?)>>", pdf_bytes, re.DOTALL))
+    if not tr_matches:
+        raise RuntimeError(f"{pdf_path.name}: missing trailer dictionary")
+    trailer = tr_matches[-1].group(1)
+    size_m = re.search(rb"/Size\s+(\d+)", trailer)
+    root_m = re.search(rb"/Root\s+(\d+)\s+0\s+R", trailer)
+    info_m = re.search(rb"/Info\s+(\d+)\s+0\s+R", trailer)
+    if not (size_m and root_m and info_m):
+        raise RuntimeError(f"{pdf_path.name}: incomplete trailer entries")
+    prev_size = int(size_m.group(1))
+    root_num = int(root_m.group(1))
+    info_num = int(info_m.group(1))
+
+    objs = _parse_pdf_objects(pdf_bytes)
+    pages = _ordered_page_obj_nums(objs)
+    cat_body = objs[root_num]
+    info_body = objs[info_num]
+    st_m = re.search(rb"/StructTreeRoot\s+(\d+)\s+0\s+R", cat_body)
+    if not st_m:
+        raise RuntimeError(f"{pdf_path.name}: missing /StructTreeRoot")
+    st_num = int(st_m.group(1))
+    st_body = objs[st_num]
+
+    # Collect non-standard /S tags for /RoleMap
+    non_std_tags: set[str] = set()
+    for body in objs.values():
+        if b"/Type /StructElem" not in body:
+            continue
+        sm = re.search(rb"/S\s*/([^\s/<>\[\]()]+)", body)
+        if sm:
+            tag = sm.group(1).decode("latin1")
+            if tag not in _PDF_17_STD_TAGS:
+                non_std_tags.add(tag)
+
+    role_map_pairs = []
+    for tag in sorted(non_std_tags):
+        mapped = _CUSTOM_ROLE_MAP.get(tag, "Span")
+        role_map_pairs.append(f"/{tag} /{mapped}".encode("ascii"))
+
+    # Preserve original /Creator, /Producer, /CreationDate, /ModDate
+    orig_creator = _extract_pdf_str_entry(info_body, b"Creator")
+    orig_producer = _extract_pdf_str_entry(info_body, b"Producer")
+    orig_cdate = _extract_pdf_str_entry(info_body, b"CreationDate")
+    orig_mdate = _extract_pdf_str_entry(info_body, b"ModDate")
+    producer_str = (orig_producer.decode("latin1") if orig_producer else "Skia/PDF").replace("\\(", "(").replace("\\)", ")")
+    xmp_date = _pdf_date_to_xmp(orig_cdate.decode("latin1")) if orig_cdate else ""
+
+    author = "Luca Triferò"
+    keywords = f"Collana Inclusività, guida divulgativa, versione {version}, CC BY-ND 4.0"
+
+    info_lines = [
+        b"/Title " + _pdf_utf16be_hex(title),
+        b"/Author " + _pdf_utf16be_hex(author),
+        b"/Subject " + _pdf_utf16be_hex(subtitle),
+        b"/Keywords " + _pdf_utf16be_hex(keywords),
+    ]
+    if orig_creator is not None:
+        info_lines.append(b"/Creator (" + orig_creator + b")")
+    if orig_producer is not None:
+        info_lines.append(b"/Producer (" + orig_producer + b")")
+    if orig_cdate is not None:
+        info_lines.append(b"/CreationDate (" + orig_cdate + b")")
+    if orig_mdate is not None:
+        info_lines.append(b"/ModDate (" + orig_mdate + b")")
+    new_info_body = b"<<\n" + b"\n".join(info_lines) + b"\n>>"
+
+    # Allocate new objects
+    xmp_num = prev_size
+    outlines_num = prev_size + 1
+    outline_entries = [("Indice", pages[1])] + [
+        (f"{idx:02d}. {label}", pages[dest_pg - 1])
+        for (idx, label), dest_pg in zip(toc_items, dests)
+    ]
+    item_nums = [outlines_num + 1 + k for k in range(len(outline_entries))]
+    new_size = outlines_num + 1 + len(outline_entries)
+
+    xmp_raw = _build_xmp_metadata(title, author, subtitle, producer_str, xmp_date)
+    xmp_obj_body = (
+        f"<<\n/Type /Metadata\n/Subtype /XML\n/Length {len(xmp_raw)}\n>>\nstream\n".encode("ascii")
+        + xmp_raw
+        + b"\nendstream"
+    )
+
+    outlines_body = (
+        f"<<\n/Type /Outlines\n/First {item_nums[0]} 0 R\n/Last {item_nums[-1]} 0 R\n/Count {len(item_nums)}\n>>"
+    ).encode("ascii")
+
+    updated_objs: dict[int, bytes] = {
+        info_num: new_info_body,
+        xmp_num: xmp_obj_body,
+        outlines_num: outlines_body,
+    }
+
+    for k, (ol_title, pg_obj) in enumerate(outline_entries):
+        lines = [
+            b"/Title " + _pdf_utf16be_hex(ol_title),
+            f"/Parent {outlines_num} 0 R".encode("ascii"),
+            f"/Dest [{pg_obj} 0 R /Fit]".encode("ascii"),
+        ]
+        if k > 0:
+            lines.append(f"/Prev {item_nums[k - 1]} 0 R".encode("ascii"))
+        if k < len(outline_entries) - 1:
+            lines.append(f"/Next {item_nums[k + 1]} 0 R".encode("ascii"))
+        updated_objs[item_nums[k]] = b"<<\n" + b"\n".join(lines) + b"\n>>"
+
+    if role_map_pairs and b"/RoleMap" not in st_body:
+        rm_line = b"/RoleMap << " + b" ".join(role_map_pairs) + b" >>"
+        updated_objs[st_num] = _inject_dict_entries(st_body, rm_line)
+
+    cat_extra = f"/Metadata {xmp_num} 0 R\n/Outlines {outlines_num} 0 R".encode("ascii")
+    updated_objs[root_num] = _inject_dict_entries(cat_body, cat_extra)
+
+    # Write incremental update (ISO 32000-1 §7.5.6)
+    buf = bytearray(pdf_bytes)
+    offsets: dict[int, int] = {}
+    for obj_num in sorted(updated_objs):
+        offsets[obj_num] = len(buf)
+        buf.extend(f"{obj_num} 0 obj\n".encode("ascii"))
+        buf.extend(updated_objs[obj_num])
+        buf.extend(b"\nendobj\n")
+
+    xref_offset = len(buf)
+    buf.extend(b"xref\n")
+    sorted_nums = sorted(offsets)
+    idx = 0
+    while idx < len(sorted_nums):
+        start = sorted_nums[idx]
+        end = start
+        while idx + 1 < len(sorted_nums) and sorted_nums[idx + 1] == end + 1:
+            idx += 1
+            end = sorted_nums[idx]
+        count = end - start + 1
+        buf.extend(f"{start} {count}\n".encode("ascii"))
+        for n in range(start, end + 1):
+            buf.extend(f"{offsets[n]:010d} 00000 n \n".encode("ascii"))
+        idx += 1
+
+    buf.extend(
+        f"trailer\n<<\n/Size {new_size}\n/Root {root_num} 0 R\n/Info {info_num} 0 R\n/Prev {prev_xref}\n>>\n"
+        f"startxref\n{xref_offset}\n%%EOF\n".encode("ascii")
+    )
+    final_bytes = bytes(buf)
+    pdf_path.write_bytes(final_bytes)
+
+    # Self-check every incremental xref offset and key accessibility structures
+    for n, off in offsets.items():
+        expected_hdr = f"{n} 0 obj".encode("ascii")
+        assert final_bytes[off:off + len(expected_hdr)] == expected_hdr, (
+            f"{pdf_path.name}: bad incremental xref offset for obj {n}"
+        )
+    chk_objs = _parse_pdf_objects(final_bytes)
+    chk_cat = chk_objs[root_num]
+    assert b"/Marked true" in chk_cat, f"{pdf_path.name}: missing /Marked true"
+    assert b"/Lang (it)" in chk_cat, f"{pdf_path.name}: missing /Lang (it)"
+    assert b"/DisplayDocTitle true" in chk_cat, f"{pdf_path.name}: missing /DisplayDocTitle true"
+    assert f"/Metadata {xmp_num} 0 R".encode("ascii") in chk_cat, f"{pdf_path.name}: missing /Metadata"
+    assert f"/Outlines {outlines_num} 0 R".encode("ascii") in chk_cat, f"{pdf_path.name}: missing /Outlines"
+    if role_map_pairs:
+        assert b"/RoleMap" in chk_objs[st_num], f"{pdf_path.name}: missing /RoleMap"
+    has_fig_alt = any(
+        (b"/S /Figure" in b and b"/Alt" in b) for b in chk_objs.values()
+    )
+    assert has_fig_alt, f"{pdf_path.name}: missing /S /Figure with /Alt"
+    print(f"[{pdf_path.name}] enhanced: RoleMap={sorted(non_std_tags)} | Bookmarks={len(item_nums)} | XMP={len(xmp_raw)}B")
 
 
 # ---------- RENDERING & VALIDATION ----------
@@ -1959,20 +2256,23 @@ def build_guide(slug: str, *, variant: str = "color"):
     css = build_css(build_font_faces(), header_title, header_version, variant=variant)
     converter = chapters_md_to_html if cfg["mode"] == "chapters" else glossary_md_to_html
 
-    def make_html(toc_pages: dict[int, int] | None) -> tuple[str, str]:
-        body = converter(md, cfg, cover_path, version, toc_pages)
+    def make_html(toc_pages: dict[int, int] | None) -> tuple[str, str, str, list[tuple[int, str]]]:
+        body, subtitle, toc_items = converter(md, cfg, cover_path, version, toc_pages)
+        bw_script = _BW_COVER_SCRIPT if variant in ("bw", "easy-print") else ""
         full = (
             '<!doctype html><html lang="it"><head><meta charset="utf-8">'
+            '<meta name="author" content="Luca Triferò">'
+            f'<meta name="description" content="{html.escape(subtitle)}">'
             f'<title>{html.escape(cfg["title"])}</title>'
-            f'<style>{css}</style></head><body>{body}</body></html>'
+            f'<style>{css}</style></head><body>{body}{bw_script}</body></html>'
         )
-        return body, full
+        return body, full, subtitle, toc_items
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_html = Path(tmpdir) / f"{slug}-{variant}.html"
 
         # Pass 1: discover real destination pages for every TOC entry
-        _, full_p1 = make_html(toc_pages=None)
+        _, full_p1, _, _ = make_html(toc_pages=None)
         tmp_html.write_text(full_p1, encoding="utf-8", newline="\n")
         render_pdf(tmp_html, out_pdf)
         dests = get_page_link_dests(out_pdf, page_index_0based=1)
@@ -1983,7 +2283,7 @@ def build_guide(slug: str, *, variant: str = "color"):
         toc_pages = {idx + 1: p for idx, p in enumerate(dests)}
 
         # Pass 2: inject real page numbers and render final PDF
-        body_p2, full_p2 = make_html(toc_pages=toc_pages)
+        body_p2, full_p2, subtitle, toc_items = make_html(toc_pages=toc_pages)
         tmp_html.write_text(full_p2, encoding="utf-8", newline="\n")
         render_pdf(tmp_html, out_pdf)
 
@@ -1991,6 +2291,14 @@ def build_guide(slug: str, *, variant: str = "color"):
     total_pages = get_pdf_page_count(out_pdf)
     dests_final = get_page_link_dests(out_pdf, page_index_0based=1)
     assert dests_final == dests, f"{slug}:{variant}: TOC page numbers shifted on pass 2 ({dests} -> {dests_final})"
+    enhance_pdf_accessibility(
+        out_pdf,
+        title=cfg["title"],
+        subtitle=subtitle,
+        version=version,
+        toc_items=toc_items,
+        dests=dests_final,
+    )
     size_kb = out_pdf.stat().st_size / 1024
     print(f"[{slug}:{variant}] DONE -> {out_pdf.name} | {total_pages} pages | {size_kb:.1f} KB | TOC: {toc_pages}")
 

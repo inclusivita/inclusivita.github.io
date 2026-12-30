@@ -398,6 +398,7 @@ button, input, select {
   color: var(--ink-2);
   text-decoration: none;
   text-underline-offset: 5px;
+  line-height: 1;
   transition: color 160ms ease;
 }
 
@@ -427,13 +428,15 @@ button, input, select {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 9999px;
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink);
   font-size: 0.85rem;
   font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
@@ -930,11 +933,20 @@ button, input, select {
 
 @media (max-width: 640px) {
   .vol-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1;
     font-size: 0.8rem;
-    gap: 4px;
   }
   .vol-tab {
-    padding: 5px 9px;
+    width: 100%;
+    text-align: center;
+    min-height: 34px;
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -1024,10 +1036,13 @@ button, input, select {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 13px 24px;
+  min-height: 46px;
+  padding: 12px 24px;
   border-radius: 9999px;
   font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: transform 160ms ease, opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
@@ -1084,13 +1099,18 @@ button, input, select {
 }
 
 .fmt-pill {
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 14px;
   border-radius: 9999px;
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink-2);
   font-size: 0.82rem;
   font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -1352,22 +1372,31 @@ button, input, select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-card-primary,
+.card-read-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .btn-card-primary {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 16px;
-  border-radius: 9999px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  transition: opacity 160ms ease;
+  border: 1px solid var(--accent);
 }
 
 .btn-card-primary:hover {
@@ -1375,15 +1404,14 @@ button, input, select {
 }
 
 .card-read-link {
-  font-size: 0.88rem;
-  font-weight: 500;
+  background: var(--surface);
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+  border: 1px solid var(--rule);
+}
+
+.card-read-link:hover {
+  border-color: var(--ink-2);
+  background: var(--soft);
 }
 
 /* Banda interattiva Formati con anteprima A4 live */
@@ -1959,6 +1987,8 @@ dialog::backdrop {
 
 .dlg-switch {
   display: inline-flex;
+  align-items: center;
+  min-height: 34px;
   border: 1px solid var(--rule);
   border-radius: 9999px;
   padding: 2px;
@@ -1966,11 +1996,16 @@ dialog::backdrop {
 }
 
 .dlg-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
   border: 0;
   border-radius: 9999px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1;
   background: transparent;
   color: var(--ink-2);
   cursor: pointer;
@@ -1983,15 +2018,20 @@ dialog::backdrop {
 
 .dlg-close-form {
   margin: 0;
-  display: inline;
+  display: inline-flex;
 }
 
 .dlg-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
   border: 0;
-  padding: 7px 15px;
+  padding: 6px 16px;
   border-radius: 9999px;
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1;
   background: var(--accent);
   color: var(--accent-ink);
   cursor: pointer;
