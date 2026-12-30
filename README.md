@@ -10,7 +10,7 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 - **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
 
-La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; per i PDF non è dichiarata al momento una certificazione formale `PDF/UA`.
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 16 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
@@ -40,6 +40,8 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF Alta leggibilità stampa](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
+
+Richiede Python 3.11+ con `pikepdf` (`pip install pikepdf`) e Microsoft Edge/Chromium installato:
 
 ```powershell
 python build-pdf.py

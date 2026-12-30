@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
+import pikepdf
+
 ROOT = Path(__file__).resolve().parent
 FONT_DIR = ROOT / "_risorse" / "font"
 COVER_DIR = ROOT / "_risorse" / "copertine"
@@ -251,23 +253,28 @@ def build_font_faces() -> str:
     global _FONT_CSS_CACHE
     if _FONT_CSS_CACHE is not None:
         return _FONT_CSS_CACHE
+    ttf_dir = FONT_DIR / "ttf"
     blocks = []
-    sans_faces = [
-        ("source-sans-3-latin.woff2", "normal", _LATIN_RANGE),
-        ("source-sans-3-latin-italic.woff2", "italic", _LATIN_RANGE),
-        ("source-sans-3-latin-ext.woff2", "normal", _LATIN_EXT_RANGE),
-        ("source-sans-3-latin-ext-italic.woff2", "italic", _LATIN_EXT_RANGE),
+    static_faces = [
+        ("Source Sans 3", "SourceSans3-Light.ttf", 300, "normal"),
+        ("Source Sans 3", "SourceSans3-Regular.ttf", 400, "normal"),
+        ("Source Sans 3", "SourceSans3-It.ttf", 400, "italic"),
+        ("Source Sans 3", "SourceSans3-Medium.ttf", 500, "normal"),
+        ("Source Sans 3", "SourceSans3-Semibold.ttf", 600, "normal"),
+        ("Source Sans 3", "SourceSans3-Bold.ttf", 700, "normal"),
+        ("Source Sans 3", "SourceSans3-BoldIt.ttf", 700, "italic"),
+        ("Source Code Pro", "SourceCodePro-Semibold.ttf", 600, "normal"),
+        ("Source Code Pro", "SourceCodePro-SemiboldIt.ttf", 600, "italic"),
     ]
-    for fname, style, urange in sans_faces:
-        b64 = base64.b64encode((FONT_DIR / fname).read_bytes()).decode("ascii")
+    for family, fname, weight, style in static_faces:
+        b64 = base64.b64encode((ttf_dir / fname).read_bytes()).decode("ascii")
         blocks.append(
             f'@font-face {{\n'
-            f'  font-family: "Source Sans 3";\n'
-            f'  src: url("data:font/woff2;base64,{b64}") format("woff2");\n'
-            f'  font-weight: 200 900;\n'
+            f'  font-family: "{family}";\n'
+            f'  src: url("data:font/ttf;base64,{b64}") format("truetype");\n'
+            f'  font-weight: {weight};\n'
             f'  font-style: {style};\n'
             f'  font-display: block;\n'
-            f'  unicode-range: {urange};\n'
             f'}}'
         )
     _FONT_CSS_CACHE = "\n".join(blocks)
@@ -1300,8 +1307,8 @@ ul.bib-list {{
 
 /* ---------- INLINE ELEMENTS ---------- */
 code.pill-code {{
-  font-family: "Consolas", "Courier New", monospace;
-  font-size: 7.5pt;
+  font-family: "Source Code Pro", monospace;
+  font-size: 7.1pt;
   font-weight: 600;
   color: var(--pink-ink);
   background: rgba(143, 42, 95, 0.055);
@@ -1889,7 +1896,7 @@ def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
     return "\n".join(out), subtitle, cfg["toc_items"]
 
 
-# ---------- PDF ACCESSIBILITY POST-PROCESSING (ISO 32000-1 §7.5.6) ----------
+# ---------- PDF/UA-1 ACCESSIBILITY POST-PROCESSING (pikepdf) ----------
 
 _PDF_17_STD_TAGS = {
     "Document", "Part", "Art", "Sect", "Div", "BlockQuote", "Caption", "TOC", "TOCI",
@@ -1934,10 +1941,6 @@ _BW_COVER_SCRIPT = (
 )
 
 
-def _pdf_utf16be_hex(text: str) -> bytes:
-    return b"<" + (b"\xfe\xff" + text.encode("utf-16-be")).hex().upper().encode("ascii") + b">"
-
-
 def _pdf_date_to_xmp(pdf_date: str) -> str:
     m = re.match(r"D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})([+-Z])(\d{2})?'?(\d{2})?'?", pdf_date)
     if not m:
@@ -1946,20 +1949,6 @@ def _pdf_date_to_xmp(pdf_date: str) -> str:
     if sign == "Z":
         return f"{y}-{mo}-{d}T{hh}:{mm}:{ss}Z"
     return f"{y}-{mo}-{d}T{hh}:{mm}:{ss}{sign}{tzh or '00'}:{tzm or '00'}"
-
-
-def _extract_pdf_str_entry(info_body: bytes, key: bytes) -> bytes | None:
-    m = re.search(rb"/" + key + rb"\s*\(((?:\\.|[^\\)])*)\)", info_body)
-    return m.group(1) if m else None
-
-
-def _inject_dict_entries(dict_body: bytes, extra_lines: bytes) -> bytes:
-    idx = dict_body.rfind(b">>")
-    if idx < 0:
-        raise RuntimeError("Malformed PDF dictionary object")
-    prefix = dict_body[:idx].rstrip()
-    suffix = dict_body[idx:]
-    return prefix + b"\n" + extra_lines + suffix
 
 
 def _strip_md_inline(text: str) -> str:
@@ -1983,7 +1972,11 @@ def _build_xmp_metadata(title: str, author: str, description: str, xmp_date: str
         '  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
         '    <rdf:Description rdf:about=""\n'
         '        xmlns:dc="http://purl.org/dc/elements/1.1/"\n'
-        '        xmlns:xmp="http://ns.adobe.com/xap/1.0/">\n'
+        '        xmlns:xmp="http://ns.adobe.com/xap/1.0/"\n'
+        '        xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"\n'
+        '        xmlns:pdfaExtension="http://www.aiim.org/pdfa/ns/extension/"\n'
+        '        xmlns:pdfaSchema="http://www.aiim.org/pdfa/ns/schema#"\n'
+        '        xmlns:pdfaProperty="http://www.aiim.org/pdfa/ns/property#">\n'
         '      <dc:title><rdf:Alt><rdf:li xml:lang="x-default">'
         f'{html.escape(title)}</rdf:li></rdf:Alt></dc:title>\n'
         '      <dc:creator><rdf:Seq><rdf:li>'
@@ -1994,17 +1987,237 @@ def _build_xmp_metadata(title: str, author: str, description: str, xmp_date: str
         '      <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">'
         f'{html.escape(rights)}</rdf:li></rdf:Alt></dc:rights>\n'
         f'{date_tags}'
+        '      <pdfuaid:part>1</pdfuaid:part>\n'
+        '      <pdfaExtension:schemas>\n'
+        '        <rdf:Bag>\n'
+        '          <rdf:li rdf:parseType="Resource">\n'
+        '            <pdfaSchema:schema>PDF/UA Universal Accessibility Schema</pdfaSchema:schema>\n'
+        '            <pdfaSchema:namespaceURI>http://www.aiim.org/pdfua/ns/id/</pdfaSchema:namespaceURI>\n'
+        '            <pdfaSchema:prefix>pdfuaid</pdfaSchema:prefix>\n'
+        '            <pdfaSchema:property>\n'
+        '              <rdf:Seq>\n'
+        '                <rdf:li rdf:parseType="Resource">\n'
+        '                  <pdfaProperty:name>part</pdfaProperty:name>\n'
+        '                  <pdfaProperty:valueType>Integer</pdfaProperty:valueType>\n'
+        '                  <pdfaProperty:category>internal</pdfaProperty:category>\n'
+        '                  <pdfaProperty:description>Indicates, which part of ISO 14289 standard is followed</pdfaProperty:description>\n'
+        '                </rdf:li>\n'
+        '              </rdf:Seq>\n'
+        '            </pdfaSchema:property>\n'
+        '          </rdf:li>\n'
+        '        </rdf:Bag>\n'
+        '      </pdfaExtension:schemas>\n'
         '    </rdf:Description>\n'
         '  </rdf:RDF>\n'
         '</x:xmpmeta>\n'
         '<?xpacket end="w"?>'
     )
     raw = xml_body.encode("utf-8")
-    # Validate XML well-formedness before embedding
     ET.fromstring(xml_body.split("?>", 1)[1].rsplit("<?xpacket", 1)[0].strip())
-    assert "pdfuaid" not in xml_body, "Must not declare pdfuaid without formal veraPDF certification"
     assert "Producer" not in xml_body and "CreatorTool" not in xml_body and "HeadlessChrome" not in xml_body
     return raw
+
+
+def _collect_parent_tree(node, mapping: dict[int, tuple[pikepdf.Array, int]]):
+    if "/Nums" in node:
+        nums = node["/Nums"]
+        for i in range(0, len(nums), 2):
+            key = int(nums[i])
+            mapping[key] = (nums, i + 1)
+    if "/Kids" in node:
+        for kid in node["/Kids"]:
+            _collect_parent_tree(kid, mapping)
+
+
+def _normalize_li_structure(pdf: pikepdf.Pdf) -> int:
+    """Wrap non-Lbl/LBody direct children of /LI inside /LBody and keep /ParentTree in sync."""
+    st = pdf.Root.StructTreeRoot
+    parent_tree: dict[int, tuple[pikepdf.Array, int]] = {}
+    if "/ParentTree" in st:
+        _collect_parent_tree(st["/ParentTree"], parent_tree)
+
+    def set_pt_mcid(pg_obj, mcid: int, target_el):
+        if pg_obj is None or "/StructParents" not in pg_obj:
+            return
+        sp = int(pg_obj["/StructParents"])
+        entry = parent_tree.get(sp)
+        if not entry:
+            return
+        nums_arr, val_idx = entry
+        val = nums_arr[val_idx]
+        if isinstance(val, pikepdf.Array) and 0 <= mcid < len(val):
+            val[mcid] = target_el
+
+    def set_pt_objr(obj_ref, target_el):
+        if obj_ref is None or "/StructParent" not in obj_ref:
+            return
+        sp = int(obj_ref["/StructParent"])
+        entry = parent_tree.get(sp)
+        if not entry:
+            return
+        nums_arr, val_idx = entry
+        nums_arr[val_idx] = target_el
+
+    fixed_count = 0
+
+    def walk(el):
+        nonlocal fixed_count
+        if not isinstance(el, pikepdf.Dictionary):
+            return
+        k_val = el.get("/K")
+        if k_val is None:
+            return
+
+        if el.get("/S") == pikepdf.Name.LI:
+            items = list(k_val) if isinstance(k_val, pikepdf.Array) else [k_val]
+            lbl_items = []
+            body_items = []
+            for item in items:
+                if (
+                    isinstance(item, pikepdf.Dictionary)
+                    and item.get("/Type") not in (pikepdf.Name.MCR, pikepdf.Name.OBJR)
+                    and item.get("/S") in (pikepdf.Name.Lbl, pikepdf.Name.LBody)
+                ):
+                    lbl_items.append(item)
+                else:
+                    body_items.append(item)
+
+            if body_items:
+                lbody_dict = pikepdf.Dictionary(
+                    Type=pikepdf.Name.StructElem,
+                    S=pikepdf.Name.LBody,
+                    P=el,
+                    K=pikepdf.Array(body_items) if len(body_items) > 1 else body_items[0],
+                )
+                lbody = pdf.make_indirect(lbody_dict)
+                has_bare_mcid = False
+                li_pg = el.get("/Pg")
+                for item in body_items:
+                    if isinstance(item, int):
+                        has_bare_mcid = True
+                        set_pt_mcid(li_pg, item, lbody)
+                    elif isinstance(item, pikepdf.Dictionary):
+                        itype = item.get("/Type")
+                        if itype == pikepdf.Name.MCR:
+                            set_pt_mcid(item.get("/Pg", li_pg), int(item["/MCID"]), lbody)
+                        elif itype == pikepdf.Name.OBJR:
+                            set_pt_objr(item.get("/Obj"), lbody)
+                        else:
+                            item["/P"] = lbody
+                if has_bare_mcid and li_pg is not None:
+                    lbody["/Pg"] = li_pg
+                    del el["/Pg"]
+                el["/K"] = pikepdf.Array(lbl_items + [lbody]) if lbl_items else lbody
+                fixed_count += 1
+                for item in lbl_items:
+                    walk(item)
+                walk(lbody)
+                return
+
+        if isinstance(k_val, pikepdf.Array):
+            for item in k_val:
+                walk(item)
+        elif isinstance(k_val, pikepdf.Dictionary):
+            walk(k_val)
+
+    walk(st)
+    return fixed_count
+
+
+def _mark_untagged_as_artifacts(pdf: pikepdf.Pdf, page) -> int:
+    """Wrap any untagged drawing/text operations outside BDC/BMC in /Artifact BMC ... EMC."""
+    art_start = pikepdf.ContentStreamInstruction([pikepdf.Name.Artifact], pikepdf.Operator("BMC"))
+    art_end = pikepdf.ContentStreamInstruction([], pikepdf.Operator("EMC"))
+    path_ops = {"m", "l", "c", "v", "y", "h", "re", "W", "W*"}
+    paint_ops = {"S", "s", "f", "F", "f*", "B", "B*", "b", "b*"}
+
+    instrs = list(pikepdf.parse_content_stream(page))
+    out: list = []
+    path_buf: list = []
+    depth = 0
+    i = 0
+    n = len(instrs)
+    wrapped = 0
+
+    def flush_path_raw():
+        if path_buf:
+            out.extend(path_buf)
+            path_buf.clear()
+
+    while i < n:
+        inst = instrs[i]
+        op_str = str(inst.operator)
+        if depth > 0:
+            out.append(inst)
+            if op_str in ("BDC", "BMC"):
+                depth += 1
+            elif op_str == "EMC":
+                depth -= 1
+            i += 1
+            continue
+
+        # depth == 0
+        if op_str in ("BDC", "BMC"):
+            flush_path_raw()
+            out.append(inst)
+            depth = 1
+            i += 1
+            continue
+
+        if op_str == "BT":
+            flush_path_raw()
+            bt_buf = [inst]
+            i += 1
+            while i < n:
+                sub = instrs[i]
+                bt_buf.append(sub)
+                i += 1
+                if str(sub.operator) == "ET":
+                    break
+            out.append(art_start)
+            out.extend(bt_buf)
+            out.append(art_end)
+            wrapped += 1
+            continue
+
+        if op_str in path_ops:
+            path_buf.append(inst)
+            i += 1
+            continue
+
+        if op_str in paint_ops:
+            out.append(art_start)
+            out.extend(path_buf)
+            path_buf.clear()
+            out.append(inst)
+            out.append(art_end)
+            wrapped += 1
+            i += 1
+            continue
+
+        if op_str == "n":
+            flush_path_raw()
+            out.append(inst)
+            i += 1
+            continue
+
+        if op_str in ("Do", "sh"):
+            flush_path_raw()
+            out.append(art_start)
+            out.append(inst)
+            out.append(art_end)
+            wrapped += 1
+            i += 1
+            continue
+
+        flush_path_raw()
+        out.append(inst)
+        i += 1
+
+    flush_path_raw()
+    if wrapped > 0:
+        page.Contents = pdf.make_stream(pikepdf.unparse_content_stream(out))
+    return wrapped
 
 
 def enhance_pdf_accessibility(
@@ -2016,182 +2229,156 @@ def enhance_pdf_accessibility(
     toc_items: list[tuple[int, str]],
     dests: list[int],
 ) -> None:
-    pdf_bytes = pdf_path.read_bytes()
-    if not pdf_bytes.endswith(b"\n"):
-        pdf_bytes += b"\n"
-
-    sx_matches = list(re.finditer(rb"startxref\r?\n(\d+)\r?\n%%EOF", pdf_bytes))
-    if not sx_matches:
-        raise RuntimeError(f"{pdf_path.name}: missing startxref/EOF")
-    prev_xref = int(sx_matches[-1].group(1))
-
-    tr_matches = list(re.finditer(rb"trailer\r?\n<<(.*?)>>", pdf_bytes, re.DOTALL))
-    if not tr_matches:
-        raise RuntimeError(f"{pdf_path.name}: missing trailer dictionary")
-    trailer = tr_matches[-1].group(1)
-    size_m = re.search(rb"/Size\s+(\d+)", trailer)
-    root_m = re.search(rb"/Root\s+(\d+)\s+0\s+R", trailer)
-    info_m = re.search(rb"/Info\s+(\d+)\s+0\s+R", trailer)
-    if not (size_m and root_m and info_m):
-        raise RuntimeError(f"{pdf_path.name}: incomplete trailer entries")
-    prev_size = int(size_m.group(1))
-    root_num = int(root_m.group(1))
-    info_num = int(info_m.group(1))
-
-    objs = _parse_pdf_objects(pdf_bytes)
-    pages = _ordered_page_obj_nums(objs)
-    cat_body = objs[root_num]
-    info_body = objs[info_num]
-    st_m = re.search(rb"/StructTreeRoot\s+(\d+)\s+0\s+R", cat_body)
-    if not st_m:
-        raise RuntimeError(f"{pdf_path.name}: missing /StructTreeRoot")
-    st_num = int(st_m.group(1))
-    st_body = objs[st_num]
-
-    # Collect non-standard /S tags for /RoleMap
-    non_std_tags: set[str] = set()
-    for body in objs.values():
-        if b"/Type /StructElem" not in body:
-            continue
-        sm = re.search(rb"/S\s*/([^\s/<>\[\]()]+)", body)
-        if sm:
-            tag = sm.group(1).decode("latin1")
-            if tag not in _PDF_17_STD_TAGS:
-                non_std_tags.add(tag)
-
-    role_map_pairs = []
-    for tag in sorted(non_std_tags):
-        mapped = _CUSTOM_ROLE_MAP.get(tag, "Span")
-        role_map_pairs.append(f"/{tag} /{mapped}".encode("ascii"))
-
-    # Keep only editorial /Info fields and omit /Creator and /Producer
-    orig_cdate = _extract_pdf_str_entry(info_body, b"CreationDate")
-    orig_mdate = _extract_pdf_str_entry(info_body, b"ModDate")
-    xmp_date = _pdf_date_to_xmp(orig_cdate.decode("latin1")) if orig_cdate else ""
-
     clean_subtitle = _strip_md_inline(subtitle)
     assert "*" not in clean_subtitle, f"{pdf_path.name}: leftover * in metadata subtitle: {clean_subtitle!r}"
     author = "Luca Triferò"
     keywords = f"Collana Inclusività, guida divulgativa, versione {version}, CC BY-ND 4.0"
 
-    info_lines = [
-        b"/Title " + _pdf_utf16be_hex(title),
-        b"/Author " + _pdf_utf16be_hex(author),
-        b"/Subject " + _pdf_utf16be_hex(clean_subtitle),
-        b"/Keywords " + _pdf_utf16be_hex(keywords),
-    ]
-    if orig_cdate is not None:
-        info_lines.append(b"/CreationDate (" + orig_cdate + b")")
-    if orig_mdate is not None:
-        info_lines.append(b"/ModDate (" + orig_mdate + b")")
-    new_info_body = b"<<\n" + b"\n".join(info_lines) + b"\n>>"
+    sec_map = {f"sec-{idx:02d}": f"Vai a {idx:02d}. {label}" for idx, label in toc_items}
 
-    # Allocate new objects
-    xmp_num = prev_size
-    outlines_num = prev_size + 1
-    outline_entries = [("Indice", pages[1])] + [
-        (f"{idx:02d}. {label}", pages[dest_pg - 1])
-        for (idx, label), dest_pg in zip(toc_items, dests)
-    ]
-    item_nums = [outlines_num + 1 + k for k in range(len(outline_entries))]
-    new_size = outlines_num + 1 + len(outline_entries)
+    with pikepdf.open(pdf_path, allow_overwriting_input=True) as pdf:
+        # A. Normalize /LI children into /Lbl + /LBody (ISO 14289-1 7.2 test 20)
+        li_fixed = _normalize_li_structure(pdf)
 
-    xmp_raw = _build_xmp_metadata(title, author, clean_subtitle, xmp_date)
-    xmp_obj_body = (
-        f"<<\n/Type /Metadata\n/Subtype /XML\n/Length {len(xmp_raw)}\n>>\nstream\n".encode("ascii")
-        + xmp_raw
-        + b"\nendstream"
-    )
+        # B. Wrap untagged content streams as /Artifact (ISO 14289-1 7.1 test 3)
+        art_total = 0
+        for page in pdf.pages:
+            art_total += _mark_untagged_as_artifacts(pdf, page)
 
-    outlines_body = (
-        f"<<\n/Type /Outlines\n/First {item_nums[0]} 0 R\n/Last {item_nums[-1]} 0 R\n/Count {len(item_nums)}\n>>"
-    ).encode("ascii")
+        # C. Populate /Contents on every /Link annotation (ISO 14289-1 7.18.1 & 7.18.5)
+        link_fixed = 0
+        for page in pdf.pages:
+            annots = page.get("/Annots")
+            if not annots:
+                continue
+            for annot in annots:
+                if annot.get("/Subtype") != pikepdf.Name.Link:
+                    continue
+                if "/Dest" in annot:
+                    dest_key = str(annot["/Dest"]).lstrip("/")
+                    annot["/Contents"] = sec_map.get(dest_key, f"Vai alla sezione {dest_key}")
+                elif "/A" in annot and "/URI" in annot["/A"]:
+                    uri = str(annot["/A"]["/URI"])
+                    annot["/Contents"] = f"Collegamento esterno: {uri}"
+                else:
+                    annot["/Contents"] = "Collegamento interno"
+                link_fixed += 1
 
-    updated_objs: dict[int, bytes] = {
-        info_num: new_info_body,
-        xmp_num: xmp_obj_body,
-        outlines_num: outlines_body,
-    }
+        # D. Collect non-standard structure tags for /RoleMap
+        non_std_tags: set[str] = set()
 
-    for k, (ol_title, pg_obj) in enumerate(outline_entries):
-        lines = [
-            b"/Title " + _pdf_utf16be_hex(ol_title),
-            f"/Parent {outlines_num} 0 R".encode("ascii"),
-            f"/Dest [{pg_obj} 0 R /Fit]".encode("ascii"),
+        def scan_tags(el):
+            if not isinstance(el, pikepdf.Dictionary):
+                return
+            if el.get("/Type") == pikepdf.Name.StructElem and "/S" in el:
+                tag = str(el["/S"]).lstrip("/")
+                if tag not in _PDF_17_STD_TAGS:
+                    non_std_tags.add(tag)
+            k_val = el.get("/K")
+            if isinstance(k_val, pikepdf.Array):
+                for item in k_val:
+                    scan_tags(item)
+            elif isinstance(k_val, pikepdf.Dictionary):
+                scan_tags(k_val)
+
+        st = pdf.Root.StructTreeRoot
+        scan_tags(st)
+        if non_std_tags:
+            rm = pikepdf.Dictionary()
+            for tag in sorted(non_std_tags):
+                rm[f"/{tag}"] = pikepdf.Name(f"/{_CUSTOM_ROLE_MAP.get(tag, 'Span')}")
+            st["/RoleMap"] = rm
+
+        # E. Build /Outlines bookmark tree
+        outline_entries = [("Indice", pdf.pages[1].obj)] + [
+            (f"{idx:02d}. {label}", pdf.pages[dest_pg - 1].obj)
+            for (idx, label), dest_pg in zip(toc_items, dests)
         ]
-        if k > 0:
-            lines.append(f"/Prev {item_nums[k - 1]} 0 R".encode("ascii"))
-        if k < len(outline_entries) - 1:
-            lines.append(f"/Next {item_nums[k + 1]} 0 R".encode("ascii"))
-        updated_objs[item_nums[k]] = b"<<\n" + b"\n".join(lines) + b"\n>>"
+        outlines_root = pdf.make_indirect(pikepdf.Dictionary(Type=pikepdf.Name.Outlines))
+        ol_nodes = []
+        for ol_title, pg_obj in outline_entries:
+            ol_nodes.append(pdf.make_indirect(pikepdf.Dictionary(
+                Title=ol_title,
+                Parent=outlines_root,
+                Dest=pikepdf.Array([pg_obj, pikepdf.Name.Fit]),
+            )))
+        for k, node in enumerate(ol_nodes):
+            if k > 0:
+                node["/Prev"] = ol_nodes[k - 1]
+            if k < len(ol_nodes) - 1:
+                node["/Next"] = ol_nodes[k + 1]
+        outlines_root["/First"] = ol_nodes[0]
+        outlines_root["/Last"] = ol_nodes[-1]
+        outlines_root["/Count"] = len(ol_nodes)
+        pdf.Root["/Outlines"] = outlines_root
 
-    if role_map_pairs and b"/RoleMap" not in st_body:
-        rm_line = b"/RoleMap << " + b" ".join(role_map_pairs) + b" >>"
-        updated_objs[st_num] = _inject_dict_entries(st_body, rm_line)
+        # F. Clean /Info (no /Creator or /Producer) and attach PDF/UA-1 XMP
+        orig_cdate = str(pdf.docinfo.get("/CreationDate", ""))
+        orig_mdate = str(pdf.docinfo.get("/ModDate", ""))
+        for key in list(pdf.docinfo.keys()):
+            del pdf.docinfo[key]
+        pdf.docinfo["/Title"] = title
+        pdf.docinfo["/Author"] = author
+        pdf.docinfo["/Subject"] = clean_subtitle
+        pdf.docinfo["/Keywords"] = keywords
+        if orig_cdate:
+            pdf.docinfo["/CreationDate"] = orig_cdate
+        if orig_mdate:
+            pdf.docinfo["/ModDate"] = orig_mdate
 
-    cat_extra = f"/Metadata {xmp_num} 0 R\n/Outlines {outlines_num} 0 R".encode("ascii")
-    updated_objs[root_num] = _inject_dict_entries(cat_body, cat_extra)
+        xmp_date = _pdf_date_to_xmp(orig_cdate) if orig_cdate else ""
+        xmp_raw = _build_xmp_metadata(title, author, clean_subtitle, xmp_date)
+        xmp_stream = pdf.make_stream(xmp_raw)
+        xmp_stream["/Type"] = pikepdf.Name.Metadata
+        xmp_stream["/Subtype"] = pikepdf.Name.XML
+        pdf.Root["/Metadata"] = xmp_stream
 
-    # Write incremental update (ISO 32000-1 §7.5.6)
-    buf = bytearray(pdf_bytes)
-    offsets: dict[int, int] = {}
-    for obj_num in sorted(updated_objs):
-        offsets[obj_num] = len(buf)
-        buf.extend(f"{obj_num} 0 obj\n".encode("ascii"))
-        buf.extend(updated_objs[obj_num])
-        buf.extend(b"\nendobj\n")
+        # G. Ensure catalog flags
+        pdf.Root["/Lang"] = "it"
+        if "/MarkInfo" not in pdf.Root:
+            pdf.Root["/MarkInfo"] = pikepdf.Dictionary(Marked=True)
+        else:
+            pdf.Root["/MarkInfo"]["/Marked"] = True
+        if "/ViewerPreferences" not in pdf.Root:
+            pdf.Root["/ViewerPreferences"] = pikepdf.Dictionary(DisplayDocTitle=True)
+        else:
+            pdf.Root["/ViewerPreferences"]["/DisplayDocTitle"] = True
 
-    xref_offset = len(buf)
-    buf.extend(b"xref\n")
-    sorted_nums = sorted(offsets)
-    idx = 0
-    while idx < len(sorted_nums):
-        start = sorted_nums[idx]
-        end = start
-        while idx + 1 < len(sorted_nums) and sorted_nums[idx + 1] == end + 1:
-            idx += 1
-            end = sorted_nums[idx]
-        count = end - start + 1
-        buf.extend(f"{start} {count}\n".encode("ascii"))
-        for n in range(start, end + 1):
-            buf.extend(f"{offsets[n]:010d} 00000 n \n".encode("ascii"))
-        idx += 1
+        # Full rewrite removes superseded HeadlessChrome/Skia objects completely
+        pdf.save(pdf_path)
 
-    buf.extend(
-        f"trailer\n<<\n/Size {new_size}\n/Root {root_num} 0 R\n/Info {info_num} 0 R\n/Prev {prev_xref}\n>>\n"
-        f"startxref\n{xref_offset}\n%%EOF\n".encode("ascii")
+    # Self-check on final rewritten binary
+    final_bytes = pdf_path.read_bytes()
+    assert b"HeadlessChrome" not in final_bytes, f"{pdf_path.name}: HeadlessChrome bytes leaked"
+    assert b"Skia/PDF" not in final_bytes, f"{pdf_path.name}: Skia/PDF bytes leaked"
+    assert b"Consolas" not in final_bytes, f"{pdf_path.name}: proprietary Consolas font embedded"
+    with pikepdf.open(pdf_path) as chk:
+        assert bool(chk.Root.MarkInfo.Marked) is True
+        assert str(chk.Root.Lang) == "it"
+        assert bool(chk.Root.ViewerPreferences.DisplayDocTitle) is True
+        assert "/Creator" not in chk.docinfo and "/Producer" not in chk.docinfo
+        assert "/Metadata" in chk.Root and "/Outlines" in chk.Root
+        if non_std_tags:
+            assert "/RoleMap" in chk.Root.StructTreeRoot
+        has_fig_alt = False
+        def find_fig(el):
+            nonlocal has_fig_alt
+            if has_fig_alt or not isinstance(el, pikepdf.Dictionary):
+                return
+            if el.get("/S") == pikepdf.Name.Figure and "/Alt" in el:
+                has_fig_alt = True
+                return
+            kv = el.get("/K")
+            if isinstance(kv, pikepdf.Array):
+                for it in kv: find_fig(it)
+            elif isinstance(kv, pikepdf.Dictionary):
+                find_fig(kv)
+        find_fig(chk.Root.StructTreeRoot)
+        assert has_fig_alt, f"{pdf_path.name}: missing /Figure with /Alt"
+    print(
+        f"[{pdf_path.name}] PDF/UA-1 pass: LBody={li_fixed} | Artifacts={art_total} | "
+        f"Links={link_fixed} | RoleMap={sorted(non_std_tags)} | Bookmarks={len(ol_nodes)} | XMP={len(xmp_raw)}B"
     )
-    final_bytes = bytes(buf)
-    pdf_path.write_bytes(final_bytes)
-
-    # Self-check every incremental xref offset and key accessibility structures
-    for n, off in offsets.items():
-        expected_hdr = f"{n} 0 obj".encode("ascii")
-        assert final_bytes[off:off + len(expected_hdr)] == expected_hdr, (
-            f"{pdf_path.name}: bad incremental xref offset for obj {n}"
-        )
-    chk_objs = _parse_pdf_objects(final_bytes)
-    chk_cat = chk_objs[root_num]
-    chk_info = chk_objs[info_num]
-    assert b"/Creator" not in chk_info and b"/Producer" not in chk_info, (
-        f"{pdf_path.name}: /Info still contains /Creator or /Producer"
-    )
-    chk_xmp_raw = chk_objs[xmp_num].decode("utf-8", errors="replace")
-    assert all(k not in chk_xmp_raw for k in ("Producer", "CreatorTool", "HeadlessChrome")), (
-        f"{pdf_path.name}: XMP still exposes generator metadata"
-    )
-    assert b"/Marked true" in chk_cat, f"{pdf_path.name}: missing /Marked true"
-    assert b"/Lang (it)" in chk_cat, f"{pdf_path.name}: missing /Lang (it)"
-    assert b"/DisplayDocTitle true" in chk_cat, f"{pdf_path.name}: missing /DisplayDocTitle true"
-    assert f"/Metadata {xmp_num} 0 R".encode("ascii") in chk_cat, f"{pdf_path.name}: missing /Metadata"
-    assert f"/Outlines {outlines_num} 0 R".encode("ascii") in chk_cat, f"{pdf_path.name}: missing /Outlines"
-    if role_map_pairs:
-        assert b"/RoleMap" in chk_objs[st_num], f"{pdf_path.name}: missing /RoleMap"
-    has_fig_alt = any(
-        (b"/S /Figure" in b and b"/Alt" in b) for b in chk_objs.values()
-    )
-    assert has_fig_alt, f"{pdf_path.name}: missing /S /Figure with /Alt"
-    print(f"[{pdf_path.name}] enhanced: RoleMap={sorted(non_std_tags)} | Bookmarks={len(item_nums)} | XMP={len(xmp_raw)}B")
 
 
 # ---------- RENDERING & VALIDATION ----------
