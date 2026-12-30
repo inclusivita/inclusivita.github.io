@@ -156,6 +156,35 @@
         '9. Glossario essenziale e dubbi frequenti',
         '10. Metodo, fonti di riferimento e trasparenza'
       ]
+    },
+    {
+      id: 'culture',
+      short: 'Culture e lingue',
+      kicker: 'Convivenza e culture',
+      title: 'Culture, provenienze, lingue e religioni nella convivenza quotidiana',
+      spine: '#8c5538',
+      spinePx: 18,
+      cover: '_risorse/copertine/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.jpg',
+      desc: 'Stili comunicativi diretti e indiretti, fatica della seconda lingua, stereotipi quotidiani, festività, alimentazione, pratiche religiose e tutele.',
+      formats: {
+        color: 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.pdf',
+        bw: 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-stampa-bn.pdf',
+        easy: 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita.pdf',
+        'easy-print': 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita-stampa.pdf',
+        md: 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.md'
+      },
+      toc: [
+        '1. Premessa: convivere bene tra culture, lingue e provenienze diverse',
+        '2. Stili comunicativi a confronto: diretto, indiretto, silenzi e feedback',
+        '3. Lavorare in una seconda lingua: carico cognitivo, fiducia e sicurezza',
+        '4. Stereotipi quotidiani, accenti, nomi e barriere invisibili',
+        '5. Festività, alimentazione, abbigliamento e pratiche religiose',
+        '6. Riconoscere e prevenire l’esclusione nei gruppi misti e nei momenti conviviali',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo antidiscriminatorio, sicurezza linguistica e figure di tutela',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
     }
   ];
 
@@ -287,7 +316,7 @@
       const ok = safeUrl(trimmed.replace(/&amp;/g, '&'));
       return ok ? stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + trimmed + '</a>') + punct : m;
     });
-    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
     s = s.replace(/(?<!\w)\[(\d{1,3})\](?!\()/g, '<sup class="cite">[$1]</sup>');
     return s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
@@ -783,7 +812,7 @@
     dialog.addEventListener('pointerup', (e) => { if (pressed && outside(e, dialog)) dialog.close(); });
   }
 
-  // Parametri opzionali (?vol=0..N-1 e ?leggi=fasi|neuro|disabilita|genere|confini)
+  // Parametri opzionali (?vol=0..N-1 e ?leggi=fasi|neuro|disabilita|genere|confini|culture)
   const params = new URLSearchParams(window.location.search);
   const vq = params.get('vol');
   if (vq !== null && /^\d+$/.test(vq)) {

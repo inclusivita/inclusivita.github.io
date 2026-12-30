@@ -10,7 +10,7 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 - **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
 
-La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 16 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 24 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
@@ -38,6 +38,18 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF stampa B/N](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-stampa-bn.pdf)
    - [PDF Alta leggibilità](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita-stampa.pdf)
+5. **Confini, rispetto e prevenzione di molestie e comportamenti ostili**
+   - [Markdown](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.md)
+   - [PDF a colori](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.pdf)
+   - [PDF stampa B/N](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita-stampa.pdf)
+6. **Culture, provenienze, lingue e religioni nella convivenza quotidiana**
+   - [Markdown](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.md)
+   - [PDF a colori](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.pdf)
+   - [PDF stampa B/N](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
 

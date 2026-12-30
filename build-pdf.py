@@ -86,6 +86,22 @@ GUIDES = {
             "Fonti e trasparenza editoriale": "sec-12",
         },
     },
+    "Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili": {
+        "mode": "chapters",
+        "title": "Confini, rispetto e prevenzione di molestie e comportamenti ostili",
+        "cover_title_html": "<b>Confini, rispetto e prevenzione</b><br>di molestie e comportamenti ostili",
+        "cover_alt": "Illustrazione editoriale dedicata a confini personali, ascolto rispettoso e tutela sul lavoro",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
+    "Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana": {
+        "mode": "chapters",
+        "title": "Culture, provenienze, lingue e religioni nella convivenza quotidiana",
+        "cover_title_html": "<b>Culture, provenienze, lingue</b><br>e religioni nella convivenza quotidiana",
+        "cover_alt": "Illustrazione editoriale dedicata al dialogo sereno tra persone di culture, lingue e provenienze diverse",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
 }
 
 
