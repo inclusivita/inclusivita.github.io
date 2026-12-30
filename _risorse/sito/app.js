@@ -13,7 +13,7 @@
       short: 'Fasi della vita',
       kicker: 'Lavoro e ciclo di vita',
       title: 'Fasi della vita e lavoro',
-      spine: '#3c4f8a',
+      spine: '#35508c',
       spinePx: 22,
       cover: '_risorse/copertine/Fasi-della-vita-e-lavoro.jpg',
       desc: 'Come cambiano energie, sonno, ormoni, attenzione e carichi familiari dai primi passi nel lavoro fino alla pensione.',
@@ -42,7 +42,7 @@
       short: 'Neurodivergenze',
       kicker: 'Mente e attenzione',
       title: 'Neurodivergenze nella vita quotidiana e sul lavoro',
-      spine: '#4c3f7c',
+      spine: '#5c438a',
       spinePx: 18,
       cover: '_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg',
       desc: 'ADHD, spettro autistico, DSA, stimoli sensoriali, comunicazione chiara e accorgimenti concreti per la vita di tutti i giorni.',
@@ -71,7 +71,7 @@
       short: 'Disabilità',
       kicker: 'Salute e accessibilità',
       title: 'Disabilità, condizioni invisibili e salute mentale sul lavoro',
-      spine: '#2e6171',
+      spine: '#266173',
       spinePx: 16,
       cover: '_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg',
       desc: 'Barriere quotidiane, condizioni croniche, percorsi di cura, rientro dopo assenze lunghe, spazi e documenti accessibili.',
@@ -100,7 +100,7 @@
       short: 'Genere',
       kicker: 'Identità e relazioni',
       title: 'Genere, identità, orientamenti e relazioni',
-      spine: '#7d4363',
+      spine: '#853f64',
       spinePx: 12,
       cover: '_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg',
       desc: 'Parole chiare e rispettose su caratteristiche sessuali, identità ed espressione di genere, orientamenti e modelli relazionali.',
@@ -133,7 +133,7 @@
       short: 'Confini e rispetto',
       kicker: 'Rispetto e tutela',
       title: 'Confini, rispetto e prevenzione di molestie e comportamenti ostili',
-      spine: '#3b6959',
+      spine: '#366846',
       spinePx: 18,
       cover: '_risorse/copertine/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.jpg',
       desc: 'Dove finisce la battuta, molestie sessuali e morali, mobbing e straining, confini fisici e digitali, ruolo di chi assiste e canali di tutela.',
@@ -162,7 +162,7 @@
       short: 'Culture e lingue',
       kicker: 'Convivenza e culture',
       title: 'Culture, provenienze, lingue e religioni nella convivenza quotidiana',
-      spine: '#8c5538',
+      spine: '#8f5127',
       spinePx: 18,
       cover: '_risorse/copertine/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.jpg',
       desc: 'Stili comunicativi diretti e indiretti, fatica della seconda lingua, stereotipi quotidiani, festività, alimentazione, pratiche religiose e tutele.',
@@ -213,6 +213,7 @@
   const root = document.documentElement;
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const heroSection = document.getElementById('vetrina');
+  const formatiSection = document.getElementById('formati');
   const heroCarousel = document.getElementById('hero-carousel');
   const dialog = document.getElementById('book-dialog');
   const dlgContent = document.getElementById('dlg-content');
@@ -261,7 +262,7 @@
     try { return Boolean(localStorage.getItem(READER_KEY)); } catch (e) { return false; }
   }
 
-  function applyTheme(theme, persist) {
+  function setThemeState(theme, persist) {
     state.theme = theme;
     root.setAttribute('data-theme', theme);
     if (metaScheme) {
@@ -281,6 +282,15 @@
       const chk = btn.querySelector('.theme-check');
       if (chk) chk.innerHTML = active ? '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>' : '';
     });
+  }
+
+  function applyTheme(theme, persist) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (persist && !reduce && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => setThemeState(theme, true));
+      return;
+    }
+    setThemeState(theme, persist);
   }
 
   function escapeHtml(str) {
@@ -462,6 +472,7 @@
     const f = FORMATS.find((x) => x.id === state.fmt) || FORMATS[0];
 
     if (heroSection) heroSection.setAttribute('data-vol', v.id);
+    if (formatiSection) formatiSection.setAttribute('data-vol', v.id);
     document.getElementById('hero-kicker').textContent = v.kicker;
     document.getElementById('hero-title').textContent = v.title;
     document.getElementById('hero-desc').textContent = v.desc;
@@ -497,6 +508,13 @@
   function selectVolume(newIdx) {
     state.idx = (newIdx + VOLUMES.length) % VOLUMES.length;
     renderHero();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = document.querySelector('.hero-title-box');
+    if (box && !reduce) {
+      box.classList.remove('is-switching');
+      void box.offsetWidth;
+      box.classList.add('is-switching');
+    }
   }
 
   function updateReadingProgress(scroller) {
@@ -789,12 +807,13 @@
 
   document.querySelectorAll('.theme-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.setTheme, true);
+      const nextTheme = btn.dataset.setTheme;
       if (hasPopover && themePop && themePop.hidePopover) { try { themePop.hidePopover(); } catch (e) {} }
       else if (themePop) {
         themePop.classList.remove('is-open');
         if (themeTrigger) themeTrigger.setAttribute('aria-expanded', 'false');
       }
+      applyTheme(nextTheme, true);
     });
   });
 
