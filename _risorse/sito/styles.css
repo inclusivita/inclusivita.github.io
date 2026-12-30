@@ -1140,22 +1140,23 @@ button, input, select { font: inherit; }
   top: 0;
   bottom: 0;
   z-index: 3;
-  width: 46px;
+  width: 52px;
   border: 0;
   padding: 0;
   color: var(--hero-ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
 }
 .dock-nav--prev {
   left: 0;
-  background: linear-gradient(90deg, var(--dock-edge) 52%, transparent);
+  justify-content: flex-start;
+  background: linear-gradient(90deg, var(--dock-edge) 72%, transparent);
 }
 .dock-nav--next {
   right: 0;
-  background: linear-gradient(270deg, var(--dock-edge) 52%, transparent);
+  justify-content: flex-end;
+  background: linear-gradient(270deg, var(--dock-edge) 72%, transparent);
 }
 .dock-nav-pill {
   width: 32px;
