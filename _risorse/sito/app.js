@@ -127,6 +127,35 @@
         'Buone pratiche di rispetto',
         'Fonti e trasparenza editoriale'
       ]
+    },
+    {
+      id: 'confini',
+      short: 'Confini e rispetto',
+      kicker: 'Rispetto e tutela',
+      title: 'Confini, rispetto e prevenzione di molestie e comportamenti ostili',
+      spine: '#3b6959',
+      spinePx: 18,
+      cover: '_risorse/copertine/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.jpg',
+      desc: 'Dove finisce la battuta, molestie sessuali e morali, mobbing e straining, confini fisici e digitali, ruolo di chi assiste e canali di tutela.',
+      formats: {
+        color: 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.pdf',
+        bw: 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-stampa-bn.pdf',
+        easy: 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita.pdf',
+        'easy-print': 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita-stampa.pdf',
+        md: 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.md'
+      },
+      toc: [
+        '1. Premessa: confini chiari, rispetto e dignità sul lavoro',
+        '2. Dove finisce la battuta: inciviltà quotidiana, umorismo ostile e scivolamento',
+        '3. Molestie sessuali, molestie morali e comportamenti ostili',
+        '4. Mobbing, straining e ambiente di lavoro stressogeno',
+        '5. Confini fisici, digitali e molestie da parte di terzi',
+        '6. Il ruolo attivo di chi assiste: rompere il silenzio in sicurezza',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo, canali di tutela e prevenzione in azienda',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
     }
   ];
 
@@ -221,7 +250,7 @@
       const active = btn.dataset.setTheme === theme;
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       const chk = btn.querySelector('.theme-check');
-      if (chk) chk.textContent = active ? '✓' : '';
+      if (chk) chk.innerHTML = active ? '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>' : '';
     });
   }
 
@@ -389,12 +418,11 @@
     const sheet = document.getElementById('page-preview');
     const modeLabel = document.getElementById('sheet-mode-label');
     const cta = document.getElementById('preview-dl-link');
+    const ctaLabel = document.getElementById('preview-dl-label');
     if (sheet) sheet.setAttribute('data-mode', f.id);
     if (modeLabel) modeLabel.textContent = f.modeLabel;
-    if (cta) {
-      cta.setAttribute('href', v.formats[f.id]);
-      cta.textContent = (f.id === 'md' ? 'Apri ' : 'Scarica ') + v.short + ' · ' + f.label + ' →';
-    }
+    if (cta) cta.setAttribute('href', v.formats[f.id]);
+    if (ctaLabel) ctaLabel.textContent = (f.id === 'md' ? 'Apri ' : 'Scarica ') + v.short + ' · ' + f.label;
     document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.previewFmt === f.id ? 'true' : 'false');
     });
@@ -412,14 +440,17 @@
 
     const dl = document.getElementById('hero-download');
     const dlLabel = document.getElementById('hero-download-label');
+    const dlUse = dl ? dl.querySelector('use') : null;
     if (dlLabel) dlLabel.textContent = f.btn;
+    if (dlUse) dlUse.setAttribute('href', f.id === 'md' ? '#icon-file-lines' : '#icon-download');
     dl.setAttribute('href', v.formats[f.id]);
 
     if (heroCarousel) {
       Array.from(heroCarousel.children).forEach((slot, i) => {
         const d = (i - state.idx + VOLUMES.length) % VOLUMES.length;
-        slot.dataset.pos = String(d === 0 ? 0 : d === 1 ? 1 : d === VOLUMES.length - 1 ? -1 : 2);
-        slot.setAttribute('tabindex', d === 2 ? '-1' : '0');
+        const pos = d === 0 ? 0 : d === 1 ? 1 : d === VOLUMES.length - 1 ? -1 : 2;
+        slot.dataset.pos = String(pos);
+        slot.setAttribute('tabindex', pos === 2 ? '-1' : '0');
       });
     }
 
@@ -461,7 +492,7 @@
     const linksHtml = FORMATS.map((fmt) =>
       '<a class="toc-dl-link ui-focus" href="' + v.formats[fmt.id] + '">' +
         '<span>' + escapeHtml(fmt.label) + '</span>' +
-        '<span class="toc-dl-action">' + escapeHtml(fmt.action) + '</span>' +
+        '<span class="toc-dl-action"><span>' + escapeHtml(fmt.action) + '</span><svg class="icon" aria-hidden="true"><use href="#icon-' + (fmt.id === 'md' ? 'external' : 'download') + '"></use></svg></span>' +
       '</a>'
     ).join('');
 
@@ -554,7 +585,7 @@
               '<button type="button" class="reader-swatch ui-focus" data-set-surface="cream" aria-pressed="' + (state.reader.surface === 'cream') + '">Crema</button>' +
               '<button type="button" class="reader-swatch ui-focus" data-set-surface="dark" aria-pressed="' + (state.reader.surface === 'dark') + '">Scuro</button>' +
             '</div>' +
-            '<button type="button" id="rd-wide" class="reader-toggle-btn ui-focus" aria-pressed="' + (state.reader.wide ? 'true' : 'false') + '">Spaziatura ampia</button>' +
+            '<button type="button" id="rd-wide" class="reader-toggle-btn ui-focus" aria-pressed="' + (state.reader.wide ? 'true' : 'false') + '"><svg class="icon" aria-hidden="true"><use href="#icon-line-height"></use></svg><span>Spaziatura ampia</span></button>' +
           '</div>' +
         '</div>' +
         '<div class="reader-layout">' +
@@ -752,10 +783,13 @@
     dialog.addEventListener('pointerup', (e) => { if (pressed && outside(e, dialog)) dialog.close(); });
   }
 
-  // Parametri opzionali (?vol=0..3 e ?leggi=fasi|neuro|disabilita|genere)
+  // Parametri opzionali (?vol=0..N-1 e ?leggi=fasi|neuro|disabilita|genere|confini)
   const params = new URLSearchParams(window.location.search);
   const vq = params.get('vol');
-  if (vq !== null && ['0', '1', '2', '3'].includes(vq)) state.idx = Number(vq);
+  if (vq !== null && /^\d+$/.test(vq)) {
+    const vi = Number(vq);
+    if (vi >= 0 && vi < VOLUMES.length) state.idx = vi;
+  }
 
   applyTheme(state.theme, false);
   renderHero();
