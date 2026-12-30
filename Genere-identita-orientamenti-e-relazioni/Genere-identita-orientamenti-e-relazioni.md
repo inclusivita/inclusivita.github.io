@@ -175,11 +175,11 @@ Al di là delle parole, ciò che conta ogni giorno è il modo in cui ci trattiam
 
 ## Fonti e trasparenza editoriale
 
-Questa guida è un’iniziativa personale e indipendente di divulgazione curata da **Luca Triferò**, realizzata sintetizzando le fonti citate e generando le illustrazioni di copertina e gli eventuali elementi grafici tramite strumenti digitali di intelligenza artificiale. Il testo ha finalità esclusivamente informative, non è automaticamente fonte di verità né sostituisce il parere di figure sanitarie, psicologiche o legali preposte: ogni affermazione può contenere imprecisioni e va sempre verificata consultando le fonti originali e formando un proprio pensiero critico personale.
+Questa guida è un’iniziativa personale e indipendente di divulgazione curata da **Luca Triferò**, realizzata sintetizzando le fonti citate e generando le illustrazioni di copertina e gli eventuali elementi grafici tramite strumenti digitali di intelligenza artificiale. I contenuti hanno finalità esclusivamente informative e non costituiscono consulenza medica, psicologica o legale; pur redatti con cura, possono contenere imprecisioni o informazioni non più aggiornate e non sostituiscono la verifica sulle fonti ufficiali né il confronto con le figure professionali competenti.
 
-Nei limiti consentiti dalla legge e in linea con la clausola «così com’è» della licenza **Creative Commons Attribuzione, Non opere derivate 4.0 Internazionale (CC BY-ND 4.0)** ([creativecommons.org/licenses/by-nd/4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.it)), il curatore non presta garanzie di esattezza assoluta o completezza e declina ogni responsabilità per usi o interpretazioni improprie dei contenuti. Per segnalare correzioni o miglioramenti, sempre accolti con disponibilità e senza polemica, è attivo il repository pubblico [github.com/inclusivita/inclusivita.github.io](https://github.com/inclusivita/inclusivita.github.io).
+Nei limiti consentiti dalla legge e in conformità alla sezione 5 della licenza **Creative Commons Attribuzione, Non opere derivate 4.0 Internazionale (CC BY-ND 4.0)** ([creativecommons.org/licenses/by-nd/4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.it)), la guida è fornita «così com’è», senza garanzie di completezza, esattezza assoluta o idoneità a uno scopo specifico; ogni scelta resta sotto l’esclusiva responsabilità di chi la adotta.
 
-Le fonti elencate sono riferimenti consultati per l’accuratezza divulgativa della guida; la loro citazione non implica approvazione o patrocinio da parte degli enti indicati.
+La citazione di enti, associazioni e studi ha esclusivo fine bibliografico e non implica alcuna affiliazione, approvazione o patrocinio. Segnalazioni motivate di errori o aggiornamenti sono benvenute tramite il repository pubblico del progetto: [github.com/inclusivita/inclusivita.github.io](https://github.com/inclusivita/inclusivita.github.io).
 
 ### Fonti italiane
 
