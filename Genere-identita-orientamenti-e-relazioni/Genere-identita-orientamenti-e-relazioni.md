@@ -1,5 +1,5 @@
 # Genere, identità, orientamenti e relazioni
-**Una guida semplice, concreta e aperta a chiunque per capirsi meglio, superare i luoghi comuni e rendere ogni contesto accogliente per tutte le persone.**
+**Caratteristiche sessuali, identità ed espressione di genere, orientamenti, modelli relazionali e linguaggio inclusivo**
 
 > **Versione:** 2027, aggiornata a gennaio
 
@@ -13,7 +13,7 @@ Questa guida non è un trattato specialistico né una lista di esami da superare
 
 ## Il punto di partenza: cinque dimensioni distinte
 
-Gran parte della confusione nasce quando mettiamo nello stesso contenitore aspetti che in realtà vanno letti separatamente. Per orientarsi con chiarezza, questa guida adotta un modello divulgativo che distingue cinque dimensioni: possono interagire tra loro nella vita di una persona, ma nessuna determina automaticamente le altre.
+Gran parte della confusione nasce quando mettiamo nello stesso contenitore aspetti che in realtà vanno letti separatamente. Per orientarsi con chiarezza, questa guida adotta un modello divulgativo che distingue cinque dimensioni: possono interagire tra loro nella vita di una persona, ma nessuna determina automaticamente le altre [1][4].
 
 1. **Caratteristiche sessuali e sesso assegnato alla nascita:** gli attributi biologici (cromosomi, ormoni, gonadi, anatomia) e la classificazione effettuata alla nascita.
 2. **Identità di genere:** il senso profondo e interiore del proprio genere.
@@ -29,12 +29,12 @@ Tenere distinte queste dimensioni scioglie quasi ogni dubbio: **dal corpo o dall
 
 ## 1. Sesso e caratteristiche sessuali
 
-- **Caratteristiche sessuali e assegnazione alla nascita:** le caratteristiche sessuali comprendono cromosomi, ormoni, gonadi, anatomia interna ed esterna e caratteri sessuali secondari, e possono anche mutare nel corso della vita. Alla nascita viene generalmente effettuata una classificazione basata sui genitali esterni: le sigle **AMAB** (*Assigned Male At Birth*) e **AFAB** (*Assigned Female At Birth*) indicano rispettivamente l’assegnazione maschile o femminile alla nascita, non l’identità attuale della persona.
-- **Intersessualità, Variazioni delle Caratteristiche del Sesso (VSC):** descrive le situazioni in cui una persona nasce con caratteristiche sessuali (cromosomiche, ormonali, gonadiche o anatomiche) che non rientrano interamente nelle definizioni binarie tipiche di maschio o femmina. Queste variazioni possono essere riconosciute alla nascita, durante la pubertà o anche in età adulta. L’intersessualità non equivale a un unico «terzo sesso», non è un orientamento sessuale e non coincide con l’identità transgender: una persona intersessuale può riconoscersi come cisgender, transgender o non binaria.
+- **Caratteristiche sessuali e assegnazione alla nascita:** le caratteristiche sessuali comprendono cromosomi, ormoni, gonadi, anatomia interna ed esterna e caratteri sessuali secondari, e possono anche mutare nel corso della vita. Alla nascita viene generalmente effettuata una classificazione basata sui genitali esterni: le sigle **AMAB** (*Assigned Male At Birth*) e **AFAB** (*Assigned Female At Birth*) indicano rispettivamente l’assegnazione maschile o femminile alla nascita, non l’identità attuale della persona [1][4].
+- **Intersessualità, Variazioni delle Caratteristiche del Sesso (VSC):** descrive le situazioni in cui una persona nasce con caratteristiche sessuali (cromosomiche, ormonali, gonadiche o anatomiche) che non rientrano interamente nelle definizioni binarie tipiche di maschio o femmina. Queste variazioni possono essere riconosciute alla nascita, durante la pubertà o anche in età adulta. L’intersessualità non equivale a un unico «terzo sesso», non è un orientamento sessuale e non coincide con l’identità transgender: una persona intersessuale può riconoscersi come cisgender, transgender o non binaria [1][4].
 
 ## 2. Identità di genere
 
-Riguarda il genere in cui una persona si riconosce interiormente, a prescindere dal sesso assegnato alla nascita, dall’aspetto fisico o da eventuali percorsi medici.
+Riguarda il genere in cui una persona si riconosce interiormente, a prescindere dal sesso assegnato alla nascita, dall’aspetto fisico o da eventuali percorsi medici [1][4][5].
 
 - **Cisgender (cis):** persona la cui identità di genere coincide con il sesso assegnato alla nascita.
 - **Transgender (trans):** termine ombrello per chi ha un’identità di genere diversa dal sesso assegnato alla nascita. Include uomini trans (persone assegnate femmina alla nascita che si riconoscono come uomini), donne trans (persone assegnate maschio alla nascita che si riconoscono come donne) e, per molte persone, anche chi ha un’identità non binaria. L’identità trans non dipende dall’aver intrapreso percorsi medici o anagrafici.
@@ -44,11 +44,11 @@ Riguarda il genere in cui una persona si riconosce interiormente, a prescindere 
   - **Bigender / Poligender / Pangender:** chi si riconosce rispettivamente in due generi, in più generi o in una molteplicità molto ampia di generi, secondo la propria autodefinizione.
   - **Demigender:** chi sente un’identificazione parziale con un genere (maschile, femminile o non binario; per esempio *demiboy* o *demigirl*).
   - **Genderqueer:** termine ombrello ampio usato da chi esce dalle categorie di genere tradizionali.
-- **Identità di genere e ruoli sociali in differenti culture:** la suddivisione rigida in soli due generi non è universale nella storia umana. Diverse culture hanno sviluppato nel tempo identità e ruoli sociali specifici, con significati propri non sovrapponibili meccanicamente alle categorie occidentali contemporanee: per esempio **Two-Spirit** (termine indigeno nordamericano contemporaneo che richiama anche tradizioni, ruoli sociali e spirituali di molte nazioni native, distinto dal concetto occidentale di «non binario»), i **Femminielli** nella tradizione popolare napoletana e le **Hijra** nelle comunità storiche del subcontinente indiano.
+- **Identità di genere e ruoli sociali in differenti culture:** la suddivisione rigida in soli due generi non è universale nella storia umana. Diverse culture hanno sviluppato nel tempo identità e ruoli sociali specifici, con significati propri non sovrapponibili meccanicamente alle categorie occidentali contemporanee: per esempio **Two-Spirit** (termine indigeno nordamericano contemporaneo che richiama anche tradizioni, ruoli sociali e spirituali di molte nazioni native, distinto dal concetto occidentale di «non binario») [7], i **Femminielli** nella tradizione popolare napoletana e le **Hijra** nelle comunità storiche del subcontinente indiano.
 
 ## 3. Espressione di genere
 
-Riguarda **come una persona si mostra e si esprime** all’esterno attraverso abbigliamento, stile, aspetto, voce e gestualità (elementi che non sono sempre frutto di una scelta pienamente intenzionale). I codici di mascolinità e femminilità variano secondo la cultura e l’epoca storica, e l’espressione di genere non definisce automaticamente né l’identità né l’orientamento.
+Riguarda **come una persona si mostra e si esprime** all’esterno attraverso abbigliamento, stile, aspetto, voce e gestualità (elementi che non sono sempre frutto di una scelta pienamente intenzionale). I codici di mascolinità e femminilità variano secondo la cultura e l’epoca storica, e l’espressione di genere non definisce automaticamente né l’identità né l’orientamento [1][5].
 
 - **Maschile, femminile e androgina:** le espressioni più riconoscibili; l’androginia combina o supera i tratti tradizionalmente associati al maschile e al femminile, senza implicare automaticamente un’identità non binaria.
 - **Gender non-conforming (GNC):** chi non segue le aspettative estetiche o comportamentali tradizionalmente associate al proprio genere (vale per persone cisgender, transgender e non binarie).
@@ -60,7 +60,7 @@ Riguarda **come una persona si mostra e si esprime** all’esterno attraverso ab
 
 ## 4. Affermazione di genere
 
-Con **percorso di affermazione di genere** si indicano le scelte (personali e non obbligatorie) che alcune persone transgender o non binarie intraprendono per vivere in armonia con la propria identità. Ogni percorso è diverso e può includere uno o più piani:
+Con **percorso di affermazione di genere** si indicano le scelte (personali e non obbligatorie) che alcune persone transgender o non binarie intraprendono per vivere in armonia con la propria identità [1][5]. Ogni percorso è diverso e può includere uno o più piani:
 
 - **Transizione sociale:** usare un nome elettivo, nuovi pronomi o cambiare modo di presentarsi nella vita quotidiana.
 - **Transizione medica:** eventuali trattamenti sanitari (come la terapia ormonale o interventi chirurgici), decisi individualmente insieme a personale sanitario competente.
@@ -68,20 +68,20 @@ Con **percorso di affermazione di genere** si indicano le scelte (personali e no
 
 Tre concetti utili da conoscere in questo contesto:
 
-- **Disforia di genere:** il disagio psicologico clinicamente significativo che può nascere dall’incongruenza tra l’identità di genere e il sesso assegnato alla nascita. Non tutte le persone transgender sperimentano disforia, e l’essere transgender di per sé non è una malattia né un disturbo.
+- **Disforia di genere:** il disagio psicologico clinicamente significativo che può nascere dall’incongruenza tra l’identità di genere e il sesso assegnato alla nascita. Non tutte le persone transgender sperimentano disforia, e l’essere transgender di per sé non è una malattia né un disturbo [1][5].
 - **Euforia di genere:** la sensazione di benessere, sollievo e naturalezza che una persona prova quando il proprio genere viene riconosciuto e affermato.
 - **Transfemminile e transmaschile:** autodefinizioni più ampie usate da persone transgender (binarie o non binarie) che si sentono affini allo spettro femminile o maschile; non sono sinonimi di *femboy* o *tomboy*.
 
 ## 5. Orientamento sessuale e orientamento romantico
 
-Un orientamento riguarda **verso chi si prova attrazione**: non si riduce ai comportamenti avuti o alle relazioni passate, e si riferisce sempre al **genere** delle persone, non al sesso assegnato alla nascita (per esempio, un uomo eterosessuale attratto da una donna trans resta eterosessuale).
+Un orientamento riguarda **verso chi si prova attrazione**: non si riduce ai comportamenti avuti o alle relazioni passate, e si riferisce sempre al **genere** delle persone, non al sesso assegnato alla nascita (per esempio, un uomo eterosessuale attratto da una donna trans resta eterosessuale) [1][2][4].
 
 ### Orientamento sessuale
 
 - **Eterosessuale:** attrazione verso persone di un genere diverso dal proprio.
 - **Omosessuale (Gay / Lesbica):** attrazione verso persone dello stesso genere.
 - **Eteroflessibile e Omoflessibile:** attrazione prevalentemente eterosessuale o omosessuale, con possibili attrazioni occasionali verso altri generi.
-- **Bisessuale (Bi):** attrazione verso più di un genere, non necessariamente nello stesso modo, nella stessa misura o nello stesso momento (non richiede necessariamente attrazione verso il proprio genere).
+- **Bisessuale (Bi):** attrazione verso più di un genere, non necessariamente nello stesso modo, nella stessa misura o nello stesso momento (non richiede necessariamente attrazione verso il proprio genere) [2].
 - **Pansessuale (Pan):** attrazione verso le persone in cui il genere non è necessariamente un criterio determinante.
 - **Omnisessuale e Polisessuale:** *omnisessuale* indica attrazione verso tutti i generi, in cui il genere può comunque avere un ruolo; *polisessuale* indica, secondo l’uso prevalente, attrazione verso più generi ma non tutti. Le etichette *bi*, *pan*, *omni* e *poli* si sovrappongono molto: ogni persona sceglie quella che sente più vicina al proprio vissuto.
 - **Abrosessuale:** orientamento sessuale fluido, che può cambiare o oscillare nel tempo (non è indecisione né una scelta volontaria).
@@ -89,7 +89,7 @@ Un orientamento riguarda **verso chi si prova attrazione**: non si riduce ai com
 - **Sapiosessuale:** termine informale (non una categoria clinica) usato da alcune persone per sottolineare quanto l’intelletto e il dialogo siano centrali nella propria attrazione.
 - **Allosessuale:** chi non si riconosce nello spettro asessuale e prova attrazione sessuale.
 - **Spettro asessuale (Ace):**
-  - **Asessuale:** attrazione sessuale scarsa o assente. È distinta da libido, comportamenti sessuali, astinenza (che è una scelta) e desiderio di avere relazioni o affetto.
+  - **Asessuale:** attrazione sessuale scarsa o assente. È distinta da libido, comportamenti sessuali, astinenza (che è una scelta) e desiderio di avere relazioni o affetto [2].
   - **Demisessuale:** l’attrazione sessuale può emergere soltanto dopo aver costruito un legame emotivo significativo (senza che un legame emotivo la garantisca automaticamente).
   - **Gray-asessuale (*Gray-ace*):** attrazione sessuale rara, debole o legata a circostanze particolari.
 
@@ -97,7 +97,7 @@ Un orientamento riguarda **verso chi si prova attrazione**: non si riduce ai com
 
 - **Alloromantico:** chi non appartiene allo spettro aromantico e prova attrazione romantica (nelle varie declinazioni come *eteroromantico, omoromantico, biromantico, panromantico, omniromantico…*).
 - **Spettro aromantico (Aro):**
-  - **Aromantico:** attrazione romantica scarsa o assente. Non indica incapacità di provare affetto, né impedisce di costruire amicizie profondissime o altri legami importanti.
+  - **Aromantico:** attrazione romantica scarsa o assente. Non indica incapacità di provare affetto, né impedisce di costruire amicizie profondissime o altri legami importanti [2][6].
   - **Demiromantico:** l’attrazione romantica può emergere soltanto dopo un legame emotivo significativo.
   - **Gray-romantico:** attrazione romantica rara o condizionata.
 - **AroAce:** chi si riconosce contemporaneamente nello spettro aromantico e in quello asessuale.
@@ -111,7 +111,7 @@ Oltre all’attrazione sessuale e a quella romantica, molte persone trovano util
 - **Attrazione platonica:** desiderio di costruire un legame amicale o personale profondo.
 - **Sintonia intellettuale:** forte interesse nato dallo scambio di idee, dalla curiosità e dal dialogo.
 
-Queste distinzioni sono strumenti descrittivi utili, non una classificazione psicologica universale. E vale sempre una regola semplice: **qualsiasi forma di desiderio o vicinanza non sostituisce mai il consenso dell’altra persona.**
+Queste distinzioni sono strumenti descrittivi utili, non una classificazione psicologica universale [6]. E vale sempre una regola semplice: **qualsiasi forma di desiderio o vicinanza non sostituisce mai il consenso dell’altra persona.**
 
 ## 7. Modelli relazionali
 
@@ -122,7 +122,7 @@ Non sono orientamenti né identità di genere, ma descrivono come le persone sce
   - **Poliamore:** la possibilità di vivere più relazioni affettive consapevoli e consensuali (può essere vissuto anche come modello relazionale o identità personale, persino nei periodi in cui non si hanno più partner contemporaneamente).
   - **Relazione aperta:** una coppia che concorda margini di libertà verso altre persone, secondo confini che variano molto da coppia a coppia.
 - **Anarchia relazionale:** un approccio che sceglie di non seguire gerarchie o schemi predefiniti tra amicizia, amore e coppia, costruendo ogni legame su misura, senza che questo implichi assenza di impegni, cura o responsabilità.
-- **Relazione queerplatonica (QPR):** una relazione non convenzionalmente romantica, con forme di intimità, priorità o impegno definite liberamente dalle persone coinvolte; può includere anche gesti o elementi comunemente associati al romanticismo, senza svalutare il valore delle amicizie.
+- **Relazione queerplatonica (QPR):** una relazione non convenzionalmente romantica, con forme di intimità, priorità o impegno definite liberamente dalle persone coinvolte; può includere anche gesti o elementi comunemente associati al romanticismo, senza svalutare il valore delle amicizie [6].
 
 ## 8. Termini trasversali e acronimo LGBTQIA+
 
@@ -137,11 +137,11 @@ Alcune parole non appartengono a una sola categoria, ma attraversano identità d
 
 ## Dubbi frequenti, chiariti in breve
 
-**Qual è la differenza tra una donna trans e un femboy?** Una donna trans si identifica come **donna**, a prescindere dall’aspetto o da eventuali percorsi medici. Un *femboy* è una persona che si definisce tale e si riconosce in genere come **ragazzo/uomo** (cis o trans) o come persona non binaria con un’espressione tradizionalmente femminile. Anche se un femboy può scegliere modifiche estetiche o percorsi ormonali, non si tratta di tratti necessari né tipici. Chiamare *femboy* una donna trans contro la sua volontà è scorretto.
+**Qual è la differenza tra una donna trans e un femboy?** Una donna trans si identifica come **donna**, a prescindere dall’aspetto o da eventuali percorsi medici [1][4][5]. Un *femboy* è una persona che si definisce tale e si riconosce in genere come **ragazzo/uomo** (cis o trans) o come persona non binaria con un’espressione tradizionalmente femminile. Anche se un femboy può scegliere modifiche estetiche o percorsi ormonali, non si tratta di tratti necessari né tipici. Chiamare *femboy* una donna trans contro la sua volontà è scorretto.
 
 **Un uomo trans può essere un femboy?** Sì: essere un uomo trans riguarda l’identità di genere, mentre *femboy* riguarda l’espressione personale. Esattamente come un uomo cisgender può amare un’estetica femminile senza smettere di essere uomo, lo stesso vale per un uomo trans.
 
-**Qual è la differenza tra un uomo trans e una tomboy?** Un uomo trans si identifica come **uomo**, a prescindere dall’aspetto o da eventuali percorsi medici. Una *tomboy* è una **ragazza/donna** (cis o trans), o talvolta una persona non binaria, con stile, comportamenti o interessi tradizionalmente associati alla mascolinità, senza che questo implichi un’identità maschile né un orientamento sessuale preciso.
+**Qual è la differenza tra un uomo trans e una tomboy?** Un uomo trans si identifica come **uomo**, a prescindere dall’aspetto o da eventuali percorsi medici [1][4][5]. Una *tomboy* è una **ragazza/donna** (cis o trans), o talvolta una persona non binaria, con stile, comportamenti o interessi tradizionalmente associati alla mascolinità, senza che questo implichi un’identità maschile né un orientamento sessuale preciso.
 
 **Una donna trans può essere una tomboy?** Sì: esattamente come una donna cisgender può preferire uno stile o degli interessi tradizionalmente maschili senza smettere di essere donna, lo stesso vale per una donna trans. Identità di genere ed espressione personale restano due dimensioni distinte.
 
@@ -159,7 +159,7 @@ In italiano molti aggettivi e participi hanno un genere grammaticale (*benvenuto
 
 - **Segui sempre ciò che indica la persona:** alcune persone non binarie o *agender* usano pronomi maschili, femminili o entrambi in modo intercambiabile; chi è *genderfluid* può preferire pronomi diversi in momenti diversi, oppure non avere preferenze rigide.
 - **Usa il nome e frasi naturalmente neutre:** quando una persona preferisce non usare né il maschile né il femminile, l’italiano offre tante soluzioni spontanee ed eleganti, per esempio usare il suo nome («chiediamo ad Alex») o scegliere espressioni neutre («che piacere averti qui!» al posto di «benvenuto/a», «tutto pronto?» al posto di «sei pronto/a?», «grazie per la disponibilità»).
-- **Preferisci l’italiano standard:** le risorse dell’italiano standard permettono di comunicare in modo inclusivo, naturale, chiaro e accessibile, privilegiando formulazioni che non richiedano simboli o desinenze non convenzionali (come l’asterisco o la schwa). In questo modo si garantisce scorrevolezza sia per iscritto sia a voce, rispettando al tempo stesso l’identità di ogni persona.
+- **Preferisci l’italiano standard:** le risorse dell’italiano standard permettono di comunicare in modo inclusivo, naturale, chiaro e accessibile, privilegiando formulazioni che non richiedano simboli o desinenze non convenzionali (come l’asterisco o la schwa). In questo modo si garantisce scorrevolezza sia per iscritto sia a voce, rispettando al tempo stesso l’identità di ogni persona [3].
 
 ## Buone pratiche di rispetto
 
