@@ -1,4 +1,4 @@
-"""Shared booklet PDF generator for the Collana Inclusività guides."""
+"""Shared booklet PDF generator for the Progetto Inclusività guides."""
 
 import base64
 import html
@@ -389,7 +389,7 @@ def build_easy_overrides_css() -> str:
     letter-spacing: 0.02em;
   }
   @bottom-left {
-    content: "Collana Inclusività · Alta leggibilità";
+    content: "Progetto Inclusività · Alta leggibilità";
   }
 }
 
@@ -525,7 +525,7 @@ def build_easy_print_overrides_css() -> str:
 @page {
   background: #ffffff;
   @bottom-left {
-    content: "Collana Inclusività · Alta leggibilità · Stampa";
+    content: "Progetto Inclusività · Alta leggibilità · Stampa";
   }
 }
 
@@ -600,7 +600,7 @@ def build_css(font_css: str, header_title: str, header_version: str, *, variant:
     border: none;
   }}
   @bottom-left {{
-    content: "Collana Inclusività · Guida divulgativa";
+    content: "Progetto Inclusività · Guida divulgativa";
     font-family: "Source Sans 3", Arial, sans-serif;
     font-size: 7.8pt;
     color: {bot_left_color};
@@ -1402,7 +1402,7 @@ def render_cover_page(cfg: dict, cover_path: Path, subtitle: str, version: str) 
         '<div class="book-cover-inner">'
         '<div class="book-cover-main">'
         '<div class="book-cover-top">'
-        '<p class="cover-tag">Collana Inclusività</p>'
+        '<p class="cover-tag">Progetto Inclusività</p>'
         f'<h1 class="book-cover-title">{cfg["cover_title_html"]}</h1>'
         f'<p class="book-cover-subtitle">{inline_fmt(subtitle)}</p>'
         '</div>'
@@ -1442,7 +1442,7 @@ def render_toc_page(
         f'<nav class="toc-list" aria-label="Indice">{toc_links}</nav>'
         '</div>'
         '<div class="toc-colophon">'
-        f'<p><strong>Collana Inclusività</strong> · A cura di Luca Triferò · Versione {html.escape(version)}</p>'
+        f'<p><strong>Progetto Inclusività</strong> · A cura di Luca Triferò · Versione {html.escape(version)}</p>'
         '<p>Licenza CC BY-ND 4.0 · <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.it">creativecommons.org/licenses/by-nd/4.0</a></p>'
         '</div>'
         '</section>'
@@ -2232,7 +2232,7 @@ def enhance_pdf_accessibility(
     clean_subtitle = _strip_md_inline(subtitle)
     assert "*" not in clean_subtitle, f"{pdf_path.name}: leftover * in metadata subtitle: {clean_subtitle!r}"
     author = "Luca Triferò"
-    keywords = f"Collana Inclusività, guida divulgativa, versione {version}, CC BY-ND 4.0"
+    keywords = f"Progetto Inclusività, guida divulgativa, versione {version}, CC BY-ND 4.0"
 
     sec_map = {f"sec-{idx:02d}": f"Vai a {idx:02d}. {label}" for idx, label in toc_items}
 
