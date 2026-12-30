@@ -46,7 +46,7 @@ GUIDES = {
         "mode": "glossary",
         "title": "Genere, identità, orientamenti e relazioni",
         "cover_title_html": "<b>Genere, identità</b>,<br>orientamenti e relazioni",
-        "cover_alt": "Illustrazione editoriale con cinque profili umani intrecciati da nastri di luce",
+        "cover_alt": "Illustrazione editoriale con quattro persone in dialogo sereno incorniciate da rami e nastri ad acquerello",
         "expected_toc_count": 12,
         "page_break_titles": set(),
         "toc_items": [
