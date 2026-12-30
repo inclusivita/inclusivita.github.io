@@ -1,4 +1,4 @@
-# Collana Inclusività
+# Progetto Inclusività
 
 Catalogo online: https://inclusivita.github.io · Licenza: [CC BY-ND 4.0](LICENSE)
 

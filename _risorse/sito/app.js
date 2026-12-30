@@ -1,4 +1,4 @@
-/* Collana Inclusività · Hero C2, carosello 3D swipe, anteprima formati e lettore web unico */
+/* Progetto Inclusività · Hero C2, carosello 3D swipe, anteprima formati e lettore web unico */
 
 (function () {
   'use strict';
@@ -475,7 +475,7 @@
       '<div class="toc-grid" data-vol="' + v.id + '">' +
         '<div class="toc-side">' +
           '<div class="a4-thumb a4-thumb--lg">' +
-            '<span class="a4-thumb-kicker">Collana Inclusività</span>' +
+            '<span class="a4-thumb-kicker">Progetto Inclusività</span>' +
             '<span class="a4-thumb-title">' + escapeHtml(v.title) + '</span>' +
             '<img src="' + v.cover + '" alt="Copertina ' + escapeHtml(v.title) + '" width="1024" height="1024">' +
           '</div>' +
