@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collana Inclusività: guide divulgative aperte</title>
+  <meta name="description" content="Guide divulgative e operative su fasi della vita e lavoro, neurodivergenze, genere, identità e relazioni. Scaricabili in PDF a colori, stampa B/N, alta leggibilità e Markdown.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="_risorse/sito/styles.css">
+  <script src="_risorse/sito/app.js" defer></script>
+</head>
+<body>
+  <a href="#contenuto" class="skip-link visually-hidden">Salta al contenuto principale</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#inizio" class="wordmark" id="inizio">Collana Inclusività</a>
+      <nav class="primary-nav" aria-label="Principale">
+        <a href="#guide">Guide</a>
+        <a href="#formati">Formati</a>
+        <a href="#licenza">Licenza</a>
+        <a href="https://github.com/inclusivita/inclusivita.github.io">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduzione">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="contenuto" tabindex="-1">Guide aperte su lavoro, corpi e relazioni</h1>
+          <p class="lead">Testi verificati, gratuiti e pronti in cinque formati di lettura.</p>
+          <div class="hero-actions">
+            <a href="#guide" class="btn btn--primary">Esplora le guide</a>
+            <a href="#formati" class="btn btn--secondary">Confronta i formati</a>
+          </div>
+        </div>
+        <figure class="hero-plate">
+          <img src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Illustrazione editoriale della guida Fasi della vita e lavoro: quattro persone di età diverse in dialogo" width="1024" height="1024" fetchpriority="high">
+          <figcaption>Tavola di copertina di Fasi della vita e lavoro, edizione gennaio 2027.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2>Catalogo delle guide</h2>
+            <p class="section-note">Scegli un formato o scarica dalla scheda.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Evidenzia formato di scaricamento">
+            <button type="button" class="filter-btn" data-format="all" aria-pressed="true">Tutti</button>
+            <button type="button" class="filter-btn" data-format="color" aria-pressed="false">PDF colore</button>
+            <button type="button" class="filter-btn" data-format="bw" aria-pressed="false">Stampa B/N</button>
+            <button type="button" class="filter-btn" data-format="easy" aria-pressed="false">Alta leggibilità</button>
+            <button type="button" class="filter-btn" data-format="easy-print" aria-pressed="false">Alta legg. stampa</button>
+            <button type="button" class="filter-btn" data-format="md" aria-pressed="false">Markdown</button>
+          </div>
+        </div>
+
+        <p id="filter-status" class="filter-status" aria-live="polite">Tutti i formati disponibili.</p>
+
+        <ul class="guide-list">
+          <li class="guide-row">
+            <figure class="guide-cover">
+              <img src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Copertina della guida Fasi della vita e lavoro" width="1024" height="1024" loading="lazy">
+            </figure>
+            <div class="guide-body">
+              <div class="guide-title-row">
+                <h3>Fasi della vita e lavoro</h3>
+                <span class="guide-version">Gennaio 2027</span>
+              </div>
+              <p class="guide-summary">Cura, salute mestruale, transizioni ormonali, maturità e tutele.</p>
+              <dl class="guide-facts">
+                <div class="guide-fact">
+                  <dt>Capitoli</dt>
+                  <dd>10</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Fonti</dt>
+                  <dd>48</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Pagine</dt>
+                  <dd>36</dd>
+                </div>
+              </dl>
+              <div class="download-grid">
+                <a class="dl-link" data-format="color" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf" aria-label="Scarica Fasi della vita e lavoro in PDF a colori">
+                  <span class="dl-label">PDF colore</span>
+                  <span class="dl-meta">36 pp</span>
+                </a>
+                <a class="dl-link" data-format="bw" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-stampa-bn.pdf" aria-label="Scarica Fasi della vita e lavoro in PDF stampa bianco e nero">
+                  <span class="dl-label">Stampa B/N</span>
+                  <span class="dl-meta">36 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-alta-leggibilita.pdf" aria-label="Scarica Fasi della vita e lavoro in PDF alta leggibilità">
+                  <span class="dl-label">Alta leggibilità</span>
+                  <span class="dl-meta" data-pages="fasi-easy">59 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy-print" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-alta-leggibilita-stampa.pdf" aria-label="Scarica Fasi della vita e lavoro in PDF alta leggibilità per stampa B/N">
+                  <span class="dl-label">Alta legg. stampa</span>
+                  <span class="dl-meta">59 pp</span>
+                </a>
+                <a class="dl-link" data-format="md" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.md" aria-label="Apri Fasi della vita e lavoro in formato Markdown">
+                  <span class="dl-label">Markdown</span>
+                  <span class="dl-meta">.md</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="guide-row">
+            <figure class="guide-cover">
+              <img src="_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg" alt="Copertina della guida Neurodivergenze nella vita quotidiana e sul lavoro" width="1024" height="1024" loading="lazy">
+            </figure>
+            <div class="guide-body">
+              <div class="guide-title-row">
+                <h3>Neurodivergenze nella vita quotidiana e sul lavoro</h3>
+                <span class="guide-version">Gennaio 2027</span>
+              </div>
+              <p class="guide-summary">ADHD, autismo, DSA, carico sensoriale, accessibilità e accomodamenti.</p>
+              <dl class="guide-facts">
+                <div class="guide-fact">
+                  <dt>Capitoli</dt>
+                  <dd>10</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Fonti</dt>
+                  <dd>22</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Pagine</dt>
+                  <dd>23</dd>
+                </div>
+              </dl>
+              <div class="download-grid">
+                <a class="dl-link" data-format="color" href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf" aria-label="Scarica Neurodivergenze nella vita quotidiana e sul lavoro in PDF a colori">
+                  <span class="dl-label">PDF colore</span>
+                  <span class="dl-meta">23 pp</span>
+                </a>
+                <a class="dl-link" data-format="bw" href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf" aria-label="Scarica Neurodivergenze nella vita quotidiana e sul lavoro in PDF stampa bianco e nero">
+                  <span class="dl-label">Stampa B/N</span>
+                  <span class="dl-meta">23 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy" href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf" aria-label="Scarica Neurodivergenze nella vita quotidiana e sul lavoro in PDF alta leggibilità">
+                  <span class="dl-label">Alta leggibilità</span>
+                  <span class="dl-meta" data-pages="neuro-easy">33 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy-print" href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf" aria-label="Scarica Neurodivergenze nella vita quotidiana e sul lavoro in PDF alta leggibilità per stampa B/N">
+                  <span class="dl-label">Alta legg. stampa</span>
+                  <span class="dl-meta">33 pp</span>
+                </a>
+                <a class="dl-link" data-format="md" href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.md" aria-label="Apri Neurodivergenze nella vita quotidiana e sul lavoro in formato Markdown">
+                  <span class="dl-label">Markdown</span>
+                  <span class="dl-meta">.md</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="guide-row">
+            <figure class="guide-cover">
+              <img src="_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg" alt="Copertina della guida Disabilità, condizioni invisibili e salute mentale sul lavoro" width="1024" height="1024" loading="lazy">
+            </figure>
+            <div class="guide-body">
+              <div class="guide-title-row">
+                <h3>Disabilità, condizioni invisibili e salute mentale sul lavoro</h3>
+                <span class="guide-version">Gennaio 2027</span>
+              </div>
+              <p class="guide-summary">ICF, cronicità, salute mentale, rientro, accessibilità e tutele.</p>
+              <dl class="guide-facts">
+                <div class="guide-fact">
+                  <dt>Capitoli</dt>
+                  <dd>10</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Fonti</dt>
+                  <dd>23</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Pagine</dt>
+                  <dd>19</dd>
+                </div>
+              </dl>
+              <div class="download-grid">
+                <a class="dl-link" data-format="color" href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf" aria-label="Scarica Disabilità, condizioni invisibili e salute mentale sul lavoro in PDF a colori">
+                  <span class="dl-label">PDF colore</span>
+                  <span class="dl-meta">19 pp</span>
+                </a>
+                <a class="dl-link" data-format="bw" href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-stampa-bn.pdf" aria-label="Scarica Disabilità, condizioni invisibili e salute mentale sul lavoro in PDF stampa bianco e nero">
+                  <span class="dl-label">Stampa B/N</span>
+                  <span class="dl-meta">19 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy" href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita.pdf" aria-label="Scarica Disabilità, condizioni invisibili e salute mentale sul lavoro in PDF alta leggibilità">
+                  <span class="dl-label">Alta leggibilità</span>
+                  <span class="dl-meta">30 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy-print" href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita-stampa.pdf" aria-label="Scarica Disabilità, condizioni invisibili e salute mentale sul lavoro in PDF alta leggibilità per stampa B/N">
+                  <span class="dl-label">Alta legg. stampa</span>
+                  <span class="dl-meta">30 pp</span>
+                </a>
+                <a class="dl-link" data-format="md" href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.md" aria-label="Apri Disabilità, condizioni invisibili e salute mentale sul lavoro in formato Markdown">
+                  <span class="dl-label">Markdown</span>
+                  <span class="dl-meta">.md</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="guide-row">
+            <figure class="guide-cover">
+              <img src="_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg" alt="Copertina della guida Genere, identità, orientamenti e relazioni" width="1024" height="1024" loading="lazy">
+            </figure>
+            <div class="guide-body">
+              <div class="guide-title-row">
+                <h3>Genere, identità, orientamenti e relazioni</h3>
+                <span class="guide-version">Gennaio 2027</span>
+              </div>
+              <p class="guide-summary">Sesso, identità di genere, orientamenti, relazioni e linguaggio inclusivo.</p>
+              <dl class="guide-facts">
+                <div class="guide-fact">
+                  <dt>Sezioni</dt>
+                  <dd>12</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Fonti</dt>
+                  <dd>7</dd>
+                </div>
+                <div class="guide-fact">
+                  <dt>Pagine</dt>
+                  <dd>10</dd>
+                </div>
+              </dl>
+              <div class="download-grid">
+                <a class="dl-link" data-format="color" href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf" aria-label="Scarica Genere, identità, orientamenti e relazioni in PDF a colori">
+                  <span class="dl-label">PDF colore</span>
+                  <span class="dl-meta">10 pp</span>
+                </a>
+                <a class="dl-link" data-format="bw" href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-stampa-bn.pdf" aria-label="Scarica Genere, identità, orientamenti e relazioni in PDF stampa bianco e nero">
+                  <span class="dl-label">Stampa B/N</span>
+                  <span class="dl-meta">10 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy" href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita.pdf" aria-label="Scarica Genere, identità, orientamenti e relazioni in PDF alta leggibilità">
+                  <span class="dl-label">Alta leggibilità</span>
+                  <span class="dl-meta" data-pages="genere-easy">13 pp</span>
+                </a>
+                <a class="dl-link" data-format="easy-print" href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita-stampa.pdf" aria-label="Scarica Genere, identità, orientamenti e relazioni in PDF alta leggibilità per stampa B/N">
+                  <span class="dl-label">Alta legg. stampa</span>
+                  <span class="dl-meta">13 pp</span>
+                </a>
+                <a class="dl-link" data-format="md" href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.md" aria-label="Apri Genere, identità, orientamenti e relazioni in formato Markdown">
+                  <span class="dl-label">Markdown</span>
+                  <span class="dl-meta">.md</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="formati" class="section section--paper-2">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2>Cinque formati, lo stesso testo</h2>
+            <p class="section-note">Un solo testo Markdown, cinque edizioni.</p>
+          </div>
+        </div>
+        <hr class="rule--double">
+        <div class="table-scroll">
+          <table class="format-table">
+            <caption>Confronto tra le edizioni disponibili per ogni guida</caption>
+            <thead>
+              <tr>
+                <th scope="col">Edizione</th>
+                <th scope="col">Uso consigliato</th>
+                <th scope="col">Corpo e interlinea</th>
+                <th scope="col">Caratteristiche principali</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">PDF colore</th>
+                <td>Schermo, computer, distribuzione digitale</td>
+                <td class="mono-cell">9.7pt / 1.54</td>
+                <td>A4 Source Sans 3, filetti sottili, indice cliccabile, copertina a colori.</td>
+              </tr>
+              <tr>
+                <th scope="row">Stampa B/N</th>
+                <td>Fotocopie e stampa su carta</td>
+                <td class="mono-cell">9.7pt / 1.54</td>
+                <td>Fondo bianco senza grigi pieni, copertina in scala di grigi.</td>
+              </tr>
+              <tr>
+                <th scope="row">Alta leggibilità</th>
+                <td>Schermo, dislessia, ADHD, occhi stanchi</td>
+                <td class="mono-cell">12pt / 1.75</td>
+                <td>Fondo crema, a sinistra senza sillabazione, BDA e WCAG 1.4.12.</td>
+              </tr>
+              <tr>
+                <th scope="row">Alta legg. stampa</th>
+                <td>Carta bianca o avorio opaca</td>
+                <td class="mono-cell">12pt / 1.75</td>
+                <td>Fondo bianco B/N senza grigi pieni, BDA e WCAG 1.4.12.</td>
+              </tr>
+              <tr>
+                <th scope="row">Markdown</th>
+                <td>Ricerca rapida e lettori digitali</td>
+                <td class="mono-cell">UTF-8 / LF</td>
+                <td>Sorgente testuale leggero per consultazione veloce o sintesi vocale.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="licenza" class="section">
+      <div class="container colophon-grid">
+        <div class="colophon-block">
+          <h2>Curatela e metodo</h2>
+          <p>Iniziativa indipendente di divulgazione a cura di <strong>Luca Triferò</strong>: testi da fonti citate e illustrazioni generati con IA.</p>
+          <p>Non è fonte di verità automatica: verifica sempre presso le figure professionali preposte e con pensiero critico.</p>
+        </div>
+        <div class="colophon-block">
+          <h2>Licenza, limiti e correzioni</h2>
+          <p>Distribuita «così com’è» con licenza <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.it">CC BY-ND 4.0</a>, senza garanzie nei limiti di legge.</p>
+          <p>Correzioni sempre benvenute senza polemica su <a href="https://github.com/inclusivita/inclusivita.github.io">github.com/inclusivita/inclusivita.github.io</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Collana Inclusività</span>
+      <ul class="footer-links">
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#formati">Formati</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nd/4.0/deed.it">CC BY-ND 4.0</a></li>
+        <li><a href="https://github.com/inclusivita/inclusivita.github.io">Repository GitHub</a></li>
+      </ul>
+      <p class="footer-note">A cura di Luca Triferò, edizione gennaio 2027. Contenuti aggregati con supporto IA dalle fonti citate.</p>
+    </div>
+  </footer>
+</body>
+</html>
