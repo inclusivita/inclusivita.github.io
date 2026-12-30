@@ -9,7 +9,7 @@
 1. Premessa: guardare le barriere, non solo la persona
 2. Disabilità visibili e barriere quotidiane: oltre i luoghi comuni
 3. Condizioni invisibili e patologie croniche sul lavoro
-4. Salute mentale sul lavoro: stress, burn-out, ansia, depressione e disturbi mentali gravi
+4. Salute mentale sul lavoro: stress, burn-out, ansia, depressione e percorsi di cura
 5. Assenze lunghe, terapie salvavita e rientro graduale al lavoro
 6. Accessibilità pratica: spazi, postazioni, vista, udito e documenti
 7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina
@@ -106,7 +106,7 @@ Questo andamento fluttuante genera spesso **incredulità e sospetto** nell’amb
 
 ---
 
-## 4. Salute mentale sul lavoro: stress, burn-out, ansia, depressione e disturbi mentali gravi
+## 4. Salute mentale sul lavoro: stress, burn-out, ansia, depressione e percorsi di cura
 
 La salute mentale non riguarda soltanto chi attraversa una crisi grave: è parte integrante della salute sul lavoro al pari della postura, della vista o della sicurezza fisica.
 
@@ -122,7 +122,7 @@ Parlarne sul lavoro con serietà significa prima di tutto distinguere **tre pian
 | **Stress lavoro-correlato e *burn-out*** | Risposta prolungata a fattori organizzativi disfunzionali (ritmi insostenibili, ruoli ambigui, scarso supporto, conflitti). L’OMS classifica il ***burn-out*** nell’ICD-11 (codice `QD85`) come *fenomeno occupazionale* non clinico [11] | Interventi collettivi sull’organizzazione e valutazione del rischio stress lavoro-correlato (metodologia **INAIL**) [10][13] |
 | **Condizioni cliniche (ansia, depressione, disturbi psicotici, bipolari, ecc.)** | Disturbi di salute che incidono su umore, energia, sonno, percezione, concentrazione e relazioni, anche oltre il contesto lavorativo [7][8][20][21] | Percorso sanitario riservato con medico curante o specialisti; sul lavoro eventuale raccordo riservato con il medico competente e accomodamenti temporanei [8][13] |
 
-### 4.2 Disturbi mentali gravi in terapia (schizofrenia, disturbo bipolare e condizioni correlate)
+### 4.2 Lavorare con una condizione di salute mentale complessa
 
 Secondo l’**OMS**, la schizofrenia riguarda circa **una persona su 300** nel mondo (circa 24 milioni di persone) [20] e il disturbo bipolare circa **40 milioni di persone** a livello globale [21], accanto ad altre condizioni psichiatriche persistenti come il disturbo schizoaffettivo, la depressione maggiore grave, il disturbo ossessivo-compulsivo severo o il disturbo da stress post-traumatico. Con terapie farmacologiche e supporto psicosociale adeguati, molte persone convivono stabilmente con queste condizioni e lavorano con competenza e affidabilità [8][20][21]: l’ostacolo principale è quasi sempre lo stigma, non la capacità professionale [12][20].
 
@@ -133,7 +133,7 @@ Sul lavoro contano soprattutto quattro aspetti pratici:
 - **Continuità delle cure e visite periodiche:** consentire permessi o flessibilità oraria discreta per controlli specialistici o appuntamenti presso i servizi di salute mentale (CSM) senza obbligare a dichiarare la diagnosi protegge la persona e la continuità lavorativa [8][20].
 - **Gestione calma di un eventuale momento di crisi acuta o disorientamento:** anche con terapie efficaci possono verificarsi raramente episodi acuti di forte agitazione, confusione o alterazioni della percezione (come percepire voci o stimoli non presenti nell’ambiente). Il ruolo di chi lavora accanto alla persona non è clinico né disciplinare: mantenere **voce calma e bassa con frasi brevi**, **ridurre stimoli e affollamento** accompagnando la persona in un luogo tranquillo, **evitare derisione, rimproveri, domande incalzanti o smentite brusche** di ciò che la persona sta vivendo in quel momento, e attivare solo i contatti eventualmente concordati in precedenza oppure i soccorsi sanitari (`112` o `118`) se c’è un’emergenza sanitaria reale.
 
-Per favorire l’ingresso e la permanenza al lavoro nei disturbi mentali gravi, le **linee guida OMS sulla salute mentale sul lavoro (2022)** [8] e le **linee guida cliniche NICE CG178** [23] raccomandano il modello ***Individual Placement and Support* (IPS)**, basato sull’inserimento diretto in lavori ordinari affiancato da supporto specialistico integrato alle cure. La meta-analisi internazionale di Matthew Modini e del gruppo di ricerca (2016, *The British Journal of Psychiatry*) mostra che l’IPS più che raddoppia la probabilità di ottenere un impiego competitivo (rapporto di rischio aggregato `2,40`) rispetto ai percorsi riabilitativi tradizionali [22].
+Per favorire l’ingresso e la permanenza al lavoro nelle condizioni di salute mentale complesse, le **linee guida OMS sulla salute mentale sul lavoro (2022)** [8] e le **linee guida cliniche NICE CG178** [23] raccomandano il modello ***Individual Placement and Support* (IPS)**, basato sull’inserimento diretto in lavori ordinari affiancato da supporto specialistico integrato alle cure. La meta-analisi internazionale di Matthew Modini e del gruppo di ricerca (2016, *The British Journal of Psychiatry*) mostra che l’IPS più che raddoppia la probabilità di ottenere un impiego competitivo (rapporto di rischio aggregato `2,40`) rispetto ai percorsi riabilitativi tradizionali [22].
 
 ### 4.3 Stigma sociale, auto-stigma e dilemma della rivelazione
 
@@ -215,7 +215,7 @@ Gli atteggiamenti quotidiani decidono se un’azienda applica le norme in modo v
 | **Riunioni e audio** | Perde battute, chiede di ripetere o interviene poco in videoconferenza | Ipoacusia, acustica scarsa, assenza di sottotitoli o affaticamento da ascolto [15] | Parlare di fronte a chi ascolta, usare microfono, attivare sottotitoli e inviare un riepilogo scritto |
 | **Documenti e schermi** | Ingrandisce molto lo schermo, fatica con slide colorate o PDF scansionati | Ipovisione, daltonismo, affaticamento visivo o documenti privi di struttura accessibile [15][16] | Usare alto contrasto, non affidarsi solo al colore e inviare PDF con testo selezionabile e stili di titolo |
 | **Ritiro o irritabilità** | Risponde in modo brusco, appare assente o salta i momenti conviviali | Accumulo di stress lavoro-correlato, *burn-out* (`QD85`) o difficoltà di salute mentale [7][10][11] | Ridurre sovraccarichi e interruzioni; offrire un confronto privato sul lavoro e richiamare il supporto riservato del medico competente |
-| **Terapia o crisi acuta** | Sonnolenza mattutina, rallentamento transitorio oppure raro episodio di forte agitazione o disorientamento | Effetti collaterali di terapie farmacologiche o fase acuta di un disturbo mentale grave [20][21][23] | Nessun commento sui farmaci; in caso di crisi, voce calma, luogo tranquillo senza pubblico e contatti concordati o soccorsi sanitari se emergenza; idoneità solo al medico competente [13] |
+| **Terapia o crisi acuta** | Sonnolenza mattutina, rallentamento transitorio oppure raro episodio di forte agitazione o disorientamento | Effetti collaterali di terapie farmacologiche o momento acuto di una condizione di salute mentale [20][21][23] | Nessun commento sui farmaci; in caso di crisi, voce calma, luogo tranquillo senza pubblico e contatti concordati o soccorsi sanitari se emergenza; idoneità solo al medico competente [13] |
 | **Rientro dopo malattia** | Chiede tempo extra, fatica a riprendere il ritmo pieno dopo settimane di assenza | Recupero fisico o emotivo graduale post-ricovero o post-terapia [5][6] | Pianificare un rientro graduale con obiettivi progressivi e attivare gli adempimenti con il medico competente [13] |
 | **Richiesta di ausilio o modifica** | Domanda una sedia diversa, una postazione più accessibile o il lavoro agile | Necessità ergonomica o accomodamento ragionevole previsto dalla legge [18][19] | Accogliere la richiesta con naturalezza e attivare un confronto rapido sui bisogni pratici |
 
@@ -309,13 +309,13 @@ Se incontri barriere fisiche, digitali, organizzative o un sovraccarico che inci
 - ***Burn-out*:** fenomeno occupazionale classificato dall’OMS nell’ICD-11 (codice `QD85`), legato a stress lavorativo cronico non gestito; non è una malattia clinica individuale [11].
 - **Collocamento mirato (L. 68/1999):** sistema di strumenti tecnici e quote di riserva volto a favorire l’inserimento lavorativo delle persone con disabilità nella mansione più adatta alle competenze [17].
 - **Condizione invisibile:** patologia cronica, dolore persistente, disturbo neurologico o fatica di salute mentale che incide concretamente sulla vita quotidiana senza segni esterni immediati [4][5].
+- **Condizioni di salute mentale persistenti (o complesse):** condizioni psichiatriche continuative (come schizofrenia, disturbo schizoaffettivo, disturbo bipolare o depressione maggiore severa; nella letteratura internazionale spesso indicate come *severe mental illness*, SMI) che, con cure farmacologiche e supporto psicosociale adeguati, sono spesso compatibili con un lavoro stabile [8][20][21].
 - **Design universale:** progettazione di spazi, strumenti e comunicazioni utilizzabili fin dall’inizio dal maggior numero possibile di persone, riducendo il bisogno di correttivi successivi [15].
 - **Dilemma della rivelazione (*disclosure dilemma*):** conflitto descritto dalla ricerca tra dichiarare una difficoltà di salute mentale (temendo stigma o penalizzazioni) e tacerla (rinunciando a supporti utili) [12].
-- **Disturbi mentali gravi (SMI):** condizioni psichiatriche persistenti come schizofrenia, disturbo schizoaffettivo, disturbo bipolare o depressione maggiore severa che, con cure farmacologiche e psicosociali adeguate, sono spesso compatibili con un lavoro stabile [8][20][21].
 - **European Accessibility Act (D.Lgs. 82/2022):** normativa europea e italiana che estende dal 28 giugno 2025 gli obblighi di accessibilità a numerosi prodotti e servizi digitali commerciali [16].
 - **ICF:** Classificazione Internazionale del Funzionamento, della Disabilità e della Salute dell’OMS (2001), che definisce la disabilità come esito dell’interazione tra salute e barriere ambientali [1].
 - **Inidoneità alla mansione specifica (art. 42 D.Lgs. 81/2008):** giudizio del medico competente che richiede l’adibizione a mansioni equivalenti o inferiori con conservazione della retribuzione precedente [13].
-- **IPS (*Individual Placement and Support*):** modello di inserimento lavorativo supportato basato sull’accesso diretto a lavori ordinari con affiancamento integrato ai servizi clinici; raccomandato da OMS e NICE per i disturbi mentali gravi [8][22][23].
+- **IPS (*Individual Placement and Support*):** modello di inserimento lavorativo supportato basato sull’accesso diretto a lavori ordinari con affiancamento integrato ai servizi clinici; raccomandato da OMS e NICE nelle condizioni di salute mentale complesse [8][22][23].
 - **Legge Stanca (L. 4/2004):** legge italiana sull’accessibilità degli strumenti informatici nella Pubblica Amministrazione e nelle grandi imprese di pubblica utilità [16].
 - ***Screen reader*:** software di lettura vocale o braille usato soprattutto da persone cieche o ipovedenti per navigare documenti e pagine web correttamente strutturate [15].
 - **Stress lavoro-correlato:** condizione causata da fattori organizzativi (carichi, orari, ruoli, relazioni) valutata obbligatoriamente nel DVR secondo la metodologia INAIL [10][13].
@@ -353,7 +353,7 @@ No, gli studi mostrano l’opposto: è lo **stigma** e il silenzio che trattengo
 **10. «I dati mostrano che le persone con disabilità grave in Italia hanno davvero meno accesso al lavoro?»**
 Sì. Le statistiche ufficiali **ISTAT** documentano che nella fascia 15/64 anni solo circa **un terzo (intorno al 33%)** delle persone con limitazioni gravi risulta occupato, contro oltre il 60% delle persone senza limitazioni [3]. Questo divario dipende soprattutto da barriere fisiche, digitali, organizzative e culturali, non da mancanza di volontà o competenze [1][3].
 
-**11. «Una persona con schizofrenia o disturbo bipolare in terapia farmacologica può lavorare stabilmente in squadra?»**
+**11. «Una persona con schizofrenia o disturbo bipolare che segue una terapia può lavorare stabilmente in squadra?»**
 Sì. Secondo l’OMS, con terapie farmacologiche e supporto psicosociale adeguati, molte persone con disturbi dello spettro psicotico o bipolare svolgono il proprio lavoro con competenza e stabilità [8][20][21]. Le evidenze sul modello IPS mostrano che il supporto integrato più che raddoppia le probabilità di occupazione ordinaria rispetto ai percorsi tradizionali [22][23]. Non occorre che la squadra conosca diagnosi o farmaci: eventuali valutazioni su turni notturni, guida o macchinari spettano in riservatezza al medico competente [13], mentre nell’ambiente quotidiano contano rispetto, ritmi sostenibili e calma se mai si verificasse una difficoltà acuta.
 
 ---
@@ -363,7 +363,7 @@ Sì. Secondo l’OMS, con terapie farmacologiche e supporto psicosociale adeguat
 ### 10.1 Criteri di selezione delle fonti
 
 1. **Enti sanitari e statistici internazionali e nazionali:** OMS (WHO), ILO, EU-OSHA, NICE, ISTAT, INAIL e W3C.
-2. **Letteratura peer-reviewed con DOI verificabile:** meta-analisi sul rientro al lavoro dopo patologia oncologica (*JAMA*), ricerca sullo stigma e sull’occupazione nelle condizioni di salute mentale (*BMC Psychology*) e meta-analisi sull’inserimento lavorativo supportato IPS nei disturbi mentali gravi (*The British Journal of Psychiatry*).
+2. **Letteratura peer-reviewed con DOI verificabile:** meta-analisi sul rientro al lavoro dopo patologia oncologica (*JAMA*), ricerca sullo stigma e sull’occupazione nelle condizioni di salute mentale (*BMC Psychology*) e meta-analisi sull’inserimento lavorativo supportato IPS nelle condizioni di salute mentale complesse (*The British Journal of Psychiatry*).
 3. **Normativa italiana ed europea vigente:** L. 68/1999, L. 4/2004, D.Lgs. 216/2003, D.Lgs. 81/2008, L. 18/2009, D.Lgs. 81/2015, D.Lgs. 82/2022 (*European Accessibility Act*) e D.Lgs. 62/2024.
 4. **Confine netto tra divulgazione e clinica:** nessuna indicazione di questo documento sostituisce valutazioni mediche o medico-legali individuali.
 
@@ -394,7 +394,7 @@ Sì. Secondo l’OMS, con terapie farmacologiche e supporto psicosociale adeguat
 - **[18] Legge 3 marzo 2009, n. 18** (ratifica della Convenzione ONU sui diritti delle persone con disabilità) e **D.Lgs. 9 luglio 2003, n. 216**, art. 3, comma 3-bis (obbligo di accomodamenti ragionevoli nei luoghi di lavoro).
 - **[19] Legge 5 febbraio 1992, n. 104** e **D.Lgs. 3 maggio 2024, n. 62**, art. 17 (introduzione dell’art. 5-bis nella L. 104/1992 sulla definizione generale e partecipata di accomodamento ragionevole).
 
-#### Disturbi mentali gravi e inserimento lavorativo supportato
+#### Condizioni di salute mentale complesse e inserimento lavorativo supportato
 - **[20] Organizzazione Mondiale della Sanità (OMS / WHO)**, *Schizophrenia: Fact sheet*, URL: https://www.who.int/news-room/fact-sheets/detail/schizophrenia
 - **[21] Organizzazione Mondiale della Sanità (OMS / WHO)**, *Bipolar disorder: Fact sheet*, URL: https://www.who.int/news-room/fact-sheets/detail/bipolar-disorder
 - **[22] Modini M., Tan L., Brinchmann B., Wang M.-J., Killackey E., Glozier N., Mykletun A., Harvey S. B.** (2016), *Supported employment for people with severe mental illness: systematic review and meta-analysis of the international evidence*, *The British Journal of Psychiatry*, 209(1), 14/22, DOI `10.1192/bjp.bp.115.165092`.

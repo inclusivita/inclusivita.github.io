@@ -6,9 +6,11 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 
 - **PDF a colori** (lettura a schermo e distribuzione digitale)
 - **PDF stampa B/N** (fondo bianco senza riempimenti grigi, copertina calibrata in scala di grigi)
-- **PDF Alta leggibilità** (corpo `12pt`, interlinea `1.75`, sfondo crema, testo allineato a sinistra senza sillabazione, spaziatura allineata ai criteri BDA e WCAG 1.4.12)
-- **PDF Alta leggibilità stampa** (stessi parametri BDA/WCAG `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
+- **PDF Alta leggibilità** (corpo `12pt`, interlinea `1.75`, sfondo crema, testo allineato a sinistra senza sillabazione, spaziatura secondo i criteri tipografici della British Dyslexia Association, BDA)
+- **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
+
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; per i PDF non è dichiarata al momento una certificazione formale `PDF/UA`.
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
