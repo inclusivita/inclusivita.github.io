@@ -126,6 +126,30 @@ GUIDES = {
         "expected_toc_count": 10,
         "page_break_titles": set(),
     },
+    "Accessibilita-pratica-e-comunicazione-chiara": {
+        "mode": "chapters",
+        "title": "Accessibilità pratica e comunicazione chiara",
+        "cover_title_html": "<b>Accessibilità pratica</b><br>e comunicazione chiara",
+        "cover_alt": "Illustrazione grafica stilizzata con quattro profili monocromatici ardesia-lavanda in dialogo aperto, collegati da nastri traslucidi melanzana-orchidea, lilla e azzurro chiaro",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
+    "Origine-socioeconomica-istruzione-e-pari-opportunita": {
+        "mode": "chapters",
+        "title": "Origine socioeconomica, istruzione e pari opportunità",
+        "cover_title_html": "<b>Origine socioeconomica</b>,<br>istruzione e pari opportunità",
+        "cover_alt": "Illustrazione grafica stilizzata con cinque profili monocromatici ardesia-lavanda riuniti in equilibrio, collegati da nastri traslucidi ocra, oro e blu ardesia",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
+    "Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti": {
+        "mode": "chapters",
+        "title": "Divario digitale, nuove tecnologie e inclusione nei cambiamenti",
+        "cover_title_html": "<b>Divario digitale</b>,<br>nuove tecnologie e inclusione",
+        "cover_alt": "Illustrazione grafica stilizzata con quattro profili monocromatici ardesia-lavanda in scambio reciproco, collegati da nastri traslucidi indaco, pervinca e corallo tenue",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
 }
 
 

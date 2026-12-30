@@ -10,7 +10,7 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 - **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
 
-La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 36 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 48 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
@@ -68,6 +68,24 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF stampa B/N](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf)
    - [PDF Alta leggibilità](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf)
+10. **Accessibilità pratica e comunicazione chiara**
+    - [Markdown](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.md)
+    - [PDF a colori](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.pdf)
+    - [PDF stampa B/N](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-stampa-bn.pdf)
+    - [PDF Alta leggibilità](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita.pdf)
+    - [PDF Alta leggibilità stampa](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita-stampa.pdf)
+11. **Origine socioeconomica, istruzione e pari opportunità**
+    - [Markdown](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.md)
+    - [PDF a colori](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.pdf)
+    - [PDF stampa B/N](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-stampa-bn.pdf)
+    - [PDF Alta leggibilità](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita.pdf)
+    - [PDF Alta leggibilità stampa](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita-stampa.pdf)
+12. **Divario digitale, nuove tecnologie e inclusione nei cambiamenti**
+    - [Markdown](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.md)
+    - [PDF a colori](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.pdf)
+    - [PDF stampa B/N](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-stampa-bn.pdf)
+    - [PDF Alta leggibilità](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita.pdf)
+    - [PDF Alta leggibilità stampa](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
 

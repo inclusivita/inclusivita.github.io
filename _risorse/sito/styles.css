@@ -196,6 +196,21 @@
   --vol-caregiver-glow: rgba(54, 178, 152, 0.26);
   --vol-caregiver-tint: #eaf6f3;
 
+  --vol-accessibilita-accent: #723c7a;
+  --vol-accessibilita-ind: #d9a0e2;
+  --vol-accessibilita-glow: rgba(182, 112, 194, 0.28);
+  --vol-accessibilita-tint: #f6eef7;
+
+  --vol-pari-opportunita-accent: #7d5a12;
+  --vol-pari-opportunita-ind: #e5bf6c;
+  --vol-pari-opportunita-glow: rgba(204, 162, 72, 0.27);
+  --vol-pari-opportunita-tint: #faf5e8;
+
+  --vol-digitale-accent: #454294;
+  --vol-digitale-ind: #a8a6f5;
+  --vol-digitale-glow: rgba(114, 110, 224, 0.28);
+  --vol-digitale-tint: #efeffb;
+
   --fs: 16px;
   --lh: 1.6;
   --ls: normal;
@@ -241,6 +256,12 @@
     --vol-collaborazione-tint: #242615;
     --vol-caregiver-accent: #7ed4c1;
     --vol-caregiver-tint: #122924;
+    --vol-accessibilita-accent: #d9a0e2;
+    --vol-accessibilita-tint: #2a192d;
+    --vol-pari-opportunita-accent: #e5bf6c;
+    --vol-pari-opportunita-tint: #2b2312;
+    --vol-digitale-accent: #a8a6f5;
+    --vol-digitale-tint: #1b1a36;
   }
 }
 
@@ -281,6 +302,12 @@
   --vol-collaborazione-tint: #242615;
   --vol-caregiver-accent: #7ed4c1;
   --vol-caregiver-tint: #122924;
+  --vol-accessibilita-accent: #d9a0e2;
+  --vol-accessibilita-tint: #2a192d;
+  --vol-pari-opportunita-accent: #e5bf6c;
+  --vol-pari-opportunita-tint: #2b2312;
+  --vol-digitale-accent: #a8a6f5;
+  --vol-digitale-tint: #1b1a36;
 }
 
 :root[data-theme="easy"] {
@@ -360,6 +387,18 @@
   --vol-caregiver-ind: #1a1a1a;
   --vol-caregiver-glow: transparent;
   --vol-caregiver-tint: #f1ebde;
+  --vol-accessibilita-accent: #1a1a1a;
+  --vol-accessibilita-ind: #1a1a1a;
+  --vol-accessibilita-glow: transparent;
+  --vol-accessibilita-tint: #f1ebde;
+  --vol-pari-opportunita-accent: #1a1a1a;
+  --vol-pari-opportunita-ind: #1a1a1a;
+  --vol-pari-opportunita-glow: transparent;
+  --vol-pari-opportunita-tint: #f1ebde;
+  --vol-digitale-accent: #1a1a1a;
+  --vol-digitale-ind: #1a1a1a;
+  --vol-digitale-glow: transparent;
+  --vol-digitale-tint: #f1ebde;
 
   --fs: 18px;
   --lh: 1.78;
@@ -401,6 +440,9 @@
 [data-vol="corpi"] { --vol-accent: var(--vol-corpi-accent); --vol-ind: var(--vol-corpi-ind); --vol-glow: var(--vol-corpi-glow); --vol-tint: var(--vol-corpi-tint); --vol-spine: #9c3b3b; }
 [data-vol="collaborazione"] { --vol-accent: var(--vol-collaborazione-accent); --vol-ind: var(--vol-collaborazione-ind); --vol-glow: var(--vol-collaborazione-glow); --vol-tint: var(--vol-collaborazione-tint); --vol-spine: #5a6328; }
 [data-vol="caregiver"] { --vol-accent: var(--vol-caregiver-accent); --vol-ind: var(--vol-caregiver-ind); --vol-glow: var(--vol-caregiver-glow); --vol-tint: var(--vol-caregiver-tint); --vol-spine: #1f6b5c; }
+[data-vol="accessibilita"] { --vol-accent: var(--vol-accessibilita-accent); --vol-ind: var(--vol-accessibilita-ind); --vol-glow: var(--vol-accessibilita-glow); --vol-tint: var(--vol-accessibilita-tint); --vol-spine: #723c7a; }
+[data-vol="pari-opportunita"] { --vol-accent: var(--vol-pari-opportunita-accent); --vol-ind: var(--vol-pari-opportunita-ind); --vol-glow: var(--vol-pari-opportunita-glow); --vol-tint: var(--vol-pari-opportunita-tint); --vol-spine: #7d5a12; }
+[data-vol="digitale"] { --vol-accent: var(--vol-digitale-accent); --vol-ind: var(--vol-digitale-ind); --vol-glow: var(--vol-digitale-glow); --vol-tint: var(--vol-digitale-tint); --vol-spine: #454294; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden]:not([hidden="until-found"]) { display: none !important; }
@@ -838,8 +880,8 @@ button, input, select { font: inherit; }
 }
 
 .carousel-ring {
-  --ring-step: 40deg;
-  --ring-r: 250px;
+  --ring-step: 30deg;
+  --ring-r: 315px;
   --ring-front-z: 56px;
   --ring-dur: 520ms;
   position: relative;
@@ -1196,7 +1238,7 @@ button, input, select { font: inherit; }
   .btn-primary, .btn-secondary { min-height: 44px; padding: 10px 18px; font-size: 0.88rem; }
 
   .carousel-track { height: 318px; }
-  .carousel-ring { --ring-r: 202px; --ring-front-z: 44px; }
+  .carousel-ring { --ring-r: 256px; --ring-front-z: 44px; }
   .b3d { --bw: 176px; --bh: 249px; --bd: 16px; }
   .b3d-title { font-size: 11.5px; margin-bottom: 10px; }
   .c-slot[data-pos="-1"] .b3d { transform: translate3d(0, 10px, 0) rotateY(68deg) scale(0.68); }

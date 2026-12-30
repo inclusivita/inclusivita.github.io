@@ -272,6 +272,93 @@
         '9. Glossario essenziale e dubbi frequenti',
         '10. Metodo, fonti di riferimento e trasparenza'
       ]
+    },
+    {
+      id: 'accessibilita',
+      short: 'Accessibilità e chiarezza',
+      kicker: 'Accessibilità e testi',
+      title: 'Accessibilità pratica e comunicazione chiara',
+      spine: '#723c7a',
+      spinePx: 16,
+      cover: '_risorse/copertine/Accessibilita-pratica-e-comunicazione-chiara.jpg?v=202701i',
+      desc: 'Linguaggio chiaro, documenti, email, presentazioni e riunioni accessibili, sottotitoli, tecnologie assistive e norme italiane ed europee.',
+      formats: {
+        color: 'Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.pdf',
+        bw: 'Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-stampa-bn.pdf',
+        easy: 'Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita.pdf',
+        'easy-print': 'Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita-stampa.pdf',
+        md: 'Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.md'
+      },
+      toc: [
+        '1. Premessa: perché l’accessibilità e la chiarezza migliorano il lavoro di tutti',
+        '2. Linguaggio chiaro (plain language) e carico cognitivo: i quattro principi ISO 24495-1',
+        '3. Testi, email, circolari e documenti accessibili: struttura, tipografia e lettura da schermo',
+        '4. Presentazioni, tabelle, grafici, immagini e testi alternativi',
+        '5. Riunioni, videochiamate, sottotitoli e materiali audio-video senza barriere',
+        '6. Tecnologie assistive nella pratica quotidiana: come collaborare senza attriti',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo, standard tecnici e figure di tutela sul lavoro',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
+    },
+    {
+      id: 'pari-opportunita',
+      short: 'Origine e opportunità',
+      kicker: 'Equità e percorsi',
+      title: 'Origine socioeconomica, istruzione e pari opportunità',
+      spine: '#7d5a12',
+      spinePx: 16,
+      cover: '_risorse/copertine/Origine-socioeconomica-istruzione-e-pari-opportunita.jpg?v=202701i',
+      desc: 'Barriere legate a origine familiare e percorsi di studio, bias di classe nella selezione, costi nascosti del lavoro, equità tra ruoli operativi e d’ufficio e tutele.',
+      formats: {
+        color: 'Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.pdf',
+        bw: 'Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-stampa-bn.pdf',
+        easy: 'Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita.pdf',
+        'easy-print': 'Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita-stampa.pdf',
+        md: 'Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.md'
+      },
+      toc: [
+        '1. Premessa: perché l’origine socioeconomica resta una barriera silenziosa',
+        '2. Mobilità sociale e istruzione in Italia: cosa dicono i dati OCSE e ISTAT',
+        '3. Affinità culturale e bias di classe nei colloqui e nelle carriere',
+        '4. Percorsi non universitari, lavori operativi e lavori d’ufficio: dignità senza gerarchie umane',
+        '5. Costi nascosti del lavoro: tirocini, anticipi spese, trasporti, reti informali e abbigliamento',
+        '6. Trasparenza nei criteri, nelle retribuzioni e nell’accesso a formazione e crescita',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro costituzionale, trasparenza retributiva, divieti di indagine e figure di tutela',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
+    },
+    {
+      id: 'digitale',
+      short: 'Digitale e cambiamenti',
+      kicker: 'Tecnologia e accesso',
+      title: 'Divario digitale, nuove tecnologie e inclusione nei cambiamenti',
+      spine: '#454294',
+      spinePx: 16,
+      cover: '_risorse/copertine/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.jpg?v=202701i',
+      desc: 'Competenze digitali oltre gli stereotipi d’età, tecnostress, introduzione equa di nuovi software e IA, accesso alle informazioni per chi non lavora al PC e tutele.',
+      formats: {
+        color: 'Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.pdf',
+        bw: 'Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-stampa-bn.pdf',
+        easy: 'Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita.pdf',
+        'easy-print': 'Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita-stampa.pdf',
+        md: 'Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.md'
+      },
+      toc: [
+        '1. Premessa: tecnologia utile per tutte le persone, non solo per chi la usa già bene',
+        '2. Il divario digitale in Italia e in Europa: oltre lo stereotipo dell’età',
+        '3. Tecnostress, sovraccarico di notifiche e fatica dei cambi continui di strumenti',
+        '4. Introdurre nuovi software e intelligenza artificiale senza lasciare indietro nessuno',
+        '5. Chi non lavora davanti a uno schermo: accesso equo a comunicazioni, cedolini, turni e formazione',
+        '6. Affiancamento reciproco, diritto alla disconnessione e supervisione umana',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo europeo e italiano, trasparenza algoritmica, controlli a distanza e figure di tutela',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
     }
   ];
 
