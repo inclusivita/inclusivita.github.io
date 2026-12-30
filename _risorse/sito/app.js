@@ -1,4 +1,4 @@
-/* Collana Inclusività · Interazioni vetrina 3D, aspetto e lettore online */
+/* Collana Inclusività · Vetrina 3D, anteprima formati, aspetto e lettore online */
 
 (function () {
   'use strict';
@@ -10,6 +10,7 @@
     {
       id: 'fasi',
       short: 'Fasi della vita',
+      kicker: 'Lavoro e ciclo di vita',
       tab: 'Fasi della vita',
       title: 'Fasi della vita e lavoro',
       spine: '#3c4f8a',
@@ -39,6 +40,7 @@
     {
       id: 'neuro',
       short: 'Neurodivergenze',
+      kicker: 'Mente e attenzione',
       tab: 'Neurodivergenze',
       title: 'Neurodivergenze nella vita quotidiana e sul lavoro',
       spine: '#4c3f7c',
@@ -68,9 +70,10 @@
     {
       id: 'disabilita',
       short: 'Disabilità',
+      kicker: 'Salute e accessibilità',
       tab: 'Disabilità',
       title: 'Disabilità, condizioni invisibili e salute mentale sul lavoro',
-      spine: '#355c6e',
+      spine: '#2e6171',
       spinePx: 16,
       cover: '_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg',
       desc: 'Barriere quotidiane, condizioni croniche, percorsi di cura, rientro dopo assenze lunghe, spazi e documenti accessibili.',
@@ -97,9 +100,10 @@
     {
       id: 'genere',
       short: 'Genere',
+      kicker: 'Identità e relazioni',
       tab: 'Genere',
       title: 'Genere, identità, orientamenti e relazioni',
-      spine: '#7a4564',
+      spine: '#7d4363',
       spinePx: 12,
       cover: '_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg',
       desc: 'Parole chiare e rispettose su caratteristiche sessuali, identità ed espressione di genere, orientamenti e modelli relazionali.',
@@ -130,16 +134,17 @@
   ];
 
   const FORMATS = [
-    { id: 'color', label: 'A colori', btn: 'Scarica PDF a colori', action: 'Scarica' },
-    { id: 'bw', label: 'Stampa B/N', btn: 'Scarica stampa B/N', action: 'Scarica' },
-    { id: 'easy', label: 'Alta leggibilità', btn: 'Scarica alta leggibilità', action: 'Scarica' },
-    { id: 'easy-print', label: 'Alta legg. stampa', btn: 'Scarica alta legg. B/N', action: 'Scarica' },
-    { id: 'md', label: 'Solo testo', btn: 'Apri versione testo', action: 'Apri' }
+    { id: 'color', label: 'A colori', modeLabel: 'Edizione a colori', btn: 'Scarica PDF a colori', action: 'Scarica' },
+    { id: 'bw', label: 'Stampa B/N', modeLabel: 'Stampa bianco e nero', btn: 'Scarica stampa B/N', action: 'Scarica' },
+    { id: 'easy', label: 'Alta leggibilità', modeLabel: 'Alta leggibilità', btn: 'Scarica alta leggibilità', action: 'Scarica' },
+    { id: 'easy-print', label: 'Alta legg. stampa', modeLabel: 'Alta leggibilità stampa', btn: 'Scarica alta legg. B/N', action: 'Scarica' },
+    { id: 'md', label: 'Solo testo', modeLabel: 'Solo testo', btn: 'Apri versione testo', action: 'Apri' }
   ];
 
   const state = {
     idx: 0,
     fmt: 'color',
+    previewFmt: 'color',
     theme: readSavedTheme(),
     dlgIdx: 0,
     dlgTab: 'toc',
@@ -148,11 +153,16 @@
   };
 
   const mdCache = new Map();
+  let switchTimer = null;
 
   const root = document.documentElement;
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const heroSection = document.getElementById('vetrina');
+  const bookScene = document.getElementById('book-scene');
   const dialog = document.getElementById('book-dialog');
   const dlgContent = document.getElementById('dlg-content');
+  const dlgProgress = document.getElementById('dlg-progress');
+  const dlgProgressBar = document.getElementById('dlg-progress-bar');
   const themePop = document.getElementById('theme-popover');
   const themeTrigger = document.getElementById('theme-trigger');
 
@@ -219,19 +229,12 @@
     };
 
     let s = escapeHtml(raw);
-
-    // Codice inline
     s = s.replace(/`([^`]+)`/g, (_, code) => stash('<code>' + code + '</code>'));
-
-    // Link [testo](url)
-    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
-      const unescaped = url.replace(/&amp;/g, '&');
-      const ok = safeUrl(unescaped);
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+      const ok = safeUrl(url.replace(/&amp;/g, '&'));
       if (!ok) return label;
       return stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
     });
-
-    // URL nudi
     s = s.replace(/(https?:\/\/[^\s<)»]+)/g, (m) => {
       const trimmed = m.replace(/[.,;:!?]+$/, '');
       const punct = m.slice(trimmed.length);
@@ -239,12 +242,8 @@
       if (!ok) return m;
       return stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + trimmed + '</a>') + punct;
     });
-
-    // Grassetto e corsivo
     s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
-
-    // Citazioni numeriche inline [1] o [1][2]
     s = s.replace(/(?<!\w)\[(\d{1,3})\](?!\()/g, '<sup class="cite">[$1]</sup>');
 
     return s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
@@ -267,7 +266,6 @@
     const headings = [];
     let i = 0;
 
-    // Salta titolo principale (#) e metadati iniziali (> **Versione:** ...)
     while (i < lines.length && lines[i].trim() === '') i++;
     if (i < lines.length && lines[i].startsWith('# ')) i++;
     while (i < lines.length) {
@@ -290,8 +288,7 @@
     };
 
     while (i < lines.length) {
-      const line = lines[i];
-      const trimmed = line.trim();
+      const trimmed = lines[i].trim();
 
       if (trimmed.startsWith('## ')) {
         flushPara();
@@ -341,7 +338,6 @@
         continue;
       }
 
-      // Citazioni / callout
       if (trimmed.startsWith('>')) {
         flushPara();
         const qLines = [];
@@ -366,7 +362,6 @@
         continue;
       }
 
-      // Tabelle
       if (trimmed.includes('|') && i + 1 < lines.length && isTableSep(lines[i + 1])) {
         flushPara();
         const headers = splitTableRow(trimmed);
@@ -389,7 +384,6 @@
         continue;
       }
 
-      // Liste puntate o checklist
       if (/^[-*]\s+/.test(trimmed)) {
         flushPara();
         const items = [];
@@ -408,7 +402,6 @@
         continue;
       }
 
-      // Liste numerate
       if (/^\d+\.\s+/.test(trimmed)) {
         flushPara();
         const items = [];
@@ -428,7 +421,7 @@
     return { html: out.join('\n'), headings };
   }
 
-  function renderBook3D(v) {
+  function renderBook3D(v, animate) {
     const book = document.getElementById('hero-book');
     if (!book) return;
     book.style.setProperty('--bd', v.spinePx + 'px');
@@ -445,21 +438,52 @@
         '<span class="book-front-title">' + escapeHtml(v.title) + '</span>' +
         '<img class="book-front-art" src="' + v.cover + '" alt="Copertina di ' + escapeHtml(v.title) + '" width="1024" height="1024">' +
       '</div>';
+
+    if (animate) {
+      book.classList.add('is-switching');
+      if (switchTimer) clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => {
+        book.classList.remove('is-switching');
+      }, 90);
+    }
   }
 
-  function renderHero() {
+  function renderPreview() {
+    const v = VOLUMES[state.idx];
+    const f = FORMATS.find((x) => x.id === state.previewFmt) || FORMATS[0];
+    const sheet = document.getElementById('page-preview');
+    const modeLabel = document.getElementById('sheet-mode-label');
+    const cta = document.getElementById('preview-dl-link');
+
+    if (sheet) sheet.setAttribute('data-mode', f.id);
+    if (modeLabel) modeLabel.textContent = f.modeLabel;
+    if (cta) {
+      cta.setAttribute('href', v.formats[f.id]);
+      cta.textContent = (f.id === 'md' ? 'Apri ' : 'Scarica ') + v.short + ' · ' + f.label + ' →';
+    }
+
+    document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.previewFmt === f.id ? 'true' : 'false');
+    });
+  }
+
+  function renderHero(animateBook) {
     const v = VOLUMES[state.idx];
     const f = FORMATS.find((x) => x.id === state.fmt) || FORMATS[0];
-    renderBook3D(v);
+
+    if (heroSection) heroSection.setAttribute('data-vol', v.id);
+    renderBook3D(v, animateBook);
 
     const bookBtn = document.getElementById('hero-book-btn');
     if (bookBtn) bookBtn.setAttribute('aria-label', 'Sfoglia o leggi ' + v.title);
 
+    document.getElementById('hero-kicker').textContent = v.kicker;
     document.getElementById('hero-title').textContent = v.title;
     document.getElementById('hero-desc').textContent = v.desc;
 
     const dl = document.getElementById('hero-download');
-    dl.textContent = f.btn;
+    const dlLabel = document.getElementById('hero-download-label');
+    if (dlLabel) dlLabel.textContent = f.btn;
     dl.setAttribute('href', v.formats[f.id]);
 
     document.querySelectorAll('[data-pick]').forEach((btn) => {
@@ -469,12 +493,27 @@
     document.querySelectorAll('[data-fmt]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.fmt === state.fmt ? 'true' : 'false');
     });
+
+    renderPreview();
+  }
+
+  function updateReadingProgress() {
+    if (!dlgProgress || !dlgProgressBar || state.dlgTab !== 'read') return;
+    const max = dlgContent.scrollHeight - dlgContent.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (dlgContent.scrollTop / max) * 100)) : 0;
+    dlgProgressBar.style.width = pct.toFixed(1) + '%';
   }
 
   function updateDialogHeader(v) {
     document.getElementById('dlg-title').textContent = v.title;
     document.getElementById('dlg-tab-toc').setAttribute('aria-pressed', state.dlgTab === 'toc' ? 'true' : 'false');
     document.getElementById('dlg-tab-read').setAttribute('aria-pressed', state.dlgTab === 'read' ? 'true' : 'false');
+    if (dlgProgress) {
+      dlgProgress.classList.toggle('is-active', state.dlgTab === 'read');
+    }
+    if (dlgProgressBar && state.dlgTab !== 'read') {
+      dlgProgressBar.style.width = '0%';
+    }
   }
 
   function renderDialogToc(v) {
@@ -492,7 +531,7 @@
     ).join('');
 
     dlgContent.innerHTML =
-      '<div class="toc-grid">' +
+      '<div class="toc-grid" data-vol="' + v.id + '">' +
         '<div class="toc-side">' +
           '<div class="a4-thumb a4-thumb--lg">' +
             '<span class="a4-thumb-kicker">Collana Inclusività</span>' +
@@ -546,10 +585,12 @@
     document.getElementById('rd-dec').addEventListener('click', () => {
       state.readerSize = Math.max(14, state.readerSize - 1);
       bodyEl.style.fontSize = state.readerSize + 'px';
+      updateReadingProgress();
     });
     document.getElementById('rd-inc').addEventListener('click', () => {
       state.readerSize = Math.min(24, state.readerSize + 1);
       bodyEl.style.fontSize = state.readerSize + 'px';
+      updateReadingProgress();
     });
 
     jumpEl.addEventListener('change', () => {
@@ -567,6 +608,8 @@
         if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
     }
+
+    updateReadingProgress();
   }
 
   function renderDialogRead(v) {
@@ -626,29 +669,71 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  // Eventi vetrina
-  document.getElementById('prev-vol').addEventListener('click', () => {
-    state.idx = (state.idx + VOLUMES.length - 1) % VOLUMES.length;
-    renderHero();
-  });
-  document.getElementById('next-vol').addEventListener('click', () => {
-    state.idx = (state.idx + 1) % VOLUMES.length;
-    renderHero();
-  });
+  function selectVolume(newIdx) {
+    state.idx = (newIdx + VOLUMES.length) % VOLUMES.length;
+    renderHero(true);
+  }
+
+  // Eventi vetrina e tastiera
+  document.getElementById('prev-vol').addEventListener('click', () => selectVolume(state.idx - 1));
+  document.getElementById('next-vol').addEventListener('click', () => selectVolume(state.idx + 1));
+
+  const volTabsWrap = document.getElementById('vol-tabs');
+  if (volTabsWrap) {
+    volTabsWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        selectVolume(state.idx + 1);
+        const nextBtn = volTabsWrap.querySelector('[data-pick="' + state.idx + '"]');
+        if (nextBtn) nextBtn.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectVolume(state.idx - 1);
+        const prevBtn = volTabsWrap.querySelector('[data-pick="' + state.idx + '"]');
+        if (prevBtn) prevBtn.focus();
+      }
+    });
+  }
 
   document.querySelectorAll('[data-pick]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.idx = Number(btn.dataset.pick);
-      renderHero();
+      const target = Number(btn.dataset.pick);
+      if (target !== state.idx) selectVolume(target);
     });
   });
 
   document.querySelectorAll('[data-fmt]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.fmt = btn.dataset.fmt;
-      renderHero();
+      state.previewFmt = btn.dataset.fmt;
+      renderHero(false);
     });
   });
+
+  document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.previewFmt = btn.dataset.previewFmt;
+      state.fmt = btn.dataset.previewFmt;
+      renderHero(false);
+    });
+  });
+
+  // Tilt 3D leggero al movimento del mouse sullo stage
+  const canHoverFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (bookScene && canHoverFine && allowMotion) {
+    bookScene.addEventListener('pointermove', (e) => {
+      const r = bookScene.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      bookScene.style.setProperty('--ry', (nx * 10).toFixed(2) + 'deg');
+      bookScene.style.setProperty('--rx', (ny * -6).toFixed(2) + 'deg');
+    });
+    bookScene.addEventListener('pointerleave', () => {
+      bookScene.style.setProperty('--ry', '0deg');
+      bookScene.style.setProperty('--rx', '0deg');
+    });
+  }
 
   document.getElementById('hero-book-btn').addEventListener('click', () => openDialog(state.idx, 'toc'));
   document.getElementById('hero-toc').addEventListener('click', () => openDialog(state.idx, 'toc'));
@@ -677,6 +762,8 @@
     state.dlgScrollHeading = null;
     renderDialog();
   });
+
+  dlgContent.addEventListener('scroll', updateReadingProgress, { passive: true });
 
   // Popover Aspetto (con fallback se popover nativo non supportato)
   const hasPopover = 'popover' in HTMLElement.prototype;
@@ -727,5 +814,5 @@
   }
 
   applyTheme(state.theme, false);
-  renderHero();
+  renderHero(false);
 })();

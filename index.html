@@ -32,7 +32,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#vetrina" class="brand ui-focus">Collana Inclusività</a>
+      <a href="#vetrina" class="brand ui-focus">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="8.5" height="16" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="12.5" y="4" width="8.5" height="16" rx="1.8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Collana Inclusività</span>
+      </a>
 
       <nav class="site-nav" aria-label="Navigazione principale">
         <a href="#collana" class="nav-link nav-hide-sm ui-focus">Le guide</a>
@@ -50,7 +56,7 @@
     </div>
   </header>
 
-  <div id="theme-popover" popover aria-label="Scegli aspetto della pagina">
+  <div id="theme-popover" popover="auto" aria-label="Scegli aspetto della pagina">
     <div class="theme-menu">
       <button type="button" class="theme-opt ui-focus" data-set-theme="auto" aria-pressed="true">
         <span>Sistema</span>
@@ -72,67 +78,84 @@
   </div>
 
   <main>
-    <section id="vetrina" class="container hero-section">
-      <div class="hero-intro">
-        <p>Quattro guide gratuite per orientarsi con chiarezza su lavoro, salute, neurodivergenze e relazioni.</p>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-stage-col">
-          <div class="book-scene">
-            <button type="button" id="hero-book-btn" class="book-btn ui-focus" aria-label="Sfoglia o leggi Fasi della vita e lavoro">
-              <div id="hero-book" class="book-3d" style="--bd: 22px;">
-                <div class="book-back" style="--spine: #3c4f8a;" aria-hidden="true"></div>
-                <div class="book-spine" style="--spine: #3c4f8a;" aria-hidden="true">
-                  <span class="book-spine-label">Fasi della vita</span>
-                </div>
-                <div class="book-pages-right" aria-hidden="true"></div>
-                <div class="book-pages-top" aria-hidden="true"></div>
-                <div class="book-pages-bottom" aria-hidden="true"></div>
-                <div class="book-front">
-                  <span class="book-front-kicker">Collana Inclusività</span>
-                  <span class="book-front-title">Fasi della vita e lavoro</span>
-                  <img class="book-front-art" src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Copertina di Fasi della vita e lavoro" width="1024" height="1024" fetchpriority="high">
-                </div>
-              </div>
-            </button>
-            <div class="book-floor-shadow" aria-hidden="true"></div>
-          </div>
-
-          <div class="vol-controls">
-            <button type="button" id="prev-vol" class="circle-btn ui-focus" aria-label="Guida precedente">←</button>
-            <div id="vol-tabs" class="vol-tabs" role="group" aria-label="Scegli volume">
-              <button type="button" class="vol-tab ui-focus" data-pick="0" aria-pressed="true">Fasi della vita</button>
-              <button type="button" class="vol-tab ui-focus" data-pick="1" aria-pressed="false">Neurodivergenze</button>
-              <button type="button" class="vol-tab ui-focus" data-pick="2" aria-pressed="false">Disabilità</button>
-              <button type="button" class="vol-tab ui-focus" data-pick="3" aria-pressed="false">Genere</button>
-            </div>
-            <button type="button" id="next-vol" class="circle-btn ui-focus" aria-label="Guida successiva">→</button>
-          </div>
+    <section id="vetrina" class="hero-section" data-vol="fasi">
+      <div class="container">
+        <div class="hero-intro">
+          <p>Quattro guide gratuite per orientarsi con chiarezza su lavoro, salute, neurodivergenze e relazioni.</p>
         </div>
 
-        <div class="hero-copy-col">
-          <div class="hero-head">
-            <p class="hero-edition">Edizione gennaio 2027</p>
-            <h1 id="hero-title" class="hero-title">Fasi della vita e lavoro</h1>
-            <p id="hero-desc" class="hero-desc">Come cambiano energie, sonno, ormoni, attenzione e carichi familiari dai primi passi nel lavoro fino alla pensione.</p>
-          </div>
-
-          <div class="hero-actions">
-            <a id="hero-download" class="btn-primary ui-focus" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf">Scarica PDF a colori</a>
-            <button type="button" id="hero-read" class="btn-secondary ui-focus">Leggi online</button>
-          </div>
-
-          <div class="hero-formats-block">
-            <p class="formats-label">Scegli il formato di lettura:</p>
-            <div id="hero-formats" class="formats-row" role="group" aria-label="Scegli formato">
-              <button type="button" class="fmt-pill ui-focus" data-fmt="color" aria-pressed="true">A colori</button>
-              <button type="button" class="fmt-pill ui-focus" data-fmt="bw" aria-pressed="false">Stampa B/N</button>
-              <button type="button" class="fmt-pill ui-focus" data-fmt="easy" aria-pressed="false">Alta leggibilità</button>
-              <button type="button" class="fmt-pill ui-focus" data-fmt="easy-print" aria-pressed="false">Alta legg. stampa</button>
-              <button type="button" class="fmt-pill ui-focus" data-fmt="md" aria-pressed="false">Solo testo</button>
+        <div class="hero-grid">
+          <div class="hero-stage-col">
+            <div id="book-scene" class="book-scene">
+              <button type="button" id="hero-book-btn" class="book-btn ui-focus" aria-label="Sfoglia o leggi Fasi della vita e lavoro">
+                <div id="hero-book" class="book-3d" style="--bd: 22px;">
+                  <div class="book-back" style="--spine: #3c4f8a;" aria-hidden="true"></div>
+                  <div class="book-spine" style="--spine: #3c4f8a;" aria-hidden="true">
+                    <span class="book-spine-label">Fasi della vita</span>
+                  </div>
+                  <div class="book-pages-right" aria-hidden="true"></div>
+                  <div class="book-pages-top" aria-hidden="true"></div>
+                  <div class="book-pages-bottom" aria-hidden="true"></div>
+                  <div class="book-front">
+                    <span class="book-front-kicker">Collana Inclusività</span>
+                    <span class="book-front-title">Fasi della vita e lavoro</span>
+                    <img class="book-front-art" src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Copertina di Fasi della vita e lavoro" width="1024" height="1024" fetchpriority="high">
+                  </div>
+                </div>
+              </button>
+              <div class="book-floor-shadow" aria-hidden="true"></div>
             </div>
-            <button type="button" id="hero-toc" class="text-link-btn ui-focus">Sfoglia i capitoli</button>
+
+            <div class="vol-dock">
+              <button type="button" id="prev-vol" class="circle-btn ui-focus" aria-label="Guida precedente">←</button>
+              <div id="vol-tabs" class="vol-tabs" role="group" aria-label="Scegli volume">
+                <button type="button" class="vol-tab ui-focus" data-pick="0" aria-pressed="true">Fasi della vita</button>
+                <button type="button" class="vol-tab ui-focus" data-pick="1" aria-pressed="false">Neurodivergenze</button>
+                <button type="button" class="vol-tab ui-focus" data-pick="2" aria-pressed="false">Disabilità</button>
+                <button type="button" class="vol-tab ui-focus" data-pick="3" aria-pressed="false">Genere</button>
+              </div>
+              <button type="button" id="next-vol" class="circle-btn ui-focus" aria-label="Guida successiva">→</button>
+            </div>
+          </div>
+
+          <div class="hero-copy-col">
+            <div class="hero-head">
+              <div class="hero-meta-row">
+                <span id="hero-kicker" class="hero-kicker">Lavoro e ciclo di vita</span>
+                <span class="hero-meta-dot" aria-hidden="true">·</span>
+                <span class="hero-edition">Edizione gennaio 2027</span>
+              </div>
+              <h1 id="hero-title" class="hero-title">Fasi della vita e lavoro</h1>
+              <p id="hero-desc" class="hero-desc">Come cambiano energie, sonno, ormoni, attenzione e carichi familiari dai primi passi nel lavoro fino alla pensione.</p>
+            </div>
+
+            <div class="hero-actions">
+              <a id="hero-download" class="btn-primary ui-focus" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span id="hero-download-label">Scarica PDF a colori</span>
+              </a>
+              <button type="button" id="hero-read" class="btn-secondary ui-focus">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 0 2 20V5.5Z"/>
+                  <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h6A2.5 2.5 0 0 1 22 20V5.5Z"/>
+                </svg>
+                <span>Leggi online</span>
+              </button>
+            </div>
+
+            <div class="hero-formats-block">
+              <p class="formats-label">Scegli il formato di lettura</p>
+              <div id="hero-formats" class="formats-row" role="group" aria-label="Scegli formato">
+                <button type="button" class="fmt-pill ui-focus" data-fmt="color" aria-pressed="true">A colori</button>
+                <button type="button" class="fmt-pill ui-focus" data-fmt="bw" aria-pressed="false">Stampa B/N</button>
+                <button type="button" class="fmt-pill ui-focus" data-fmt="easy" aria-pressed="false">Alta leggibilità</button>
+                <button type="button" class="fmt-pill ui-focus" data-fmt="easy-print" aria-pressed="false">Alta legg. stampa</button>
+                <button type="button" class="fmt-pill ui-focus" data-fmt="md" aria-pressed="false">Solo testo</button>
+              </div>
+              <button type="button" id="hero-toc" class="text-link-btn ui-focus">Sfoglia i capitoli →</button>
+            </div>
           </div>
         </div>
       </div>
@@ -140,88 +163,100 @@
 
     <section id="collana" class="section-soft">
       <div class="container">
-        <div class="section-top">
-          <h2 class="section-title">Tutti i volumi della collana</h2>
-          <p class="section-sub">Scaricabili gratuitamente, senza registrazione</p>
+        <div class="section-top reveal-item">
+          <h2 class="section-title">Tutti i volumi della <em>collana</em></h2>
+          <p class="section-sub">Gratuiti, completi e subito pronti da leggere o scaricare.</p>
         </div>
 
         <div id="collana-grid" class="collana-grid">
-          <article class="collana-card">
-            <a href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="0" aria-label="Apri Fasi della vita e lavoro">
-              <div class="a4-thumb">
-                <span class="a4-thumb-kicker">Collana Inclusività</span>
-                <span class="a4-thumb-title">Fasi della vita</span>
-                <img src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Copertina Fasi della vita e lavoro" width="1024" height="1024" loading="lazy">
-              </div>
-            </a>
+          <article class="collana-card reveal-item" data-vol="fasi">
+            <div class="card-showcase">
+              <a href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="0" aria-label="Apri Fasi della vita e lavoro">
+                <div class="a4-thumb">
+                  <span class="a4-thumb-kicker">Collana Inclusività</span>
+                  <span class="a4-thumb-title">Fasi della vita</span>
+                  <img src="_risorse/copertine/Fasi-della-vita-e-lavoro.jpg" alt="Copertina Fasi della vita e lavoro" width="1024" height="1024" loading="lazy">
+                </div>
+              </a>
+            </div>
             <div class="card-body">
               <div class="card-text">
+                <span class="card-kicker">Lavoro e ciclo di vita</span>
                 <h3 class="card-title">Fasi della vita e lavoro</h3>
                 <p class="card-desc">Come cambiano energie, sonno, ormoni, attenzione e carichi familiari dai primi passi nel lavoro fino alla pensione.</p>
               </div>
               <div class="card-actions">
                 <a href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf" class="btn-card-primary ui-focus" data-card-toc="0">Scarica e capitoli</a>
-                <a href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.md" class="card-read-link ui-focus" data-card-read="0">Leggi online</a>
+                <a href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.md" class="card-read-link ui-focus" data-card-read="0">Leggi online →</a>
               </div>
             </div>
           </article>
 
-          <article class="collana-card">
-            <a href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="1" aria-label="Apri Neurodivergenze nella vita quotidiana e sul lavoro">
-              <div class="a4-thumb">
-                <span class="a4-thumb-kicker">Collana Inclusività</span>
-                <span class="a4-thumb-title">Neurodivergenze</span>
-                <img src="_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg" alt="Copertina Neurodivergenze nella vita quotidiana e sul lavoro" width="1024" height="1024" loading="lazy">
-              </div>
-            </a>
+          <article class="collana-card reveal-item" data-vol="neuro">
+            <div class="card-showcase">
+              <a href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="1" aria-label="Apri Neurodivergenze nella vita quotidiana e sul lavoro">
+                <div class="a4-thumb">
+                  <span class="a4-thumb-kicker">Collana Inclusività</span>
+                  <span class="a4-thumb-title">Neurodivergenze</span>
+                  <img src="_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg" alt="Copertina Neurodivergenze nella vita quotidiana e sul lavoro" width="1024" height="1024" loading="lazy">
+                </div>
+              </a>
+            </div>
             <div class="card-body">
               <div class="card-text">
+                <span class="card-kicker">Mente e attenzione</span>
                 <h3 class="card-title">Neurodivergenze nella vita quotidiana e sul lavoro</h3>
                 <p class="card-desc">ADHD, spettro autistico, DSA, stimoli sensoriali, comunicazione chiara e accorgimenti concreti per la vita di tutti i giorni.</p>
               </div>
               <div class="card-actions">
                 <a href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf" class="btn-card-primary ui-focus" data-card-toc="1">Scarica e capitoli</a>
-                <a href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.md" class="card-read-link ui-focus" data-card-read="1">Leggi online</a>
+                <a href="Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.md" class="card-read-link ui-focus" data-card-read="1">Leggi online →</a>
               </div>
             </div>
           </article>
 
-          <article class="collana-card">
-            <a href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="2" aria-label="Apri Disabilità, condizioni invisibili e salute mentale sul lavoro">
-              <div class="a4-thumb">
-                <span class="a4-thumb-kicker">Collana Inclusività</span>
-                <span class="a4-thumb-title">Disabilità</span>
-                <img src="_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg" alt="Copertina Disabilità, condizioni invisibili e salute mentale sul lavoro" width="1024" height="1024" loading="lazy">
-              </div>
-            </a>
+          <article class="collana-card reveal-item" data-vol="disabilita">
+            <div class="card-showcase">
+              <a href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf" class="card-thumb-link ui-focus" data-card-read="2" aria-label="Apri Disabilità, condizioni invisibili e salute mentale sul lavoro">
+                <div class="a4-thumb">
+                  <span class="a4-thumb-kicker">Collana Inclusività</span>
+                  <span class="a4-thumb-title">Disabilità</span>
+                  <img src="_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg" alt="Copertina Disabilità, condizioni invisibili e salute mentale sul lavoro" width="1024" height="1024" loading="lazy">
+                </div>
+              </a>
+            </div>
             <div class="card-body">
               <div class="card-text">
+                <span class="card-kicker">Salute e accessibilità</span>
                 <h3 class="card-title">Disabilità, condizioni invisibili e salute mentale sul lavoro</h3>
                 <p class="card-desc">Barriere quotidiane, condizioni croniche, percorsi di cura, rientro dopo assenze lunghe, spazi e documenti accessibili.</p>
               </div>
               <div class="card-actions">
                 <a href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf" class="btn-card-primary ui-focus" data-card-toc="2">Scarica e capitoli</a>
-                <a href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.md" class="card-read-link ui-focus" data-card-read="2">Leggi online</a>
+                <a href="Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.md" class="card-read-link ui-focus" data-card-read="2">Leggi online →</a>
               </div>
             </div>
           </article>
 
-          <article class="collana-card">
-            <a href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf" class="card-thumb-link ui-focus" data-card-read="3" aria-label="Apri Genere, identità, orientamenti e relazioni">
-              <div class="a4-thumb">
-                <span class="a4-thumb-kicker">Collana Inclusività</span>
-                <span class="a4-thumb-title">Genere</span>
-                <img src="_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg" alt="Copertina Genere, identità, orientamenti e relazioni" width="1024" height="1024" loading="lazy">
-              </div>
-            </a>
+          <article class="collana-card reveal-item" data-vol="genere">
+            <div class="card-showcase">
+              <a href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf" class="card-thumb-link ui-focus" data-card-read="3" aria-label="Apri Genere, identità, orientamenti e relazioni">
+                <div class="a4-thumb">
+                  <span class="a4-thumb-kicker">Collana Inclusività</span>
+                  <span class="a4-thumb-title">Genere</span>
+                  <img src="_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg" alt="Copertina Genere, identità, orientamenti e relazioni" width="1024" height="1024" loading="lazy">
+                </div>
+              </a>
+            </div>
             <div class="card-body">
               <div class="card-text">
+                <span class="card-kicker">Identità e relazioni</span>
                 <h3 class="card-title">Genere, identità, orientamenti e relazioni</h3>
                 <p class="card-desc">Parole chiare e rispettose su caratteristiche sessuali, identità ed espressione di genere, orientamenti e modelli relazionali.</p>
               </div>
               <div class="card-actions">
                 <a href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf" class="btn-card-primary ui-focus" data-card-toc="3">Scarica e capitoli</a>
-                <a href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.md" class="card-read-link ui-focus" data-card-read="3">Leggi online</a>
+                <a href="Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.md" class="card-read-link ui-focus" data-card-read="3">Leggi online →</a>
               </div>
             </div>
           </article>
@@ -231,38 +266,66 @@
 
     <section id="formati" class="section-band">
       <div class="container band-grid">
-        <div class="band-intro">
-          <h2 class="band-title">Scegli come preferisci leggerle</h2>
-          <p class="band-desc">Ogni guida contiene esattamente lo stesso testo, preparato in cinque edizioni diverse per adattarsi al momento, al dispositivo o alle esigenze di lettura.</p>
+        <div class="band-left reveal-item">
+          <div class="band-intro">
+            <h2 class="band-title">Scegli come <em>preferisci</em> leggerle</h2>
+            <p class="band-desc">Ogni guida contiene esattamente lo stesso testo, preparato in cinque edizioni diverse per adattarsi al momento, al dispositivo o alle esigenze di lettura.</p>
+          </div>
+
+          <div class="band-list" role="group" aria-label="Confronta le cinque edizioni">
+            <button type="button" class="band-item ui-focus" data-preview-fmt="color" aria-pressed="true">
+              <strong>A colori</strong>
+              <span>Per computer, tablet e telefono, con indice cliccabile.</span>
+            </button>
+            <button type="button" class="band-item ui-focus" data-preview-fmt="bw" aria-pressed="false">
+              <strong>Da stampare in bianco e nero</strong>
+              <span>Sfondo bianco pulito, pensato per fotocopie e stampa su carta.</span>
+            </button>
+            <button type="button" class="band-item ui-focus" data-preview-fmt="easy" aria-pressed="false">
+              <strong>Alta leggibilità</strong>
+              <span>Caratteri più grandi, righe ariose e fondo crema riposante.</span>
+            </button>
+            <button type="button" class="band-item ui-focus" data-preview-fmt="easy-print" aria-pressed="false">
+              <strong>Alta leggibilità da stampare</strong>
+              <span>Stessa impaginazione ampia, ottimizzata per carta bianca o avorio.</span>
+            </button>
+            <button type="button" class="band-item ui-focus" data-preview-fmt="md" aria-pressed="false">
+              <strong>Solo testo</strong>
+              <span>Versione leggera, comoda per cercare parole o ascoltare a voce alta.</span>
+            </button>
+          </div>
         </div>
 
-        <div class="band-list">
-          <div class="band-item">
-            <strong>A colori</strong>
-            <span>Per computer, tablet e telefono, con indice cliccabile.</span>
-          </div>
-          <div class="band-item">
-            <strong>Da stampare in bianco e nero</strong>
-            <span>Sfondo bianco pulito, pensato per fotocopie e stampa su carta.</span>
-          </div>
-          <div class="band-item">
-            <strong>Alta leggibilità</strong>
-            <span>Caratteri più grandi, righe ariose e fondo crema riposante.</span>
-          </div>
-          <div class="band-item">
-            <strong>Alta leggibilità da stampare</strong>
-            <span>Stessa impaginazione ampia, ottimizzata per carta bianca o avorio.</span>
-          </div>
-          <div class="band-item">
-            <strong>Solo testo</strong>
-            <span>Versione leggera, comoda per cercare parole o ascoltare a voce alta.</span>
+        <div class="band-right reveal-item">
+          <div class="preview-stage">
+            <div id="page-preview" class="page-sheet" data-mode="color" aria-live="polite">
+              <div class="sheet-running">
+                <span>COLLANA INCLUSIVITÀ</span>
+                <span>ED. GENNAIO 2027</span>
+              </div>
+              <div class="sheet-body">
+                <p class="sheet-kicker">Esempio di pagina</p>
+                <h3 class="sheet-heading">Un cambio di sguardo concreto</h3>
+                <span class="sheet-rule" aria-hidden="true"></span>
+                <p class="sheet-text">Ogni persona attraversa fasi diverse della vita, dell’energia e della salute. Riconoscere i bisogni concreti toglie giudizi inutili e migliora la giornata di chi lavora insieme.</p>
+                <div class="sheet-callout">
+                  <strong class="sheet-callout-title">In breve</strong>
+                  <p class="sheet-callout-text">Piccoli accorgimenti quotidiani contano molto più di regole rigide uguali per tutti.</p>
+                </div>
+              </div>
+              <div class="sheet-footer">
+                <span id="sheet-mode-label">Edizione a colori</span>
+                <span>Pagina 12</span>
+              </div>
+            </div>
+            <a id="preview-dl-link" class="preview-cta ui-focus" href="Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf">Scarica Fasi della vita · A colori →</a>
           </div>
         </div>
       </div>
     </section>
 
     <section id="progetto" class="container project-section">
-      <div class="project-grid">
+      <div class="project-grid reveal-item">
         <div class="project-col">
           <h2 class="project-title">Sul progetto</h2>
           <p class="project-text">La Collana Inclusività è un’iniziativa personale e indipendente di divulgazione a cura di <strong>Luca Triferò</strong>. I testi nascono sintetizzando documenti ufficiali, studi e normative, e le illustrazioni di copertina sono realizzate con strumenti digitali di intelligenza artificiale.</p>
@@ -302,6 +365,9 @@
           <button type="submit" autofocus class="dlg-close-btn ui-focus">Chiudi</button>
         </form>
       </div>
+    </div>
+    <div id="dlg-progress" class="dlg-progress" aria-hidden="true">
+      <div id="dlg-progress-bar" class="dlg-progress-bar"></div>
     </div>
     <div id="dlg-content" class="dlg-body"></div>
   </dialog>
