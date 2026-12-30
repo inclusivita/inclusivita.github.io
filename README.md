@@ -10,7 +10,7 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 - **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
 
-La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 32 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 36 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
@@ -62,6 +62,12 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF stampa B/N](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-stampa-bn.pdf)
    - [PDF Alta leggibilità](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita-stampa.pdf)
+9. **Caregiver, carichi di cura e lutto nella vita quotidiana e sul lavoro**
+   - [Markdown](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.md)
+   - [PDF a colori](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.pdf)
+   - [PDF stampa B/N](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
 

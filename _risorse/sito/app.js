@@ -15,7 +15,7 @@
       title: 'Fasi della vita e lavoro',
       spine: '#35508c',
       spinePx: 22,
-      cover: '_risorse/copertine/Fasi-della-vita-e-lavoro.jpg',
+      cover: '_risorse/copertine/Fasi-della-vita-e-lavoro.jpg?v=202701g',
       desc: 'Come cambiano energie, sonno, ormoni, attenzione e carichi familiari dai primi passi nel lavoro fino alla pensione.',
       formats: {
         color: 'Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro.pdf',
@@ -44,7 +44,7 @@
       title: 'Neurodivergenze nella vita quotidiana e sul lavoro',
       spine: '#5c438a',
       spinePx: 18,
-      cover: '_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg',
+      cover: '_risorse/copertine/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.jpg?v=202701g',
       desc: 'ADHD, spettro autistico, DSA, stimoli sensoriali, comunicazione chiara e accorgimenti concreti per la vita di tutti i giorni.',
       formats: {
         color: 'Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf',
@@ -73,7 +73,7 @@
       title: 'Disabilità, condizioni invisibili e salute mentale sul lavoro',
       spine: '#266173',
       spinePx: 16,
-      cover: '_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg',
+      cover: '_risorse/copertine/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.jpg?v=202701g',
       desc: 'Barriere quotidiane, condizioni croniche, percorsi di cura, rientro dopo assenze lunghe, spazi e documenti accessibili.',
       formats: {
         color: 'Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf',
@@ -102,7 +102,7 @@
       title: 'Genere, identità, orientamenti e relazioni',
       spine: '#853f64',
       spinePx: 12,
-      cover: '_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg',
+      cover: '_risorse/copertine/Genere-identita-orientamenti-e-relazioni.jpg?v=202701g',
       desc: 'Parole chiare e rispettose su caratteristiche sessuali, identità ed espressione di genere, orientamenti e modelli relazionali.',
       formats: {
         color: 'Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf',
@@ -135,7 +135,7 @@
       title: 'Confini, rispetto e prevenzione di molestie e comportamenti ostili',
       spine: '#366846',
       spinePx: 18,
-      cover: '_risorse/copertine/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.jpg',
+      cover: '_risorse/copertine/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.jpg?v=202701g',
       desc: 'Dove finisce la battuta, molestie sessuali e morali, mobbing e straining, confini fisici e digitali, ruolo di chi assiste e canali di tutela.',
       formats: {
         color: 'Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.pdf',
@@ -164,7 +164,7 @@
       title: 'Culture, provenienze, lingue e religioni nella convivenza quotidiana',
       spine: '#8f5127',
       spinePx: 18,
-      cover: '_risorse/copertine/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.jpg',
+      cover: '_risorse/copertine/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.jpg?v=202701g',
       desc: 'Stili comunicativi diretti e indiretti, fatica della seconda lingua, stereotipi quotidiani, festività, alimentazione, pratiche religiose e tutele.',
       formats: {
         color: 'Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.pdf',
@@ -193,7 +193,7 @@
       title: 'Corpi, aspetto fisico e stigma corporeo',
       spine: '#9c3b3b',
       spinePx: 16,
-      cover: '_risorse/copertine/Corpi-aspetto-fisico-e-stigma-corporeo.jpg',
+      cover: '_risorse/copertine/Corpi-aspetto-fisico-e-stigma-corporeo.jpg?v=202701g',
       desc: 'Pregiudizio legato al peso, differenze visibili, commenti non richiesti su corpo, cibo e sfera riproduttiva, ergonomia e DPI su misura.',
       formats: {
         color: 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.pdf',
@@ -222,7 +222,7 @@
       title: 'Disaccordo, feedback e collaborazione nei gruppi di lavoro',
       spine: '#5a6328',
       spinePx: 16,
-      cover: '_risorse/copertine/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.jpg',
+      cover: '_risorse/copertine/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.jpg?v=202701g',
       desc: 'Sicurezza psicologica, conflitto sul compito, feedback utile, bias nella valutazione, riunioni equilibrate e collaborazione tra presenza, turni e ibrido.',
       formats: {
         color: 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.pdf',
@@ -240,6 +240,35 @@
         '6. Riunioni equilibrate, turni di parola e collaborazione tra presenza, turni e lavoro ibrido',
         '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
         '8. Quadro organizzativo, rischi psicosociali e figure di tutela',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
+    },
+    {
+      id: 'caregiver',
+      short: 'Caregiver e lutto',
+      kicker: 'Cura e sostegno',
+      title: 'Caregiver, carichi di cura e lutto nella vita quotidiana e sul lavoro',
+      spine: '#1f6b5c',
+      spinePx: 16,
+      cover: '_risorse/copertine/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.jpg?v=202701g',
+      desc: 'Assistenza ai familiari, carico mentale invisibile, emergenze domestiche, elaborazione del lutto, sostegno discreto della squadra e tutele di legge.',
+      formats: {
+        color: 'Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.pdf',
+        bw: 'Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf',
+        easy: 'Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf',
+        'easy-print': 'Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf',
+        md: 'Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.md'
+      },
+      toc: [
+        '1. Premessa: prendersi cura di chi sta male e attraversare un lutto mentre si lavora',
+        '2. Il carico di cura quotidiano: fatica fisica, carico mentale e rischio di esaurimento',
+        '3. Emergenze familiari, ricoveri e imprevisti: come reggere senza restare soli',
+        '4. Lutto nella vita quotidiana e sul lavoro: oltre i luoghi comuni delle «cinque fasi»',
+        '5. Rientrare al lavoro dopo un lutto o una fase acuta di assistenza',
+        '6. Sostenere senza invadere: cosa possono fare colleghi, squadre e chi coordina',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo italiano, permessi, congedi e figure di tutela sul lavoro',
         '9. Glossario essenziale e dubbi frequenti',
         '10. Metodo, fonti di riferimento e trasparenza'
       ]
