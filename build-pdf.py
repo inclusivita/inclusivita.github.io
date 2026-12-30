@@ -1759,7 +1759,7 @@ def glossary_md_to_html(md: str, cfg: dict, cover_path: Path, version: str, toc_
     ]
 
     def fmt(s: str) -> str:
-        return inline_fmt(s, allow_citations=False, allow_md_links=True)
+        return inline_fmt(s, allow_citations=True, allow_md_links=True)
 
     current_h2 = ""
     first_section = True

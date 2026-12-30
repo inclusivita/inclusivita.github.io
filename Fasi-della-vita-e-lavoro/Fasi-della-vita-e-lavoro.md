@@ -163,7 +163,7 @@ Osservare molte persone giovani insicure, molto sensibili al giudizio o in ansia
 Le percezioni più frequenti sulle persone giovani al lavoro trovano spesso spiegazioni diverse da quelle che si danno d’impulso:
 
 - **«Chiede sempre conferma anche sulle banalità»:** spesso non è dipendenza né pigrizia mentale, ma mancanza di criteri chiari su cosa sia prioritario, paura di causare danni e timore di compromettere un contratto precario.
-- **«Se la prende subito appena gli fai notare un errore»:** la critica può essere arrivata senza preavviso, in pubblico o formulata sulla persona anziché sul compito, in una fase in cui regolazione emotiva e fiducia professionale sono ancora in costruzione.
+- **«Se la prende subito appena riceve una correzione»:** la critica può essere arrivata senza preavviso, in pubblico o formulata sulla persona anziché sul compito, in una fase in cui regolazione emotiva e fiducia professionale sono ancora in costruzione.
 - **«Resta in silenzio durante le riunioni e non prende iniziativa»:** silenzio difensivo legato a bassa sicurezza psicologica (timore di fare una «domanda stupida» davanti a chi ha più esperienza).
 - **«Rallenta o si blocca su attività semplici»:** perfezionismo difensivo, sovraccarico informativo o istruzioni contraddittorie ricevute da persone diverse.
 - **«Ha poca resistenza o sbalzi d’energia»:** debito di sonno cronico (turni del mattino presto, *social jetlag*), dolore mestruale o pelvico nascosto, ansia sostenuta o condizioni metaboliche non riconosciute.
@@ -392,7 +392,7 @@ Pianificare con anticipo un passaggio graduale trasforma la fine carriera in una
 
 ## 7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina
 
-Conoscere i meccanismi fisiologici, cognitivi e organizzativi delle diverse fasi della vita serve a poco se resta teoria. In questo capitolo traduco i concetti precedenti in strumenti immediati per la convivenza quotidiana in ufficio, in reparto, in negozio, in corsia, in magazzino o in classe.
+Conoscere i meccanismi fisiologici, cognitivi e organizzativi delle diverse fasi della vita serve a poco se resta teoria. Questo capitolo traduce i concetti precedenti in strumenti immediati per la convivenza quotidiana in ufficio, in reparto, in negozio, in corsia, in magazzino o in classe.
 
 ### 7.1 Mappa «Quello che si vede / Quello che può esserci sotto / Come rispondere in modo utile»
 
@@ -413,7 +413,7 @@ La tabella seguente raccoglie le situazioni di attrito o incomprensione più com
 | **Fase 4 (55+ anni)** | Rallenta davanti a un nuovo gestionale, palmare o app aziendale | Formazione frettolosa o rumorosa, interfacce a caratteri piccoli [24], carico su velocità pura di elaborazione ($G_f$) [28] | Dedicare tempo protetto in formazione pratica, fornire schede sintetiche leggibili e prevedere un affiancamento alla pari per le prime applicazioni |
 | **Fase 4 (55+ anni)** | Dimentica passaggi o mostra confusione nuova e persistente su compiti abituali | Sovraccarico su memoria di lavoro/prospettica [27][28], ma se persistente possibile segnale di MCI o disturbo cognitivo [37][38] | Introdurre checklist e ridurre le interruzioni; per segnali nuovi, progressivi o rischiosi per la sicurezza, confronto riservato e invio al medico competente [37][38] |
 | **Fase 4 (55+ anni)** | Fatica dopo le notti o lamenta dolori ricorrenti e stanchezza | Minor tolleranza biologica ai turni notturni [26], recupero più lento, usura muscoloscheletrica accumulata [7], vista/udito [24] | Valutare rotazioni in avanti, riduzione graduale delle notti [26], ausili ergonomici e migliore illuminazione/acustica [24] |
-| **Fase 4 (55+ anni)** | Si isola e sembra poco interessato alle novità del reparto | Svalutazione implicita («tanto va in pensione») [3], esclusione da corsi e decisioni, timore della perdita di ruolo | Coinvolgere nella progettazione dei passaggi di consegne e nel *mentoring*, riconoscendone il patrimonio di esperienza ($G_c$) [28] |
+| **Fase 4 (55+ anni)** | Si isola e sembra poco partecipe alle novità del reparto | Svalutazione implicita («tanto va in pensione») [3], esclusione da corsi e decisioni, timore della perdita di ruolo | Coinvolgere nella progettazione dei passaggi di consegne e nel *mentoring*, riconoscendone il patrimonio di esperienza ($G_c$) [28] |
 
 ### 7.2 Collaborazione intergenerazionale: far funzionare squadre miste
 

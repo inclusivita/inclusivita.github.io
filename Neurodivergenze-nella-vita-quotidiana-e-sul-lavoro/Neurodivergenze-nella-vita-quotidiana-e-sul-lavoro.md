@@ -164,7 +164,7 @@ Per molte persone nello spettro autistico la fatica maggiore al lavoro non deriv
 | Contesto | Cosa si può notare dall’esterno | Cosa può accadere davvero |
 | --- | --- | --- |
 | **Riunione o colloquio** | Guarda poco negli occhi, fa domande molto dettagliate o risponde in modo diretto senza preamboli | Sta ascoltando con attenzione evitando sovraccarico visivo e cercando precisione per evitare errori |
-| **Cambio di programma** | Appare rigida, tesa o si ferma davanti a un imprevisto dell’ultimo minuto | Il cervello ha bisogno di tempo e di uno schema chiaro per aggiornare il piano operativo |
+| **Cambio di programma** | Si irrigidisce, appare in tensione o si ferma davanti a un imprevisto dell’ultimo minuto | Il cervello ha bisogno di tempo e di uno schema chiaro per aggiornare il piano operativo |
 | **Reparto, negozio o corsia** | Chiede di lavorare in una zona meno rumorosa o limita i contatti informali in pausa | Sta proteggendo il proprio equilibrio sensoriale ed energetico per continuare a lavorare bene |
 | **Comunicazione scritta** | Messaggi molto essenziali o al contrario lunghi e precisi | Preferenza per chiarezza, assenza di ambiguità e verifica esplicita delle aspettative |
 
@@ -291,9 +291,9 @@ La regola aurea resta valida in ogni settore: **osservare e adattare il lavoro, 
 | «Che esagerazione le cuffie, qui siamo tutti abituati al rumore.» | «Se devi concentrarti su questo lavoro, usa pure le cuffie; ti scrivo in chat se serve qualcosa.» |
 | «Sei sempre in ritardo sui dettagli, basta un po’ di buona volontà.» | «Dividiamo questo progetto in tre tappe con scadenza chiara e scriviamole nel riepilogo.» |
 | «Possibile che tu abbia ancora errori di battitura in questa mail?» | «Ti lascio qualche minuto in più per rileggerla con il correttore, o la rivediamo insieme sul contenuto.» |
-| «Certe cose dovresti capirle al volo senza fartele ripetere.» | «Voglio essere chiara: la priorità di oggi è questa, entro le 16. Ti serve un riepilogo scritto?» |
+| «Certe cose dovresti capirle al volo senza fartele ripetere.» | «Voglio parlare con chiarezza: la priorità di oggi è questa, entro le 16. Ti serve un riepilogo scritto?» |
 
-Quando una persona decide spontaneamente di raccontare una propria neurodivergenza a chi coordina o a una persona della squadra, la risposta migliore segue tre passi: **ascolto sereno senza minimizzare né compatire**, **riservatezza assoluta** (non condividere mai la notizia con altri membri del team senza consenso esplicito) e **passaggio rapido al piano pratico** («quali accorgimenti sul lavoro ti farebbero stare più comoda, oppure preferisci valutare un colloquio riservato con il medico competente?»).
+Quando una persona decide spontaneamente di raccontare una propria neurodivergenza a chi coordina o a una persona della squadra, la risposta migliore segue tre passi: **ascolto sereno senza minimizzare né compatire**, **riservatezza assoluta** (non condividere mai la notizia con altri membri del team senza consenso esplicito) e **passaggio rapido al piano pratico** («quali accorgimenti sul lavoro ti aiuterebbero a lavorare meglio, oppure preferisci valutare un colloquio riservato con il medico competente?»).
 
 ---
 
@@ -371,7 +371,7 @@ Quando si aggiorna un regolamento interno o un accordo aziendale, quattro scelte
 - **Neurodiversità e neurodivergenza:** la neurodiversità indica la naturale varietà dei cervelli umani; la neurodivergenza si riferisce alle persone il cui funzionamento cognitivo e sensoriale si discosta in modo significativo dalla norma attesa [1].
 - **Spettro autistico:** condizione del neurosviluppo caratterizzata da modalità specifiche di comunicazione sociale, elaborazione sensoriale e interesse per la prevedibilità, con profili molto diversi da persona a persona [10][11][12].
 - ***Stimming*:** movimenti o comportamenti ripetitivi (per esempio dondolarsi, tamburellare, manipolare un piccolo oggetto) utili a scaricare tensione e regolare gli stimoli sensoriali.
-- ***Time blindness*:** fatica nel percepire in modo intuitivo lo scorrere del tempo e nel stimare durata o distanza di una scadenza senza supporti esterni visibili.
+- ***Time blindness*:** fatica nel percepire in modo intuitivo lo scorrere del tempo e nello stimare durata o distanza di una scadenza senza supporti esterni visibili.
 
 ### 9.2 Dubbi frequenti
 
