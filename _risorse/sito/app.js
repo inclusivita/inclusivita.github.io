@@ -185,6 +185,64 @@
         '9. Glossario essenziale e dubbi frequenti',
         '10. Metodo, fonti di riferimento e trasparenza'
       ]
+    },
+    {
+      id: 'corpi',
+      short: 'Corpi e aspetto',
+      kicker: 'Corpi e dignità',
+      title: 'Corpi, aspetto fisico e stigma corporeo',
+      spine: '#9c3b3b',
+      spinePx: 16,
+      cover: '_risorse/copertine/Corpi-aspetto-fisico-e-stigma-corporeo.jpg',
+      desc: 'Pregiudizio legato al peso, differenze visibili, commenti non richiesti su corpo, cibo e sfera riproduttiva, ergonomia e DPI su misura.',
+      formats: {
+        color: 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.pdf',
+        bw: 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-stampa-bn.pdf',
+        easy: 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita.pdf',
+        'easy-print': 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita-stampa.pdf',
+        md: 'Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.md'
+      },
+      toc: [
+        '1. Premessa: corpi diversi, pregiudizi invisibili e dignità quotidiana',
+        '2. Stigma legato al peso: miti, evidenze scientifiche e impatto sul lavoro',
+        '3. Differenze visibili: pelle, capelli, cicatrici, statura e segni delle terapie',
+        '4. Commenti non richiesti su corpo, cibo, salute e sfera riproduttiva',
+        '5. Il mito del «corpo standard»: ergonomia, postazioni, divise e DPI su misura',
+        '6. Pregiudizio estetico nella selezione, nella valutazione e nel contatto con il pubblico',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro normativo, tutela della salute e figure di riferimento sul lavoro',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
+    },
+    {
+      id: 'collaborazione',
+      short: 'Disaccordo e feedback',
+      kicker: 'Squadra e dialogo',
+      title: 'Disaccordo, feedback e collaborazione nei gruppi di lavoro',
+      spine: '#5a6328',
+      spinePx: 16,
+      cover: '_risorse/copertine/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.jpg',
+      desc: 'Sicurezza psicologica, conflitto sul compito, feedback utile, bias nella valutazione, riunioni equilibrate e collaborazione tra presenza, turni e ibrido.',
+      formats: {
+        color: 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.pdf',
+        bw: 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-stampa-bn.pdf',
+        easy: 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita.pdf',
+        'easy-print': 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita-stampa.pdf',
+        md: 'Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.md'
+      },
+      toc: [
+        '1. Premessa: collaborare bene non significa pensarla allo stesso modo',
+        '2. Disaccordo sul compito e conflitto sulla persona: riconoscere il confine',
+        '3. Sicurezza psicologica, gestione dell’errore e scuse che funzionano',
+        '4. Dare e ricevere feedback senza svalutare',
+        '5. Bias nella valutazione del lavoro e delle persone',
+        '6. Riunioni equilibrate, turni di parola e collaborazione tra presenza, turni e lavoro ibrido',
+        '7. Dalla percezione alla relazione: guida pratica per persone, squadre e chi coordina',
+        '8. Quadro organizzativo, rischi psicosociali e figure di tutela',
+        '9. Glossario essenziale e dubbi frequenti',
+        '10. Metodo, fonti di riferimento e trasparenza'
+      ]
     }
   ];
 
@@ -496,7 +554,8 @@
 
     const ringEl = heroRing || heroCarousel;
     if (heroRing) {
-      heroRing.style.setProperty('--ring-angle', (-state.ringStep * 60) + 'deg');
+      const stepDeg = 360 / VOLUMES.length;
+      heroRing.style.setProperty('--ring-angle', (-state.ringStep * stepDeg) + 'deg');
     }
     if (ringEl) {
       Array.from(ringEl.children).forEach((slot, i) => {
@@ -525,7 +584,7 @@
     if (delta === 0) return;
     state.ringStep += delta;
     state.idx = target;
-    if (heroRing) heroRing.style.setProperty('--ring-dur', (420 + delta * 95) + 'ms');
+    if (heroRing) heroRing.style.setProperty('--ring-dur', Math.min(920, 420 + delta * 80) + 'ms');
     renderHero();
     scrollActiveDockIntoView();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

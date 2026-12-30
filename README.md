@@ -10,7 +10,7 @@ Raccolta di guide divulgative e operative gratuite in italiano standard neutro r
 - **PDF Alta leggibilità stampa** (stessi parametri BDA `12pt`, fondo bianco B/N senza grigi pieni e copertina in scala di grigi, ideale su carta bianca o avorio opaca)
 - **Markdown** (`.md`, UTF-8 senza BOM, fine riga LF)
 
-La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 24 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
+La pagina web del catalogo (`index.html`) segue i principi di accessibilità **WCAG 2.2**; tutti i 32 PDF sono validati **PDF/UA-1 (ISO 14289-1)** a 0 errori con `veraPDF` (con font open-source statici `Source Sans 3` e `Source Code Pro` in `_risorse/font/ttf/`, licenza SIL OFL-1.1).
 
 ## Guide disponibili (Versione 2027, aggiornata a gennaio)
 
@@ -50,6 +50,18 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF stampa B/N](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-stampa-bn.pdf)
    - [PDF Alta leggibilità](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita-stampa.pdf)
+7. **Corpi, aspetto fisico e stigma corporeo**
+   - [Markdown](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.md)
+   - [PDF a colori](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.pdf)
+   - [PDF stampa B/N](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita-stampa.pdf)
+8. **Disaccordo, feedback e collaborazione nei gruppi di lavoro**
+   - [Markdown](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.md)
+   - [PDF a colori](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.pdf)
+   - [PDF stampa B/N](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
 

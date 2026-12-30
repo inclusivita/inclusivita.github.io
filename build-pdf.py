@@ -102,6 +102,22 @@ GUIDES = {
         "expected_toc_count": 10,
         "page_break_titles": set(),
     },
+    "Corpi-aspetto-fisico-e-stigma-corporeo": {
+        "mode": "chapters",
+        "title": "Corpi, aspetto fisico e stigma corporeo",
+        "cover_title_html": "<b>Corpi, aspetto fisico</b><br>e stigma corporeo",
+        "cover_alt": "Illustrazione editoriale dedicata alla pluralità dei corpi e al rispetto reciproco nella vita quotidiana e sul lavoro",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
+    "Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro": {
+        "mode": "chapters",
+        "title": "Disaccordo, feedback e collaborazione nei gruppi di lavoro",
+        "cover_title_html": "<b>Disaccordo, feedback</b><br>e collaborazione nei gruppi di lavoro",
+        "cover_alt": "Illustrazione editoriale dedicata al confronto calmo, all’ascolto e alla collaborazione nei gruppi di lavoro",
+        "expected_toc_count": 10,
+        "page_break_titles": set(),
+    },
 }
 
 
