@@ -1,4 +1,4 @@
-/* Collana Inclusività · Vetrina 3D, anteprima formati, aspetto e lettore online */
+/* Collana Inclusività · Hero C2, carosello 3D swipe, anteprima formati e lettore web unico */
 
 (function () {
   'use strict';
@@ -12,7 +12,6 @@
       id: 'fasi',
       short: 'Fasi della vita',
       kicker: 'Lavoro e ciclo di vita',
-      tab: 'Fasi della vita',
       title: 'Fasi della vita e lavoro',
       spine: '#3c4f8a',
       spinePx: 22,
@@ -42,7 +41,6 @@
       id: 'neuro',
       short: 'Neurodivergenze',
       kicker: 'Mente e attenzione',
-      tab: 'Neurodivergenze',
       title: 'Neurodivergenze nella vita quotidiana e sul lavoro',
       spine: '#4c3f7c',
       spinePx: 18,
@@ -72,7 +70,6 @@
       id: 'disabilita',
       short: 'Disabilità',
       kicker: 'Salute e accessibilità',
-      tab: 'Disabilità',
       title: 'Disabilità, condizioni invisibili e salute mentale sul lavoro',
       spine: '#2e6171',
       spinePx: 16,
@@ -102,7 +99,6 @@
       id: 'genere',
       short: 'Genere',
       kicker: 'Identità e relazioni',
-      tab: 'Genere',
       title: 'Genere, identità, orientamenti e relazioni',
       spine: '#7d4363',
       spinePx: 12,
@@ -154,13 +150,12 @@
   };
 
   const mdCache = new Map();
-  let switchTimer = null;
   let tocObserver = null;
 
   const root = document.documentElement;
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const heroSection = document.getElementById('vetrina');
-  const bookScene = document.getElementById('book-scene');
+  const heroCarousel = document.getElementById('hero-carousel');
   const dialog = document.getElementById('book-dialog');
   const dlgContent = document.getElementById('dlg-content');
   const dlgProgress = document.getElementById('dlg-progress');
@@ -171,9 +166,7 @@
   function readSavedTheme() {
     try {
       const val = localStorage.getItem(STORAGE_KEY);
-      if (val === 'light' || val === 'dark' || val === 'easy' || val === 'auto') {
-        return val;
-      }
+      if (val === 'light' || val === 'dark' || val === 'easy' || val === 'auto') return val;
     } catch (e) {}
     return 'auto';
   }
@@ -203,38 +196,25 @@
   }
 
   function saveReaderPrefs() {
-    try {
-      localStorage.setItem(READER_KEY, JSON.stringify(state.reader));
-    } catch (e) {}
+    try { localStorage.setItem(READER_KEY, JSON.stringify(state.reader)); } catch (e) {}
   }
 
   function hasSavedReaderPrefs() {
-    try {
-      return Boolean(localStorage.getItem(READER_KEY));
-    } catch (e) {
-      return false;
-    }
+    try { return Boolean(localStorage.getItem(READER_KEY)); } catch (e) { return false; }
   }
 
   function applyTheme(theme, persist) {
     state.theme = theme;
     root.setAttribute('data-theme', theme);
     if (metaScheme) {
-      if (theme === 'light' || theme === 'easy') {
-        metaScheme.setAttribute('content', 'light');
-      } else if (theme === 'dark') {
-        metaScheme.setAttribute('content', 'dark');
-      } else {
-        metaScheme.setAttribute('content', 'light dark');
-      }
+      if (theme === 'light' || theme === 'easy') metaScheme.setAttribute('content', 'light');
+      else if (theme === 'dark') metaScheme.setAttribute('content', 'dark');
+      else metaScheme.setAttribute('content', 'light dark');
     }
     if (persist) {
       try {
-        if (theme === 'auto') {
-          localStorage.removeItem(STORAGE_KEY);
-        } else {
-          localStorage.setItem(STORAGE_KEY, theme);
-        }
+        if (theme === 'auto') localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, theme);
       } catch (e) {}
     }
     document.querySelectorAll('.theme-opt').forEach((btn) => {
@@ -256,8 +236,7 @@
 
   function safeUrl(raw) {
     const u = raw.trim();
-    if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
-    return null;
+    return /^(https?:\/\/|mailto:)/i.test(u) ? u : null;
   }
 
   function formatInline(raw) {
@@ -267,25 +246,21 @@
       tokens.push(html);
       return key;
     };
-
     let s = escapeHtml(raw);
     s = s.replace(/`([^`]+)`/g, (_, code) => stash('<code>' + code + '</code>'));
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
       const ok = safeUrl(url.replace(/&amp;/g, '&'));
-      if (!ok) return label;
-      return stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
+      return ok ? stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>') : label;
     });
     s = s.replace(/(https?:\/\/[^\s<)»]+)/g, (m) => {
       const trimmed = m.replace(/[.,;:!?]+$/, '');
       const punct = m.slice(trimmed.length);
       const ok = safeUrl(trimmed.replace(/&amp;/g, '&'));
-      if (!ok) return m;
-      return stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + trimmed + '</a>') + punct;
+      return ok ? stash('<a href="' + escapeHtml(ok) + '" target="_blank" rel="noopener noreferrer">' + trimmed + '</a>') + punct : m;
     });
     s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
     s = s.replace(/(?<!\w)\[(\d{1,3})\](?!\()/g, '<sup class="cite">[$1]</sup>');
-
     return s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
   }
 
@@ -310,16 +285,12 @@
     if (i < lines.length && lines[i].startsWith('# ')) i++;
     while (i < lines.length) {
       const t = lines[i].trim();
-      if (t === '' || t.startsWith('>') || t.startsWith('### ') || t === '---' || /^\*[^*].*[^*]\*$/.test(t)) {
-        i++;
-      } else {
-        break;
-      }
+      if (t === '' || t.startsWith('>') || t.startsWith('### ') || t === '---' || /^\*[^*].*[^*]\*$/.test(t)) i++;
+      else break;
     }
 
     let skippingToc = false;
     let para = [];
-
     const flushPara = () => {
       if (para.length) {
         out.push('<p>' + formatInline(para.join(' ')) + '</p>');
@@ -329,55 +300,21 @@
 
     while (i < lines.length) {
       const trimmed = lines[i].trim();
-
       if (trimmed.startsWith('## ')) {
         flushPara();
         const title = trimmed.slice(3).trim();
-        if (/^indice dei capitoli$/i.test(title)) {
-          skippingToc = true;
-          i++;
-          continue;
-        }
+        if (/^indice dei capitoli$/i.test(title)) { skippingToc = true; i++; continue; }
         skippingToc = false;
         const hid = 'sec-' + headings.length;
         headings.push({ id: hid, title });
         out.push('<h2 id="' + hid + '">' + formatInline(title) + '</h2>');
-        i++;
-        continue;
+        i++; continue;
       }
-
-      if (skippingToc) {
-        i++;
-        continue;
-      }
-
-      if (trimmed === '') {
-        flushPara();
-        i++;
-        continue;
-      }
-
-      if (/^---+$/.test(trimmed)) {
-        flushPara();
-        out.push('<hr>');
-        i++;
-        continue;
-      }
-
-      if (trimmed.startsWith('### ')) {
-        flushPara();
-        out.push('<h3>' + formatInline(trimmed.slice(4).trim()) + '</h3>');
-        i++;
-        continue;
-      }
-
-      if (trimmed.startsWith('#### ')) {
-        flushPara();
-        out.push('<h4>' + formatInline(trimmed.slice(5).trim()) + '</h4>');
-        i++;
-        continue;
-      }
-
+      if (skippingToc) { i++; continue; }
+      if (trimmed === '') { flushPara(); i++; continue; }
+      if (/^---+$/.test(trimmed)) { flushPara(); out.push('<hr>'); i++; continue; }
+      if (trimmed.startsWith('### ')) { flushPara(); out.push('<h3>' + formatInline(trimmed.slice(4).trim()) + '</h3>'); i++; continue; }
+      if (trimmed.startsWith('#### ')) { flushPara(); out.push('<h4>' + formatInline(trimmed.slice(5).trim()) + '</h4>'); i++; continue; }
       if (trimmed.startsWith('>')) {
         flushPara();
         const qLines = [];
@@ -388,20 +325,13 @@
         const qBlocks = [];
         let qp = [];
         qLines.forEach((ql) => {
-          if (ql === '') {
-            if (qp.length) {
-              qBlocks.push('<p>' + formatInline(qp.join(' ')) + '</p>');
-              qp = [];
-            }
-          } else {
-            qp.push(ql);
-          }
+          if (ql === '') { if (qp.length) { qBlocks.push('<p>' + formatInline(qp.join(' ')) + '</p>'); qp = []; } }
+          else qp.push(ql);
         });
         if (qp.length) qBlocks.push('<p>' + formatInline(qp.join(' ')) + '</p>');
         out.push('<blockquote>' + qBlocks.join('') + '</blockquote>');
         continue;
       }
-
       if (trimmed.includes('|') && i + 1 < lines.length && isTableSep(lines[i + 1])) {
         flushPara();
         const headers = splitTableRow(trimmed);
@@ -423,25 +353,19 @@
         out.push(html);
         continue;
       }
-
       if (/^[-*]\s+/.test(trimmed)) {
         flushPara();
         const items = [];
         while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
           const item = lines[i].trim().replace(/^[-*]\s+/, '');
           const chk = item.match(/^\[([ xX])\]\s+(.*)$/);
-          if (chk) {
-            const mark = chk[1].toLowerCase() === 'x' ? '☑ ' : '☐ ';
-            items.push('<li class="reader-check">' + mark + formatInline(chk[2]) + '</li>');
-          } else {
-            items.push('<li>' + formatInline(item) + '</li>');
-          }
+          if (chk) items.push('<li class="reader-check">' + (chk[1].toLowerCase() === 'x' ? '☑ ' : '☐ ') + formatInline(chk[2]) + '</li>');
+          else items.push('<li>' + formatInline(item) + '</li>');
           i++;
         }
         out.push('<ul>' + items.join('') + '</ul>');
         continue;
       }
-
       if (/^\d+\.\s+/.test(trimmed)) {
         flushPara();
         const items = [];
@@ -452,40 +376,11 @@
         out.push('<ol>' + items.join('') + '</ol>');
         continue;
       }
-
       para.push(trimmed);
       i++;
     }
-
     flushPara();
     return { html: out.join('\n'), headings };
-  }
-
-  function renderBook3D(v, animate) {
-    const book = document.getElementById('hero-book');
-    if (!book) return;
-    book.style.setProperty('--bd', v.spinePx + 'px');
-    book.innerHTML =
-      '<div class="book-back" style="--spine:' + v.spine + ';" aria-hidden="true"></div>' +
-      '<div class="book-spine" style="--spine:' + v.spine + ';" aria-hidden="true">' +
-        '<span class="book-spine-label">' + escapeHtml(v.short) + '</span>' +
-      '</div>' +
-      '<div class="book-pages-right" aria-hidden="true"></div>' +
-      '<div class="book-pages-top" aria-hidden="true"></div>' +
-      '<div class="book-pages-bottom" aria-hidden="true"></div>' +
-      '<div class="book-front">' +
-        '<span class="book-front-kicker">Collana Inclusività</span>' +
-        '<span class="book-front-title">' + escapeHtml(v.title) + '</span>' +
-        '<img class="book-front-art" src="' + v.cover + '" alt="Copertina di ' + escapeHtml(v.title) + '" width="1024" height="1024">' +
-      '</div>';
-
-    if (animate) {
-      book.classList.add('is-switching');
-      if (switchTimer) clearTimeout(switchTimer);
-      switchTimer = setTimeout(() => {
-        book.classList.remove('is-switching');
-      }, 90);
-    }
   }
 
   function renderPreview() {
@@ -494,39 +389,41 @@
     const sheet = document.getElementById('page-preview');
     const modeLabel = document.getElementById('sheet-mode-label');
     const cta = document.getElementById('preview-dl-link');
-
     if (sheet) sheet.setAttribute('data-mode', f.id);
     if (modeLabel) modeLabel.textContent = f.modeLabel;
     if (cta) {
       cta.setAttribute('href', v.formats[f.id]);
       cta.textContent = (f.id === 'md' ? 'Apri ' : 'Scarica ') + v.short + ' · ' + f.label + ' →';
     }
-
     document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.previewFmt === f.id ? 'true' : 'false');
     });
   }
 
-  function renderHero(animateBook) {
+  function renderHero() {
     const v = VOLUMES[state.idx];
     const f = FORMATS.find((x) => x.id === state.fmt) || FORMATS[0];
 
     if (heroSection) heroSection.setAttribute('data-vol', v.id);
-    renderBook3D(v, animateBook);
-
-    const bookBtn = document.getElementById('hero-book-btn');
-    if (bookBtn) bookBtn.setAttribute('aria-label', 'Sfoglia o leggi ' + v.title);
-
     document.getElementById('hero-kicker').textContent = v.kicker;
     document.getElementById('hero-title').textContent = v.title;
     document.getElementById('hero-desc').textContent = v.desc;
+    document.getElementById('hero-counter').textContent = v.short;
 
     const dl = document.getElementById('hero-download');
     const dlLabel = document.getElementById('hero-download-label');
     if (dlLabel) dlLabel.textContent = f.btn;
     dl.setAttribute('href', v.formats[f.id]);
 
-    document.querySelectorAll('[data-pick]').forEach((btn) => {
+    if (heroCarousel) {
+      Array.from(heroCarousel.children).forEach((slot, i) => {
+        const d = (i - state.idx + VOLUMES.length) % VOLUMES.length;
+        slot.dataset.pos = String(d === 0 ? 0 : d === 1 ? 1 : d === VOLUMES.length - 1 ? -1 : 2);
+        slot.setAttribute('tabindex', d === 2 ? '-1' : '0');
+      });
+    }
+
+    document.querySelectorAll('#hero-dock-grid [data-pick]').forEach((btn) => {
       btn.setAttribute('aria-pressed', Number(btn.dataset.pick) === state.idx ? 'true' : 'false');
     });
 
@@ -535,6 +432,11 @@
     });
 
     renderPreview();
+  }
+
+  function selectVolume(newIdx) {
+    state.idx = (newIdx + VOLUMES.length) % VOLUMES.length;
+    renderHero();
   }
 
   function updateReadingProgress(scroller) {
@@ -551,12 +453,8 @@
     document.getElementById('dlg-tab-toc').setAttribute('aria-pressed', state.dlgTab === 'toc' ? 'true' : 'false');
     document.getElementById('dlg-tab-read').setAttribute('aria-pressed', state.dlgTab === 'read' ? 'true' : 'false');
     dialog.classList.toggle('is-reading', state.dlgTab === 'read');
-    if (dlgProgress) {
-      dlgProgress.classList.toggle('is-active', state.dlgTab === 'read');
-    }
-    if (dlgProgressBar && state.dlgTab !== 'read') {
-      dlgProgressBar.style.width = '0%';
-    }
+    if (dlgProgress) dlgProgress.classList.toggle('is-active', state.dlgTab === 'read');
+    if (dlgProgressBar && state.dlgTab !== 'read') dlgProgressBar.style.width = '0%';
   }
 
   function renderDialogToc(v) {
@@ -601,16 +499,14 @@
     });
   }
 
-  function applyReaderVisuals(appEl, bodyEl, paneEl) {
+  function applyReaderVisuals(appEl, paneEl) {
     if (!appEl) return;
     appEl.setAttribute('data-surface', state.reader.surface);
     appEl.setAttribute('data-font', state.reader.font);
     appEl.setAttribute('data-wide', state.reader.wide ? 'true' : 'false');
     appEl.style.setProperty('--rd-size', state.reader.size + 'px');
-
     const sizeVal = document.getElementById('rd-size-val');
     if (sizeVal) sizeVal.textContent = state.reader.size + 'px';
-
     appEl.querySelectorAll('[data-set-font]').forEach((b) => {
       b.setAttribute('aria-pressed', b.dataset.setFont === state.reader.font ? 'true' : 'false');
     });
@@ -619,8 +515,7 @@
     });
     const wideBtn = document.getElementById('rd-wide');
     if (wideBtn) wideBtn.setAttribute('aria-pressed', state.reader.wide ? 'true' : 'false');
-
-    if (bodyEl && paneEl) updateReadingProgress(paneEl);
+    if (paneEl) updateReadingProgress(paneEl);
   }
 
   function setActiveTocHeading(appEl, jumpEl, hid) {
@@ -632,15 +527,8 @@
   }
 
   function renderParsedReader(v, parsed) {
-    if (tocObserver) {
-      tocObserver.disconnect();
-      tocObserver = null;
-    }
-
-    const opts = parsed.headings.map((h) =>
-      '<option value="' + h.id + '">' + escapeHtml(h.title) + '</option>'
-    ).join('');
-
+    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+    const opts = parsed.headings.map((h) => '<option value="' + h.id + '">' + escapeHtml(h.title) + '</option>').join('');
     const sideItems = parsed.headings.map((h, i) =>
       '<li><button type="button" class="reader-toc-btn ui-focus' + (i === 0 ? ' is-active' : '') + '" data-toc-id="' + h.id + '">' +
         escapeHtml(h.title) +
@@ -650,9 +538,7 @@
     dlgContent.innerHTML =
       '<div id="rd-app" class="reader-app" data-surface="' + state.reader.surface + '" data-font="' + state.reader.font + '" data-wide="' + (state.reader.wide ? 'true' : 'false') + '" style="--rd-size:' + state.reader.size + 'px;">' +
         '<div class="reader-toolbar">' +
-          '<select id="rd-jump" class="reader-select ui-focus" aria-label="Vai a un capitolo">' +
-            opts +
-          '</select>' +
+          '<select id="rd-jump" class="reader-select ui-focus" aria-label="Vai a un capitolo">' + opts + '</select>' +
           '<div class="reader-controls">' +
             '<div class="reader-ctrl-seg" role="group" aria-label="Dimensione del testo">' +
               '<button type="button" id="rd-dec" class="reader-size-btn ui-focus" aria-label="Riduci dimensione testo">A−</button>' +
@@ -677,9 +563,7 @@
             '<ul class="reader-toc-list">' + sideItems + '</ul>' +
           '</aside>' +
           '<div id="rd-pane" class="reader-pane">' +
-            '<article id="rd-body" class="reader-content">' +
-              parsed.html +
-            '</article>' +
+            '<article id="rd-body" class="reader-content">' + parsed.html + '</article>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -689,38 +573,11 @@
     const bodyEl = document.getElementById('rd-body');
     const jumpEl = document.getElementById('rd-jump');
 
-    document.getElementById('rd-dec').addEventListener('click', () => {
-      state.reader.size = Math.max(15, state.reader.size - 1);
-      saveReaderPrefs();
-      applyReaderVisuals(appEl, bodyEl, paneEl);
-    });
-    document.getElementById('rd-inc').addEventListener('click', () => {
-      state.reader.size = Math.min(24, state.reader.size + 1);
-      saveReaderPrefs();
-      applyReaderVisuals(appEl, bodyEl, paneEl);
-    });
-
-    appEl.querySelectorAll('[data-set-font]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.reader.font = btn.dataset.setFont;
-        saveReaderPrefs();
-        applyReaderVisuals(appEl, bodyEl, paneEl);
-      });
-    });
-
-    appEl.querySelectorAll('[data-set-surface]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.reader.surface = btn.dataset.setSurface;
-        saveReaderPrefs();
-        applyReaderVisuals(appEl, bodyEl, paneEl);
-      });
-    });
-
-    document.getElementById('rd-wide').addEventListener('click', () => {
-      state.reader.wide = !state.reader.wide;
-      saveReaderPrefs();
-      applyReaderVisuals(appEl, bodyEl, paneEl);
-    });
+    document.getElementById('rd-dec').addEventListener('click', () => { state.reader.size = Math.max(15, state.reader.size - 1); saveReaderPrefs(); applyReaderVisuals(appEl, paneEl); });
+    document.getElementById('rd-inc').addEventListener('click', () => { state.reader.size = Math.min(24, state.reader.size + 1); saveReaderPrefs(); applyReaderVisuals(appEl, paneEl); });
+    appEl.querySelectorAll('[data-set-font]').forEach((btn) => btn.addEventListener('click', () => { state.reader.font = btn.dataset.setFont; saveReaderPrefs(); applyReaderVisuals(appEl, paneEl); }));
+    appEl.querySelectorAll('[data-set-surface]').forEach((btn) => btn.addEventListener('click', () => { state.reader.surface = btn.dataset.setSurface; saveReaderPrefs(); applyReaderVisuals(appEl, paneEl); }));
+    document.getElementById('rd-wide').addEventListener('click', () => { state.reader.wide = !state.reader.wide; saveReaderPrefs(); applyReaderVisuals(appEl, paneEl); });
 
     const scrollToHeading = (hid, smooth) => {
       const target = bodyEl.querySelector('#' + hid);
@@ -729,22 +586,15 @@
         setActiveTocHeading(appEl, jumpEl, hid);
       }
     };
-
     jumpEl.addEventListener('change', () => scrollToHeading(jumpEl.value, true));
-    appEl.querySelectorAll('.reader-toc-btn').forEach((btn) => {
-      btn.addEventListener('click', () => scrollToHeading(btn.dataset.tocId, true));
-    });
-
+    appEl.querySelectorAll('.reader-toc-btn').forEach((btn) => btn.addEventListener('click', () => scrollToHeading(btn.dataset.tocId, true)));
     paneEl.addEventListener('scroll', () => updateReadingProgress(paneEl), { passive: true });
 
     if ('IntersectionObserver' in window) {
       tocObserver = new IntersectionObserver((entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length) {
-          setActiveTocHeading(appEl, jumpEl, visible[0].target.id);
-        }
+        if (visible.length) setActiveTocHeading(appEl, jumpEl, visible[0].target.id);
       }, { root: paneEl, rootMargin: '0px 0px -75% 0px', threshold: 0 });
-
       bodyEl.querySelectorAll('h2[id]').forEach((h) => tocObserver.observe(h));
     }
 
@@ -754,19 +604,12 @@
       const h = parsed.headings[idx];
       if (h) scrollToHeading(h.id, false);
     }
-
     updateReadingProgress(paneEl);
   }
 
   function renderDialogRead(v) {
-    if (!hasSavedReaderPrefs()) {
-      state.reader = defaultReaderFromTheme();
-    }
-
-    if (mdCache.has(v.id)) {
-      renderParsedReader(v, mdCache.get(v.id));
-      return;
-    }
+    if (!hasSavedReaderPrefs()) state.reader = defaultReaderFromTheme();
+    if (mdCache.has(v.id)) { renderParsedReader(v, mdCache.get(v.id)); return; }
 
     dlgContent.innerHTML =
       '<div class="reader-app" data-surface="' + state.reader.surface + '">' +
@@ -774,16 +617,11 @@
       '</div>';
 
     fetch(v.formats.md)
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      })
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
       .then((text) => {
         const parsed = parseGuideMarkdown(text);
         mdCache.set(v.id, parsed);
-        if (dialog.open && state.dlgTab === 'read' && VOLUMES[state.dlgIdx].id === v.id) {
-          renderParsedReader(v, parsed);
-        }
+        if (dialog.open && state.dlgTab === 'read' && VOLUMES[state.dlgIdx].id === v.id) renderParsedReader(v, parsed);
       })
       .catch(() => {
         if (!dialog.open || state.dlgTab !== 'read' || VOLUMES[state.dlgIdx].id !== v.id) return;
@@ -804,11 +642,8 @@
     const v = VOLUMES[state.dlgIdx];
     updateDialogHeader(v);
     dlgContent.scrollTop = 0;
-    if (state.dlgTab === 'toc') {
-      renderDialogToc(v);
-    } else {
-      renderDialogRead(v);
-    }
+    if (state.dlgTab === 'toc') renderDialogToc(v);
+    else renderDialogRead(v);
   }
 
   function openDialog(idx, tab) {
@@ -819,109 +654,65 @@
     if (!dialog.open) dialog.showModal();
   }
 
-  function selectVolume(newIdx) {
-    state.idx = (newIdx + VOLUMES.length) % VOLUMES.length;
-    renderHero(true);
-  }
-
-  // Eventi vetrina e tastiera
+  // Eventi hero, carosello e swipe
   document.getElementById('prev-vol').addEventListener('click', () => selectVolume(state.idx - 1));
   document.getElementById('next-vol').addEventListener('click', () => selectVolume(state.idx + 1));
-
-  const volTabsWrap = document.getElementById('vol-tabs');
-  if (volTabsWrap) {
-    volTabsWrap.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        selectVolume(state.idx + 1);
-        const nextBtn = volTabsWrap.querySelector('[data-pick="' + state.idx + '"]');
-        if (nextBtn) nextBtn.focus();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        selectVolume(state.idx - 1);
-        const prevBtn = volTabsWrap.querySelector('[data-pick="' + state.idx + '"]');
-        if (prevBtn) prevBtn.focus();
-      }
-    });
-  }
 
   document.querySelectorAll('[data-pick]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.dataset.pick);
-      if (target !== state.idx) selectVolume(target);
+      if (target === state.idx && btn.classList.contains('c-slot')) openDialog(state.idx, 'toc');
+      else selectVolume(target);
     });
   });
 
-  document.querySelectorAll('[data-fmt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.fmt = btn.dataset.fmt;
-      state.previewFmt = btn.dataset.fmt;
-      renderHero(false);
-    });
-  });
-
-  document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.previewFmt = btn.dataset.previewFmt;
-      state.fmt = btn.dataset.previewFmt;
-      renderHero(false);
-    });
-  });
-
-  // Tilt 3D leggero al movimento del mouse sullo stage
-  const canHoverFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  if (bookScene && canHoverFine && allowMotion) {
-    bookScene.addEventListener('pointermove', (e) => {
-      const r = bookScene.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      bookScene.style.setProperty('--ry', (nx * 10).toFixed(2) + 'deg');
-      bookScene.style.setProperty('--rx', (ny * -6).toFixed(2) + 'deg');
-    });
-    bookScene.addEventListener('pointerleave', () => {
-      bookScene.style.setProperty('--ry', '0deg');
-      bookScene.style.setProperty('--rx', '0deg');
+  if (heroCarousel) {
+    let sx = null, sy = null;
+    heroCarousel.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+    heroCarousel.addEventListener('pointerup', (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null; sy = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) selectVolume(state.idx + (dx < 0 ? 1 : -1));
     });
   }
 
-  document.getElementById('hero-book-btn').addEventListener('click', () => openDialog(state.idx, 'toc'));
+  const dockGrid = document.getElementById('hero-dock-grid');
+  if (dockGrid) {
+    dockGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault(); selectVolume(state.idx + 1);
+        const nb = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
+        if (nb) nb.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault(); selectVolume(state.idx - 1);
+        const pb = dockGrid.querySelector('[data-pick="' + state.idx + '"]');
+        if (pb) pb.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.fmt = btn.dataset.fmt; state.previewFmt = btn.dataset.fmt; renderHero(); });
+  });
+  document.querySelectorAll('[data-preview-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.previewFmt = btn.dataset.previewFmt; state.fmt = btn.dataset.previewFmt; renderHero(); });
+  });
+
   document.getElementById('hero-toc').addEventListener('click', () => openDialog(state.idx, 'toc'));
   document.getElementById('hero-read').addEventListener('click', () => openDialog(state.idx, 'read'));
 
-  document.querySelectorAll('[data-card-toc]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openDialog(Number(el.dataset.cardToc), 'toc');
-    });
-  });
+  document.querySelectorAll('[data-card-toc]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openDialog(Number(el.dataset.cardToc), 'toc'); }));
+  document.querySelectorAll('[data-card-read]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openDialog(Number(el.dataset.cardRead), 'read'); }));
 
-  document.querySelectorAll('[data-card-read]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openDialog(Number(el.dataset.cardRead), 'read');
-    });
-  });
+  document.getElementById('dlg-tab-toc').addEventListener('click', () => { state.dlgTab = 'toc'; renderDialog(); });
+  document.getElementById('dlg-tab-read').addEventListener('click', () => { state.dlgTab = 'read'; state.dlgScrollHeading = null; renderDialog(); });
 
-  document.getElementById('dlg-tab-toc').addEventListener('click', () => {
-    state.dlgTab = 'toc';
-    renderDialog();
-  });
-  document.getElementById('dlg-tab-read').addEventListener('click', () => {
-    state.dlgTab = 'read';
-    state.dlgScrollHeading = null;
-    renderDialog();
-  });
-
-  dlgContent.addEventListener('scroll', updateReadingProgress, { passive: true });
-
-  // Popover Aspetto (con fallback se popover nativo non supportato)
+  // Popover Aspetto
   const hasPopover = 'popover' in HTMLElement.prototype;
   if (hasPopover && themePop) {
     themePop.addEventListener('toggle', (e) => {
-      if (themeTrigger) {
-        themeTrigger.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
-      }
+      if (themeTrigger) themeTrigger.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
     });
   } else if (themeTrigger && themePop) {
     themeTrigger.addEventListener('click', () => {
@@ -939,9 +730,8 @@
   document.querySelectorAll('.theme-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       applyTheme(btn.dataset.setTheme, true);
-      if (hasPopover && themePop && themePop.hidePopover) {
-        try { themePop.hidePopover(); } catch (e) {}
-      } else if (themePop) {
+      if (hasPopover && themePop && themePop.hidePopover) { try { themePop.hidePopover(); } catch (e) {} }
+      else if (themePop) {
         themePop.classList.remove('is-open');
         if (themeTrigger) themeTrigger.setAttribute('aria-expanded', 'false');
       }
@@ -952,7 +742,6 @@
     if (e.key === STORAGE_KEY) applyTheme(readSavedTheme(), false);
   });
 
-  // Fallback light dismiss per browser senza <dialog closedby="any">
   if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
     const outside = (e, d) => {
       const r = d.getBoundingClientRect();
@@ -963,16 +752,20 @@
     dialog.addEventListener('pointerup', (e) => { if (pressed && outside(e, dialog)) dialog.close(); });
   }
 
-  applyTheme(state.theme, false);
-  renderHero(false);
+  // Parametri opzionali (?vol=0..3 e ?leggi=fasi|neuro|disabilita|genere)
+  const params = new URLSearchParams(window.location.search);
+  const vq = params.get('vol');
+  if (vq !== null && ['0', '1', '2', '3'].includes(vq)) state.idx = Number(vq);
 
-  // Link diretto alla lettura online (?leggi=fasi|neuro|disabilita|genere)
-  const leggiParam = new URLSearchParams(window.location.search).get('leggi');
+  applyTheme(state.theme, false);
+  renderHero();
+
+  const leggiParam = params.get('leggi');
   if (leggiParam) {
     const foundIdx = VOLUMES.findIndex((v) => v.id === leggiParam);
     if (foundIdx >= 0) {
       state.idx = foundIdx;
-      renderHero(false);
+      renderHero();
       openDialog(foundIdx, 'read');
     }
   }
