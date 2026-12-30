@@ -198,6 +198,7 @@
 
   const state = {
     idx: 0,
+    ringStep: 0,
     fmt: 'color',
     previewFmt: 'color',
     theme: readSavedTheme(),
@@ -215,6 +216,7 @@
   const heroSection = document.getElementById('vetrina');
   const formatiSection = document.getElementById('formati');
   const heroCarousel = document.getElementById('hero-carousel');
+  const heroRing = document.getElementById('hero-ring');
   const dialog = document.getElementById('book-dialog');
   const dlgContent = document.getElementById('dlg-content');
   const dlgProgress = document.getElementById('dlg-progress');
@@ -485,8 +487,12 @@
     if (dlUse) dlUse.setAttribute('href', f.id === 'md' ? '#icon-file-lines' : '#icon-download');
     dl.setAttribute('href', v.formats[f.id]);
 
-    if (heroCarousel) {
-      Array.from(heroCarousel.children).forEach((slot, i) => {
+    const ringEl = heroRing || heroCarousel;
+    if (heroRing) {
+      heroRing.style.setProperty('--ring-angle', (-state.ringStep * 60) + 'deg');
+    }
+    if (ringEl) {
+      Array.from(ringEl.children).forEach((slot, i) => {
         const d = (i - state.idx + VOLUMES.length) % VOLUMES.length;
         const pos = d === 0 ? 0 : d === 1 ? 1 : d === VOLUMES.length - 1 ? -1 : 2;
         slot.dataset.pos = String(pos);
@@ -506,7 +512,13 @@
   }
 
   function selectVolume(newIdx) {
-    state.idx = (newIdx + VOLUMES.length) % VOLUMES.length;
+    const n = VOLUMES.length;
+    const target = ((newIdx % n) + n) % n;
+    const delta = (target - state.idx + n) % n;
+    if (delta === 0) return;
+    state.ringStep += delta;
+    state.idx = target;
+    if (heroRing) heroRing.style.setProperty('--ring-dur', (420 + delta * 95) + 'ms');
     renderHero();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.querySelector('.hero-title-box');
