@@ -20,72 +20,72 @@ La pagina web del catalogo (`index.html`) segue i principi di accessibilità **W
    - [PDF stampa B/N](Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-stampa-bn.pdf)
    - [PDF Alta leggibilità](Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Fasi-della-vita-e-lavoro/Fasi-della-vita-e-lavoro-alta-leggibilita-stampa.pdf)
-2. **Neurodivergenze nella vita quotidiana e sul lavoro**
-   - [Markdown](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.md)
-   - [PDF a colori](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf)
-   - [PDF stampa B/N](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf)
-3. **Disabilità, condizioni invisibili e salute mentale sul lavoro**
-   - [Markdown](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.md)
-   - [PDF a colori](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf)
-   - [PDF stampa B/N](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita-stampa.pdf)
-4. **Genere, identità, orientamenti e relazioni**
-   - [Markdown](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.md)
-   - [PDF a colori](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf)
-   - [PDF stampa B/N](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita-stampa.pdf)
-5. **Confini, rispetto e prevenzione di molestie e comportamenti ostili**
-   - [Markdown](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.md)
-   - [PDF a colori](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.pdf)
-   - [PDF stampa B/N](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita-stampa.pdf)
-6. **Culture, provenienze, lingue e religioni nella convivenza quotidiana**
-   - [Markdown](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.md)
-   - [PDF a colori](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.pdf)
-   - [PDF stampa B/N](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita-stampa.pdf)
-7. **Corpi, aspetto fisico e stigma corporeo**
-   - [Markdown](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.md)
-   - [PDF a colori](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.pdf)
-   - [PDF stampa B/N](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita-stampa.pdf)
-8. **Disaccordo, feedback e collaborazione nei gruppi di lavoro**
-   - [Markdown](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.md)
-   - [PDF a colori](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.pdf)
-   - [PDF stampa B/N](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-stampa-bn.pdf)
-   - [PDF Alta leggibilità](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita.pdf)
-   - [PDF Alta leggibilità stampa](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita-stampa.pdf)
-9. **Caregiver, carichi di cura e lutto nella vita quotidiana e sul lavoro**
+2. **Caregiver, carichi di cura e lutto nella vita quotidiana e sul lavoro**
    - [Markdown](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.md)
    - [PDF a colori](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro.pdf)
    - [PDF stampa B/N](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf)
    - [PDF Alta leggibilità](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf)
    - [PDF Alta leggibilità stampa](Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro/Caregiver-carichi-di-cura-e-lutto-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf)
-10. **Accessibilità pratica e comunicazione chiara**
-    - [Markdown](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.md)
-    - [PDF a colori](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.pdf)
-    - [PDF stampa B/N](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-stampa-bn.pdf)
-    - [PDF Alta leggibilità](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita.pdf)
-    - [PDF Alta leggibilità stampa](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita-stampa.pdf)
-11. **Origine socioeconomica, istruzione e pari opportunità**
-    - [Markdown](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.md)
-    - [PDF a colori](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.pdf)
-    - [PDF stampa B/N](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-stampa-bn.pdf)
-    - [PDF Alta leggibilità](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita.pdf)
-    - [PDF Alta leggibilità stampa](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita-stampa.pdf)
-12. **Divario digitale, nuove tecnologie e inclusione nei cambiamenti**
+3. **Neurodivergenze nella vita quotidiana e sul lavoro**
+   - [Markdown](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.md)
+   - [PDF a colori](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro.pdf)
+   - [PDF stampa B/N](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro/Neurodivergenze-nella-vita-quotidiana-e-sul-lavoro-alta-leggibilita-stampa.pdf)
+4. **Disabilità, condizioni invisibili e salute mentale sul lavoro**
+   - [Markdown](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.md)
+   - [PDF a colori](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro.pdf)
+   - [PDF stampa B/N](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro/Disabilita-condizioni-invisibili-e-salute-mentale-sul-lavoro-alta-leggibilita-stampa.pdf)
+5. **Corpi, aspetto fisico e stigma corporeo**
+   - [Markdown](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.md)
+   - [PDF a colori](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo.pdf)
+   - [PDF stampa B/N](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Corpi-aspetto-fisico-e-stigma-corporeo/Corpi-aspetto-fisico-e-stigma-corporeo-alta-leggibilita-stampa.pdf)
+6. **Genere, identità, orientamenti e relazioni**
+   - [Markdown](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.md)
+   - [PDF a colori](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni.pdf)
+   - [PDF stampa B/N](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Genere-identita-orientamenti-e-relazioni/Genere-identita-orientamenti-e-relazioni-alta-leggibilita-stampa.pdf)
+7. **Culture, provenienze, lingue e religioni nella convivenza quotidiana**
+   - [Markdown](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.md)
+   - [PDF a colori](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana.pdf)
+   - [PDF stampa B/N](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana/Culture-provenienze-lingue-e-religioni-nella-convivenza-quotidiana-alta-leggibilita-stampa.pdf)
+8. **Origine socioeconomica, istruzione e pari opportunità**
+   - [Markdown](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.md)
+   - [PDF a colori](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita.pdf)
+   - [PDF stampa B/N](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Origine-socioeconomica-istruzione-e-pari-opportunita/Origine-socioeconomica-istruzione-e-pari-opportunita-alta-leggibilita-stampa.pdf)
+9. **Accessibilità pratica e comunicazione chiara**
+   - [Markdown](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.md)
+   - [PDF a colori](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara.pdf)
+   - [PDF stampa B/N](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-stampa-bn.pdf)
+   - [PDF Alta leggibilità](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita.pdf)
+   - [PDF Alta leggibilità stampa](Accessibilita-pratica-e-comunicazione-chiara/Accessibilita-pratica-e-comunicazione-chiara-alta-leggibilita-stampa.pdf)
+10. **Divario digitale, nuove tecnologie e inclusione nei cambiamenti**
     - [Markdown](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.md)
     - [PDF a colori](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti.pdf)
     - [PDF stampa B/N](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-stampa-bn.pdf)
     - [PDF Alta leggibilità](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita.pdf)
     - [PDF Alta leggibilità stampa](Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti/Divario-digitale-nuove-tecnologie-e-inclusione-nei-cambiamenti-alta-leggibilita-stampa.pdf)
+11. **Disaccordo, feedback e collaborazione nei gruppi di lavoro**
+    - [Markdown](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.md)
+    - [PDF a colori](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro.pdf)
+    - [PDF stampa B/N](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-stampa-bn.pdf)
+    - [PDF Alta leggibilità](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita.pdf)
+    - [PDF Alta leggibilità stampa](Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro/Disaccordo-feedback-e-collaborazione-nei-gruppi-di-lavoro-alta-leggibilita-stampa.pdf)
+12. **Confini, rispetto e prevenzione di molestie e comportamenti ostili**
+    - [Markdown](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.md)
+    - [PDF a colori](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili.pdf)
+    - [PDF stampa B/N](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-stampa-bn.pdf)
+    - [PDF Alta leggibilità](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita.pdf)
+    - [PDF Alta leggibilità stampa](Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili/Confini-rispetto-e-prevenzione-di-molestie-e-comportamenti-ostili-alta-leggibilita-stampa.pdf)
 
 ## Rigenerazione dei PDF
 
